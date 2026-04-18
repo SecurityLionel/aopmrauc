@@ -1,0 +1,36 @@
+#CC = gcc
+#CFLAGS := 
+
+#LY_ROOT = ./lib/
+#LY_LIB_PATH = -L $(LY_ROOT)
+#LY_LIB_NAME = -lrtmDll
+#LY_INC = -I $(LY_ROOT)
+#all:
+#	$(CC) test.c $(LY_INC) $(LY_LIB_PATH) $(LY_LIB_NAME) -o test -lpthread
+
+# �������ͱ�־
+CC = gcc
+CFLAGS = -Wall -Wextra -I../lib/v7/include
+LDFLAGS = -L../lib/v7 -lV7 -Wl,-rpath=../lib/v7 -lpthread
+
+# Ŀ���ļ�
+TARGET = v7
+SRC = v7_main.c
+OBJ = $(SRC:.c=.o)
+
+# Ĭ��Ŀ�꣺���ɿ�ִ���ļ�
+all: $(TARGET)
+
+# ���ɿ�ִ���ļ�
+$(TARGET): $(OBJ)
+	$(CC) -o $@ $^ $(LDFLAGS)
+
+# ����Դ�ļ���Ŀ���ļ�
+%.o: %.c
+	$(CC) $(CFLAGS) -c $< -o $@
+
+# ����
+clean:
+	rm -f $(OBJ) $(TARGET)
+
+.PHONY: all clean

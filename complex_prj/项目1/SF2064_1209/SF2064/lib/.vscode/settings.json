@@ -1,0 +1,7 @@
+{
+    "files.associations": {
+        "p2sdevinfo.h": "c",
+        "p2sfunc.h": "c",
+        "rio-common.h": "c"
+    }
+}

@@ -1,0 +1,8 @@
+   10  git init
+   12  git status
+   13  git add complex_prj/
+   14  git commit -m "这是一个练手的较复杂的linux驱动+应用的c代码工程"
+   15  git status
+   16  git remote add origin https://github.com/SecurityLionel/aopmrauc.git
+   17  ssh-keygen -t rsa -C "1198167619@qq.com"
+   18  ssh -T git@github.com

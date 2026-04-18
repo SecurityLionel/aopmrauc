@@ -1,0 +1,1844 @@
+[    0.000000] Booting Linux on physical CPU 0x0000000000 [0x701f6622]
+[    0.000000] Linux version 4.19.90-52.23.rt02.v2207.gfb08.ky10.aarch64 (KYLINSOFT@localhost.localdomain) (gcc version 7.3.0 (GCC)) #1 SMP PREEMPT RT Fri May 16 13:44:33 CST 2025
+[    0.000000] efi: Getting EFI parameters from FDT:
+[    0.000000] efi: EFI v2.70 by Phytium Platform
+[    0.000000] efi:  ACPI 2.0=0x7807aca0000  SMBIOS=0x1b0e0000  SMBIOS 3.0=0x7807abb0000  MEMATTR=0x7807edb0198  MEMRESERVE=0x7807af80e18 
+[    0.000000] kexec_core: Reserving 256MB of low memory at 118MB for crashkernel (System low RAM: 447MB)
+[    0.000000] crashkernel reserved: 0x000007803a800000 - 0x000007807a800000 (1024 MB)
+[    0.000000] ACPI: Early table checksum verification disabled
+[    0.000000] ACPI: RSDP 0x000007807ACA0000 000024 (v02 ARMLTD)
+[    0.000000] ACPI: XSDT 0x000007807AC90000 000064 (v01 ARMLTD ARM-PHYT 20180509      01000013)
+[    0.000000] ACPI: FACP 0x000007807AC40000 000114 (v06 ARMLTD ARM-PHYT 20180509 ARM  00000099)
+[    0.000000] ACPI: DSDT 0x000007807ABC0000 00146E (v02 ARMLTD PHYTIUM  20180509 INTL 20180105)
+[    0.000000] ACPI: GTDT 0x000007807AC30000 000060 (v02 ARMLTD ARM-PHYT 20180509 ARM  00000099)
+[    0.000000] ACPI: APIC 0x000007807AC20000 001458 (v04 ARMLTD ARM-PHYT 20180509 ARM  00000099)
+[    0.000000] ACPI: MCFG 0x000007807AC10000 00003C (v01 ARMLTD ARM-PHYT 20180509 ARM  00000099)
+[    0.000000] ACPI: SLIT 0x000007807AC00000 00006C (v01 ARMLTD ARM-PHYT 20180509 ARM  00000099)
+[    0.000000] ACPI: SRAT 0x000007807ABE0000 000730 (v03 ARMLTD ARM-PHYT 20180509 ARM  00000099)
+[    0.000000] ACPI: SSDT 0x000007807ABD0000 00133D (v02 ARMLTD PHYTIUM  20180509 INTL 20180105)
+[    0.000000] ACPI: IORT 0x000007807A940000 000354 (v00 PHYLTD ARM-PHYT 20180509 ARM  00000099)
+[    0.000000] ACPI PPTT: No PPTT table found, can't find cpu id through acpi
+[    0.000000] ACPI: SRAT: Node 0 PXM 0 [mem 0x00000000-0x1bffffff]
+[    0.000000] ACPI: SRAT: Node 0 PXM 0 [mem 0x8000000000-0x807fffffff]
+[    0.000000] ACPI: SRAT: Node 1 PXM 1 [mem 0x10000000000-0x1007fffffff]
+[    0.000000] ACPI: SRAT: Node 1 PXM 1 [mem 0x18000000000-0x1807fffffff]
+[    0.000000] ACPI: SRAT: Node 2 PXM 2 [mem 0x20000000000-0x2007fffffff]
+[    0.000000] ACPI: SRAT: Node 2 PXM 2 [mem 0x28000000000-0x2807fffffff]
+[    0.000000] ACPI: SRAT: Node 3 PXM 3 [mem 0x30000000000-0x3007fffffff]
+[    0.000000] ACPI: SRAT: Node 3 PXM 3 [mem 0x38000000000-0x3807fffffff]
+[    0.000000] ACPI: SRAT: Node 4 PXM 4 [mem 0x40000000000-0x4007fffffff]
+[    0.000000] ACPI: SRAT: Node 4 PXM 4 [mem 0x48000000000-0x4807fffffff]
+[    0.000000] ACPI: SRAT: Node 5 PXM 5 [mem 0x50000000000-0x5007fffffff]
+[    0.000000] ACPI: SRAT: Node 5 PXM 5 [mem 0x58000000000-0x5807fffffff]
+[    0.000000] ACPI: SRAT: Node 6 PXM 6 [mem 0x60000000000-0x6007fffffff]
+[    0.000000] ACPI: SRAT: Node 6 PXM 6 [mem 0x68000000000-0x6807fffffff]
+[    0.000000] ACPI: SRAT: Node 7 PXM 7 [mem 0x70000000000-0x7007fffffff]
+[    0.000000] ACPI: SRAT: Node 7 PXM 7 [mem 0x78000000000-0x7807fffffff]
+[    0.000000] NUMA: NODE_DATA [mem 0x807fffd140-0x807fffffff]
+[    0.000000] NUMA: NODE_DATA [mem 0x1807fffd140-0x1807fffffff]
+[    0.000000] NUMA: NODE_DATA [mem 0x2807fffd140-0x2807fffffff]
+[    0.000000] NUMA: NODE_DATA [mem 0x3807fffd140-0x3807fffffff]
+[    0.000000] NUMA: NODE_DATA [mem 0x4807fffd140-0x4807fffffff]
+[    0.000000] NUMA: NODE_DATA [mem 0x5807fffd140-0x5807fffffff]
+[    0.000000] NUMA: NODE_DATA [mem 0x6807fffd140-0x6807fffffff]
+[    0.000000] NUMA: NODE_DATA [mem 0x7807fffd140-0x7807fffffff]
+[    0.000000] Zone ranges:
+[    0.000000]   DMA32    [mem 0x0000000000000000-0x00000000ffffffff]
+[    0.000000]   Normal   [mem 0x0000000100000000-0x000007807fffffff]
+[    0.000000] Movable zone start for each node
+[    0.000000] Early memory node ranges
+[    0.000000]   node   0: [mem 0x0000000000000000-0x000000001912ffff]
+[    0.000000]   node   0: [mem 0x0000000019130000-0x000000001941ffff]
+[    0.000000]   node   0: [mem 0x0000000019430000-0x000000001b0cffff]
+[    0.000000]   node   0: [mem 0x000000001b0d0000-0x000000001b0fffff]
+[    0.000000]   node   0: [mem 0x000000001b100000-0x000000001bffffff]
+[    0.000000]   node   0: [mem 0x0000008000000000-0x000000807fffffff]
+[    0.000000]   node   1: [mem 0x0000010000000000-0x000001007fffffff]
+[    0.000000]   node   1: [mem 0x0000018000000000-0x000001807fffffff]
+[    0.000000]   node   2: [mem 0x0000020000000000-0x000002007fffffff]
+[    0.000000]   node   2: [mem 0x0000028000000000-0x000002807fffffff]
+[    0.000000]   node   3: [mem 0x0000030000000000-0x000003007fffffff]
+[    0.000000]   node   3: [mem 0x0000038000000000-0x000003807fffffff]
+[    0.000000]   node   4: [mem 0x0000040000000000-0x000004007fffffff]
+[    0.000000]   node   4: [mem 0x0000048000000000-0x000004807fffffff]
+[    0.000000]   node   5: [mem 0x0000050000000000-0x000005007fffffff]
+[    0.000000]   node   5: [mem 0x0000058000000000-0x000005807fffffff]
+[    0.000000]   node   6: [mem 0x0000060000000000-0x000006007fffffff]
+[    0.000000]   node   6: [mem 0x0000068000000000-0x000006807fffffff]
+[    0.000000]   node   7: [mem 0x0000070000000000-0x000007007fffffff]
+[    0.000000]   node   7: [mem 0x0000078000000000-0x000007807a91ffff]
+[    0.000000]   node   7: [mem 0x000007807a920000-0x000007807a93ffff]
+[    0.000000]   node   7: [mem 0x000007807a940000-0x000007807ab1ffff]
+[    0.000000]   node   7: [mem 0x000007807ab20000-0x000007807abbffff]
+[    0.000000]   node   7: [mem 0x000007807abc0000-0x000007807abeffff]
+[    0.000000]   node   7: [mem 0x000007807abf0000-0x000007807abfffff]
+[    0.000000]   node   7: [mem 0x000007807ac00000-0x000007807ac4ffff]
+[    0.000000]   node   7: [mem 0x000007807ac50000-0x000007807ac8ffff]
+[    0.000000]   node   7: [mem 0x000007807ac90000-0x000007807acaffff]
+[    0.000000]   node   7: [mem 0x000007807acb0000-0x000007807af7ffff]
+[    0.000000]   node   7: [mem 0x000007807af80000-0x000007807ff4ffff]
+[    0.000000]   node   7: [mem 0x000007807ff50000-0x000007807ff8ffff]
+[    0.000000]   node   7: [mem 0x000007807ff90000-0x000007807ff9ffff]
+[    0.000000]   node   7: [mem 0x000007807ffa0000-0x000007807ffeffff]
+[    0.000000]   node   7: [mem 0x000007807fff0000-0x000007807fffffff]
+[    0.000000] Zeroed struct page in unavailable ranges: 1146 pages
+[    0.000000] Initmem setup node 0 [mem 0x0000000000000000-0x000000807fffffff]
+[    0.000000] On node 0 totalpages: 39935
+[    0.000000]   DMA32 zone: 7 pages used for memmap
+[    0.000000]   DMA32 zone: 0 pages reserved
+[    0.000000]   DMA32 zone: 7167 pages, LIFO batch:0
+[    0.000000]   Normal zone: 32 pages used for memmap
+[    0.000000]   Normal zone: 32768 pages, LIFO batch:3
+[    0.000000] Initmem setup node 1 [mem 0x0000010000000000-0x000001807fffffff]
+[    0.000000] On node 1 totalpages: 65536
+[    0.000000]   Normal zone: 64 pages used for memmap
+[    0.000000]   Normal zone: 65536 pages, LIFO batch:3
+[    0.000000] Initmem setup node 2 [mem 0x0000020000000000-0x000002807fffffff]
+[    0.000000] On node 2 totalpages: 65536
+[    0.000000]   Normal zone: 64 pages used for memmap
+[    0.000000]   Normal zone: 65536 pages, LIFO batch:3
+[    0.000000] Initmem setup node 3 [mem 0x0000030000000000-0x000003807fffffff]
+[    0.000000] On node 3 totalpages: 65536
+[    0.000000]   Normal zone: 64 pages used for memmap
+[    0.000000]   Normal zone: 65536 pages, LIFO batch:3
+[    0.000000] Initmem setup node 4 [mem 0x0000040000000000-0x000004807fffffff]
+[    0.000000] On node 4 totalpages: 65536
+[    0.000000]   Normal zone: 64 pages used for memmap
+[    0.000000]   Normal zone: 65536 pages, LIFO batch:3
+[    0.000000] Initmem setup node 5 [mem 0x0000050000000000-0x000005807fffffff]
+[    0.000000] On node 5 totalpages: 65536
+[    0.000000]   Normal zone: 64 pages used for memmap
+[    0.000000]   Normal zone: 65536 pages, LIFO batch:3
+[    0.000000] Initmem setup node 6 [mem 0x0000060000000000-0x000006807fffffff]
+[    0.000000] On node 6 totalpages: 65536
+[    0.000000]   Normal zone: 64 pages used for memmap
+[    0.000000]   Normal zone: 65536 pages, LIFO batch:3
+[    0.000000] Initmem setup node 7 [mem 0x0000070000000000-0x000007807fffffff]
+[    0.000000] On node 7 totalpages: 65536
+[    0.000000]   Normal zone: 64 pages used for memmap
+[    0.000000]   Normal zone: 65536 pages, LIFO batch:3
+[    0.000000] psci: probing for conduit method from ACPI.
+[    0.000000] psci: PSCIv1.0 detected in firmware.
+[    0.000000] psci: Using standard PSCI v0.2 function IDs
+[    0.000000] psci: Trusted OS migration not required
+[    0.000000] psci: SMC Calling Convention v1.0
+[    0.000000] ACPI: NUMA: SRAT: PXM 0 -> MPIDR 0x0 -> Node 0
+[    0.000000] ACPI: NUMA: SRAT: PXM 0 -> MPIDR 0x1 -> Node 0
+[    0.000000] ACPI: NUMA: SRAT: PXM 0 -> MPIDR 0x2 -> Node 0
+[    0.000000] ACPI: NUMA: SRAT: PXM 0 -> MPIDR 0x3 -> Node 0
+[    0.000000] ACPI: NUMA: SRAT: PXM 0 -> MPIDR 0x100 -> Node 0
+[    0.000000] ACPI: NUMA: SRAT: PXM 0 -> MPIDR 0x101 -> Node 0
+[    0.000000] ACPI: NUMA: SRAT: PXM 0 -> MPIDR 0x102 -> Node 0
+[    0.000000] ACPI: NUMA: SRAT: PXM 0 -> MPIDR 0x103 -> Node 0
+[    0.000000] ACPI: NUMA: SRAT: PXM 1 -> MPIDR 0x200 -> Node 1
+[    0.000000] ACPI: NUMA: SRAT: PXM 1 -> MPIDR 0x201 -> Node 1
+[    0.000000] ACPI: NUMA: SRAT: PXM 1 -> MPIDR 0x202 -> Node 1
+[    0.000000] ACPI: NUMA: SRAT: PXM 1 -> MPIDR 0x203 -> Node 1
+[    0.000000] ACPI: NUMA: SRAT: PXM 1 -> MPIDR 0x300 -> Node 1
+[    0.000000] ACPI: NUMA: SRAT: PXM 1 -> MPIDR 0x301 -> Node 1
+[    0.000000] ACPI: NUMA: SRAT: PXM 1 -> MPIDR 0x302 -> Node 1
+[    0.000000] ACPI: NUMA: SRAT: PXM 1 -> MPIDR 0x303 -> Node 1
+[    0.000000] ACPI: NUMA: SRAT: PXM 2 -> MPIDR 0x400 -> Node 2
+[    0.000000] ACPI: NUMA: SRAT: PXM 2 -> MPIDR 0x401 -> Node 2
+[    0.000000] ACPI: NUMA: SRAT: PXM 2 -> MPIDR 0x402 -> Node 2
+[    0.000000] ACPI: NUMA: SRAT: PXM 2 -> MPIDR 0x403 -> Node 2
+[    0.000000] ACPI: NUMA: SRAT: PXM 2 -> MPIDR 0x500 -> Node 2
+[    0.000000] ACPI: NUMA: SRAT: PXM 2 -> MPIDR 0x501 -> Node 2
+[    0.000000] ACPI: NUMA: SRAT: PXM 2 -> MPIDR 0x502 -> Node 2
+[    0.000000] ACPI: NUMA: SRAT: PXM 2 -> MPIDR 0x503 -> Node 2
+[    0.000000] ACPI: NUMA: SRAT: PXM 3 -> MPIDR 0x600 -> Node 3
+[    0.000000] ACPI: NUMA: SRAT: PXM 3 -> MPIDR 0x601 -> Node 3
+[    0.000000] ACPI: NUMA: SRAT: PXM 3 -> MPIDR 0x602 -> Node 3
+[    0.000000] ACPI: NUMA: SRAT: PXM 3 -> MPIDR 0x603 -> Node 3
+[    0.000000] ACPI: NUMA: SRAT: PXM 3 -> MPIDR 0x700 -> Node 3
+[    0.000000] ACPI: NUMA: SRAT: PXM 3 -> MPIDR 0x701 -> Node 3
+[    0.000000] ACPI: NUMA: SRAT: PXM 3 -> MPIDR 0x702 -> Node 3
+[    0.000000] ACPI: NUMA: SRAT: PXM 3 -> MPIDR 0x703 -> Node 3
+[    0.000000] ACPI: NUMA: SRAT: PXM 4 -> MPIDR 0x800 -> Node 4
+[    0.000000] ACPI: NUMA: SRAT: PXM 4 -> MPIDR 0x801 -> Node 4
+[    0.000000] ACPI: NUMA: SRAT: PXM 4 -> MPIDR 0x802 -> Node 4
+[    0.000000] ACPI: NUMA: SRAT: PXM 4 -> MPIDR 0x803 -> Node 4
+[    0.000000] ACPI: NUMA: SRAT: PXM 4 -> MPIDR 0x900 -> Node 4
+[    0.000000] ACPI: NUMA: SRAT: PXM 4 -> MPIDR 0x901 -> Node 4
+[    0.000000] ACPI: NUMA: SRAT: PXM 4 -> MPIDR 0x902 -> Node 4
+[    0.000000] ACPI: NUMA: SRAT: PXM 4 -> MPIDR 0x903 -> Node 4
+[    0.000000] ACPI: NUMA: SRAT: PXM 5 -> MPIDR 0xa00 -> Node 5
+[    0.000000] ACPI: NUMA: SRAT: PXM 5 -> MPIDR 0xa01 -> Node 5
+[    0.000000] ACPI: NUMA: SRAT: PXM 5 -> MPIDR 0xa02 -> Node 5
+[    0.000000] ACPI: NUMA: SRAT: PXM 5 -> MPIDR 0xa03 -> Node 5
+[    0.000000] ACPI: NUMA: SRAT: PXM 5 -> MPIDR 0xb00 -> Node 5
+[    0.000000] ACPI: NUMA: SRAT: PXM 5 -> MPIDR 0xb01 -> Node 5
+[    0.000000] ACPI: NUMA: SRAT: PXM 5 -> MPIDR 0xb02 -> Node 5
+[    0.000000] ACPI: NUMA: SRAT: PXM 5 -> MPIDR 0xb03 -> Node 5
+[    0.000000] ACPI: NUMA: SRAT: PXM 6 -> MPIDR 0xc00 -> Node 6
+[    0.000000] ACPI: NUMA: SRAT: PXM 6 -> MPIDR 0xc01 -> Node 6
+[    0.000000] ACPI: NUMA: SRAT: PXM 6 -> MPIDR 0xc02 -> Node 6
+[    0.000000] ACPI: NUMA: SRAT: PXM 6 -> MPIDR 0xc03 -> Node 6
+[    0.000000] ACPI: NUMA: SRAT: PXM 6 -> MPIDR 0xd00 -> Node 6
+[    0.000000] ACPI: NUMA: SRAT: PXM 6 -> MPIDR 0xd01 -> Node 6
+[    0.000000] ACPI: NUMA: SRAT: PXM 6 -> MPIDR 0xd02 -> Node 6
+[    0.000000] ACPI: NUMA: SRAT: PXM 6 -> MPIDR 0xd03 -> Node 6
+[    0.000000] ACPI: NUMA: SRAT: PXM 7 -> MPIDR 0xe00 -> Node 7
+[    0.000000] ACPI: NUMA: SRAT: PXM 7 -> MPIDR 0xe01 -> Node 7
+[    0.000000] ACPI: NUMA: SRAT: PXM 7 -> MPIDR 0xe02 -> Node 7
+[    0.000000] ACPI: NUMA: SRAT: PXM 7 -> MPIDR 0xe03 -> Node 7
+[    0.000000] ACPI: NUMA: SRAT: PXM 7 -> MPIDR 0xf00 -> Node 7
+[    0.000000] ACPI: NUMA: SRAT: PXM 7 -> MPIDR 0xf01 -> Node 7
+[    0.000000] ACPI: NUMA: SRAT: PXM 7 -> MPIDR 0xf02 -> Node 7
+[    0.000000] ACPI: NUMA: SRAT: PXM 7 -> MPIDR 0xf03 -> Node 7
+[    0.000000] percpu: Embedded 10 pages/cpu s605440 r8192 d41728 u655360
+[    0.000000] pcpu-alloc: s605440 r8192 d41728 u655360 alloc=10*65536
+[    0.000000] pcpu-alloc: [0] 00 [0] 01 [0] 02 [0] 03 [0] 04 [0] 05 [0] 06 [0] 07 
+[    0.000000] pcpu-alloc: [1] 08 [1] 09 [1] 10 [1] 11 [1] 12 [1] 13 [1] 14 [1] 15 
+[    0.000000] pcpu-alloc: [2] 16 [2] 17 [2] 18 [2] 19 [2] 20 [2] 21 [2] 22 [2] 23 
+[    0.000000] pcpu-alloc: [3] 24 [3] 25 [3] 26 [3] 27 [3] 28 [3] 29 [3] 30 [3] 31 
+[    0.000000] pcpu-alloc: [4] 32 [4] 33 [4] 34 [4] 35 [4] 36 [4] 37 [4] 38 [4] 39 
+[    0.000000] pcpu-alloc: [5] 40 [5] 41 [5] 42 [5] 43 [5] 44 [5] 45 [5] 46 [5] 47 
+[    0.000000] pcpu-alloc: [6] 48 [6] 49 [6] 50 [6] 51 [6] 52 [6] 53 [6] 54 [6] 55 
+[    0.000000] pcpu-alloc: [7] 56 [7] 57 [7] 58 [7] 59 [7] 60 [7] 61 [7] 62 [7] 63 
+[    0.000000] Detected PIPT I-cache on CPU0
+[    0.000000] CPU features: enabling workaround for Mismatched cache type
+[    0.000000] CPU features: detected: GIC system register CPU interface
+[    0.000000] Built 8 zonelists, mobility grouping on.  Total pages: 498200
+[    0.000000] Policy zone: Normal
+[    0.000000] Kernel command line: BOOT_IMAGE=/vmlinuz-4.19.90-52.23.rt02.v2207.gfb08.ky10.aarch64 root=/dev/mapper/klas-root ro rd.lvm.lv=klas/root rd.lvm.lv=klas/swap acpi=on rhgb quiet console=tty0 crashkernel=1024M,high smmu.bypassdev=0x1000:0x17 smmu.bypassdev=0x1000:0x15 video=efifb:off module_blacklist=phytium_mci_pci module_blacklist=phytium_mci audit=0
+[    0.000000] audit: disabled (until reboot)
+[    0.000000] software IO TLB: mapped [mem 0x03600000-0x07600000] (64MB)
+[    0.000000] Memory: 30392960K/31915968K available (12668K kernel code, 4448K rwdata, 6592K rodata, 6656K init, 4216K bss, 1523008K reserved, 0K cma-reserved)
+[    0.000000] SLUB: HWalign=64, Order=0-3, MinObjects=0, CPUs=64, Nodes=8
+[    0.000000] ftrace: allocating 42150 entries in 11 pages
+[    0.000000] rcu: Preemptible hierarchical RCU implementation.
+[    0.000000] rcu: 	RCU restricting CPUs from NR_CPUS=1024 to nr_cpu_ids=64.
+[    0.000000] rcu: 	RCU priority boosting: priority 1 delay 500 ms.
+[    0.000000] 	No expedited grace period (rcu_normal_after_boot).
+[    0.000000] 	Tasks RCU enabled.
+[    0.000000] rcu: Adjusting geometry for rcu_fanout_leaf=16, nr_cpu_ids=64
+[    0.000000] NR_IRQS: 64, nr_irqs: 64, preallocated irqs: 0
+[    0.000000] GICv3: GIC: Using split EOI/Deactivate mode
+[    0.000000] GICv3: Distributor has no Range Selector support
+[    0.000000] GICv3: no VLPI support, no direct LPI support
+[    0.000000] GICv3: CPU0: found redistributor 0 region 0:0x000008002a800000
+[    0.000000] ITS [mem 0x8002a020000-0x8002a03ffff]
+[    0.000000] ITS@0x000008002a020000: allocated 65536 Devices @8000600000 (flat, esz 8, psz 64K, shr 0)
+[    0.000000] ITS: using cache flushing for cmd queue
+[    0.000000] GICv3: using LPI property table @0x00000080005a0000
+[    0.000000] GIC: using cache flushing for LPI property table
+[    0.000000] GICv3: CPU0: using allocated LPI pending table @0x00000080005c0000
+[    0.000000] rcu: 	Offload RCU callbacks from CPUs: (none).
+[    0.000000] arch_timer: cp15 timer(s) running at 50.00MHz (phys).
+[    0.000000] clocksource: arch_sys_counter: mask: 0xffffffffffffff max_cycles: 0xb8812736b, max_idle_ns: 440795202655 ns
+[    0.000001] sched_clock: 56 bits at 50MHz, resolution 20ns, wraps every 4398046511100ns
+[    0.000168] Console: colour dummy device 80x25
+[    0.000178] console [tty0] enabled
+[    0.000681] mempolicy: Enabling automatic NUMA balancing. Configure with numa_balancing= or the kernel.numa_balancing sysctl
+[    0.000693] ACPI: Core revision 20180810
+[    0.001512] Calibrating delay loop (skipped), value calculated using timer frequency.. 100.00 BogoMIPS (lpj=500000)
+[    0.001516] pid_max: default: 65536 minimum: 512
+[    0.003330] Security Framework initialized
+[    0.003332] LSM: module capability registered, index 0
+[    0.003336] KYSEC: Disabled.
+[    0.003415] Box:  Disabled.
+[    0.003416] AppArmor: AppArmor disabled by boot time parameter
+[    0.003417] KIC: Disabled.
+[    0.009680] Dentry cache hash table entries: 4194304 (order: 10, 67108864 bytes)
+[    0.052952] Inode-cache hash table entries: 2097152 (order: 8, 16777216 bytes)
+[    0.053372] Mount-cache hash table entries: 65536 (order: 3, 524288 bytes)
+[    0.053418] Mountpoint-cache hash table entries: 65536 (order: 3, 524288 bytes)
+[    0.055764] ACPI PPTT: No PPTT table found, cpu topology may be inaccurate
+[    0.120135] ASID allocator initialised with 32768 entries
+[    0.160115] rcu: Hierarchical SRCU implementation.
+[    0.220642] Platform MSI: ITS@0x8002a020000 domain created
+[    0.220662] PCI/MSI: ITS@0x8002a020000 domain created
+[    0.220675] EFI runtime services will be disabled.
+[    0.240154] smp: Bringing up secondary CPUs ...
+[    0.410811] Detected PIPT I-cache on CPU1
+[    0.410821] GICv3: CPU1: found redistributor 1 region 1:0x000008002a820000
+[    0.410856] GICv3: CPU1: using allocated LPI pending table @0x00000080005d0000
+[    0.410875] CPU1: Booted secondary processor 0x0000000001 [0x701f6622]
+[    0.560508] Detected PIPT I-cache on CPU2
+[    0.560515] GICv3: CPU2: found redistributor 2 region 2:0x000008002a840000
+[    0.560545] GICv3: CPU2: using allocated LPI pending table @0x00000080005e0000
+[    0.560558] CPU2: Booted secondary processor 0x0000000002 [0x701f6622]
+[    0.700548] Detected PIPT I-cache on CPU3
+[    0.700555] GICv3: CPU3: found redistributor 3 region 3:0x000008002a860000
+[    0.700584] GICv3: CPU3: using allocated LPI pending table @0x00000080005f0000
+[    0.700597] CPU3: Booted secondary processor 0x0000000003 [0x701f6622]
+[    0.841170] Detected PIPT I-cache on CPU4
+[    0.841180] GICv3: CPU4: found redistributor 100 region 4:0x000008002a880000
+[    0.841797] GICv3: CPU4: using allocated LPI pending table @0x0000008000680000
+[    0.841811] CPU4: Booted secondary processor 0x0000000100 [0x701f6622]
+[    0.991835] Detected PIPT I-cache on CPU5
+[    0.992283] GICv3: CPU5: found redistributor 101 region 5:0x000008002a8a0000
+[    0.992436] GICv3: CPU5: using allocated LPI pending table @0x0000008000690000
+[    0.992447] CPU5: Booted secondary processor 0x0000000101 [0x701f6622]
+[    1.141837] Detected PIPT I-cache on CPU6
+[    1.141845] GICv3: CPU6: found redistributor 102 region 6:0x000008002a8c0000
+[    1.142450] GICv3: CPU6: using allocated LPI pending table @0x00000080006a0000
+[    1.142461] CPU6: Booted secondary processor 0x0000000102 [0x701f6622]
+[    1.291842] Detected PIPT I-cache on CPU7
+[    1.291851] GICv3: CPU7: found redistributor 103 region 7:0x000008002a8e0000
+[    1.291877] GICv3: CPU7: using allocated LPI pending table @0x00000080006b0000
+[    1.292311] CPU7: Booted secondary processor 0x0000000103 [0x701f6622]
+[    1.441895] Detected PIPT I-cache on CPU8
+[    1.441908] GICv3: CPU8: found redistributor 200 region 8:0x000008002a900000
+[    1.442478] GICv3: CPU8: using allocated LPI pending table @0x00000080006c0000
+[    1.442495] CPU8: Booted secondary processor 0x0000000200 [0x701f6622]
+[    1.591761] Detected PIPT I-cache on CPU9
+[    1.591770] GICv3: CPU9: found redistributor 201 region 9:0x000008002a920000
+[    1.591796] GICv3: CPU9: using allocated LPI pending table @0x00000080006d0000
+[    1.591809] CPU9: Booted secondary processor 0x0000000201 [0x701f6622]
+[    1.744201] Detected PIPT I-cache on CPU10
+[    1.744211] GICv3: CPU10: found redistributor 202 region 10:0x000008002a940000
+[    1.744237] GICv3: CPU10: using allocated LPI pending table @0x00000080006e0000
+[    1.744249] CPU10: Booted secondary processor 0x0000000202 [0x701f6622]
+[    1.894197] Detected PIPT I-cache on CPU11
+[    1.894207] GICv3: CPU11: found redistributor 203 region 11:0x000008002a960000
+[    1.894234] GICv3: CPU11: using allocated LPI pending table @0x00000080006f0000
+[    1.894245] CPU11: Booted secondary processor 0x0000000203 [0x701f6622]
+[    2.045224] Detected PIPT I-cache on CPU12
+[    2.045239] GICv3: CPU12: found redistributor 300 region 12:0x000008002a980000
+[    2.046302] GICv3: CPU12: using allocated LPI pending table @0x0000008000700000
+[    2.046319] CPU12: Booted secondary processor 0x0000000300 [0x701f6622]
+[    2.194904] Detected PIPT I-cache on CPU13
+[    2.194916] GICv3: CPU13: found redistributor 301 region 13:0x000008002a9a0000
+[    2.194942] GICv3: CPU13: using allocated LPI pending table @0x0000008000710000
+[    2.194954] CPU13: Booted secondary processor 0x0000000301 [0x701f6622]
+[    2.344311] Detected PIPT I-cache on CPU14
+[    2.344675] GICv3: CPU14: found redistributor 302 region 14:0x000008002a9c0000
+[    2.344828] GICv3: CPU14: using allocated LPI pending table @0x0000008000720000
+[    2.344840] CPU14: Booted secondary processor 0x0000000302 [0x701f6622]
+[    2.494323] Detected PIPT I-cache on CPU15
+[    2.494335] GICv3: CPU15: found redistributor 303 region 15:0x000008002a9e0000
+[    2.494842] GICv3: CPU15: using allocated LPI pending table @0x0000008000730000
+[    2.494854] CPU15: Booted secondary processor 0x0000000303 [0x701f6622]
+[    2.645914] Detected PIPT I-cache on CPU16
+[    2.645932] GICv3: CPU16: found redistributor 400 region 16:0x000008002aa00000
+[    2.646429] GICv3: CPU16: using allocated LPI pending table @0x0000008000740000
+[    2.646449] CPU16: Booted secondary processor 0x0000000400 [0x701f6622]
+[    2.795774] Detected PIPT I-cache on CPU17
+[    2.795788] GICv3: CPU17: found redistributor 401 region 17:0x000008002aa20000
+[    2.795816] GICv3: CPU17: using allocated LPI pending table @0x0000008000750000
+[    2.795830] CPU17: Booted secondary processor 0x0000000401 [0x701f6622]
+[    2.946381] Detected PIPT I-cache on CPU18
+[    2.946395] GICv3: CPU18: found redistributor 402 region 18:0x000008002aa40000
+[    2.946424] GICv3: CPU18: using allocated LPI pending table @0x0000008000760000
+[    2.946438] CPU18: Booted secondary processor 0x0000000402 [0x701f6622]
+[    3.094649] Detected PIPT I-cache on CPU19
+[    3.094664] GICv3: CPU19: found redistributor 403 region 19:0x000008002aa60000
+[    3.094693] GICv3: CPU19: using allocated LPI pending table @0x0000008000770000
+[    3.094706] CPU19: Booted secondary processor 0x0000000403 [0x701f6622]
+[    3.247948] Detected PIPT I-cache on CPU20
+[    3.247969] GICv3: CPU20: found redistributor 500 region 20:0x000008002aa80000
+[    3.248425] GICv3: CPU20: using allocated LPI pending table @0x0000008000780000
+[    3.248447] CPU20: Booted secondary processor 0x0000000500 [0x701f6622]
+[    3.397252] Detected PIPT I-cache on CPU21
+[    3.397322] GICv3: CPU21: found redistributor 501 region 21:0x000008002aaa0000
+[    3.397902] GICv3: CPU21: using allocated LPI pending table @0x0000008000790000
+[    3.397915] CPU21: Booted secondary processor 0x0000000501 [0x701f6622]
+[    3.545412] Detected PIPT I-cache on CPU22
+[    3.545429] GICv3: CPU22: found redistributor 502 region 22:0x000008002aac0000
+[    3.545458] GICv3: CPU22: using allocated LPI pending table @0x00000080007a0000
+[    3.545471] CPU22: Booted secondary processor 0x0000000502 [0x701f6622]
+[    3.697488] Detected PIPT I-cache on CPU23
+[    3.697505] GICv3: CPU23: found redistributor 503 region 23:0x000008002aae0000
+[    3.697534] GICv3: CPU23: using allocated LPI pending table @0x00000080007b0000
+[    3.697548] CPU23: Booted secondary processor 0x0000000503 [0x701f6622]
+[    3.848278] Detected PIPT I-cache on CPU24
+[    3.848300] GICv3: CPU24: found redistributor 600 region 24:0x000008002ab00000
+[    3.848713] GICv3: CPU24: using allocated LPI pending table @0x00000080007c0000
+[    3.848733] CPU24: Booted secondary processor 0x0000000600 [0x701f6622]
+[    3.998310] Detected PIPT I-cache on CPU25
+[    3.998327] GICv3: CPU25: found redistributor 601 region 25:0x000008002ab20000
+[    3.998355] GICv3: CPU25: using allocated LPI pending table @0x00000080007d0000
+[    3.998368] CPU25: Booted secondary processor 0x0000000601 [0x701f6622]
+[    4.149286] Detected PIPT I-cache on CPU26
+[    4.149378] GICv3: CPU26: found redistributor 602 region 26:0x000008002ab40000
+[    4.149904] GICv3: CPU26: using allocated LPI pending table @0x00000080007e0000
+[    4.149917] CPU26: Booted secondary processor 0x0000000602 [0x701f6622]
+[    4.296873] Detected PIPT I-cache on CPU27
+[    4.297391] GICv3: CPU27: found redistributor 603 region 27:0x000008002ab60000
+[    4.297533] GICv3: CPU27: using allocated LPI pending table @0x00000080007f0000
+[    4.297546] CPU27: Booted secondary processor 0x0000000603 [0x701f6622]
+[    4.447559] Detected PIPT I-cache on CPU28
+[    4.447789] GICv3: CPU28: found redistributor 700 region 28:0x000008002ab80000
+[    4.449591] GICv3: CPU28: using allocated LPI pending table @0x0000008000800000
+[    4.449611] CPU28: Booted secondary processor 0x0000000700 [0x701f6622]
+[    4.597566] Detected PIPT I-cache on CPU29
+[    4.597586] GICv3: CPU29: found redistributor 701 region 29:0x000008002aba0000
+[    4.597613] GICv3: CPU29: using allocated LPI pending table @0x0000008000810000
+[    4.598174] CPU29: Booted secondary processor 0x0000000701 [0x701f6622]
+[    4.746830] Detected PIPT I-cache on CPU30
+[    4.747378] GICv3: CPU30: found redistributor 702 region 30:0x000008002abc0000
+[    4.749117] GICv3: CPU30: using allocated LPI pending table @0x0000008000820000
+[    4.749471] CPU30: Booted secondary processor 0x0000000702 [0x701f6622]
+[    4.897577] Detected PIPT I-cache on CPU31
+[    4.897598] GICv3: CPU31: found redistributor 703 region 31:0x000008002abe0000
+[    4.899286] GICv3: CPU31: using allocated LPI pending table @0x0000008000830000
+[    4.899474] CPU31: Booted secondary processor 0x0000000703 [0x701f6622]
+[    5.048684] Detected PIPT I-cache on CPU32
+[    5.049479] GICv3: CPU32: found redistributor 800 region 32:0x000008002ac00000
+[    5.050158] GICv3: CPU32: using allocated LPI pending table @0x0000008000840000
+[    5.050321] CPU32: Booted secondary processor 0x0000000800 [0x701f6622]
+[    5.196025] Detected PIPT I-cache on CPU33
+[    5.196182] GICv3: CPU33: found redistributor 801 region 33:0x000008002ac20000
+[    5.196322] GICv3: CPU33: using allocated LPI pending table @0x0000008000850000
+[    5.196335] CPU33: Booted secondary processor 0x0000000801 [0x701f6622]
+[    5.346015] Detected PIPT I-cache on CPU34
+[    5.346152] GICv3: CPU34: found redistributor 802 region 34:0x000008002ac40000
+[    5.346291] GICv3: CPU34: using allocated LPI pending table @0x0000008000860000
+[    5.346304] CPU34: Booted secondary processor 0x0000000802 [0x701f6622]
+[    5.494955] Detected PIPT I-cache on CPU35
+[    5.494976] GICv3: CPU35: found redistributor 803 region 35:0x000008002ac60000
+[    5.495007] GICv3: CPU35: using allocated LPI pending table @0x0000008000870000
+[    5.495020] CPU35: Booted secondary processor 0x0000000803 [0x701f6622]
+[    5.646866] Detected PIPT I-cache on CPU36
+[    5.646891] GICv3: CPU36: found redistributor 900 region 36:0x000008002ac80000
+[    5.647614] GICv3: CPU36: using allocated LPI pending table @0x0000008000880000
+[    5.647634] CPU36: Booted secondary processor 0x0000000900 [0x701f6622]
+[    5.796091] Detected PIPT I-cache on CPU37
+[    5.796208] GICv3: CPU37: found redistributor 901 region 37:0x000008002aca0000
+[    5.796346] GICv3: CPU37: using allocated LPI pending table @0x0000008000890000
+[    5.796360] CPU37: Booted secondary processor 0x0000000901 [0x701f6622]
+[    5.944334] Detected PIPT I-cache on CPU38
+[    5.944357] GICv3: CPU38: found redistributor 902 region 38:0x000008002acc0000
+[    5.944389] GICv3: CPU38: using allocated LPI pending table @0x00000080008a0000
+[    5.944402] CPU38: Booted secondary processor 0x0000000902 [0x701f6622]
+[    6.094755] Detected PIPT I-cache on CPU39
+[    6.094779] GICv3: CPU39: found redistributor 903 region 39:0x000008002ace0000
+[    6.094811] GICv3: CPU39: using allocated LPI pending table @0x00000080008b0000
+[    6.094824] CPU39: Booted secondary processor 0x0000000903 [0x701f6622]
+[    6.238268] Detected PIPT I-cache on CPU40
+[    6.238404] GICv3: CPU40: found redistributor a00 region 40:0x000008002ad00000
+[    6.238995] GICv3: CPU40: using allocated LPI pending table @0x00000080008c0000
+[    6.239539] CPU40: Booted secondary processor 0x0000000a00 [0x701f6622]
+[    6.384950] Detected PIPT I-cache on CPU41
+[    6.384976] GICv3: CPU41: found redistributor a01 region 41:0x000008002ad20000
+[    6.385008] GICv3: CPU41: using allocated LPI pending table @0x00000080008d0000
+[    6.385021] CPU41: Booted secondary processor 0x0000000a01 [0x701f6622]
+[    6.534099] Detected PIPT I-cache on CPU42
+[    6.534125] GICv3: CPU42: found redistributor a02 region 42:0x000008002ad40000
+[    6.534157] GICv3: CPU42: using allocated LPI pending table @0x00000080008e0000
+[    6.534171] CPU42: Booted secondary processor 0x0000000a02 [0x701f6622]
+[    6.683892] Detected PIPT I-cache on CPU43
+[    6.683919] GICv3: CPU43: found redistributor a03 region 43:0x000008002ad60000
+[    6.683951] GICv3: CPU43: using allocated LPI pending table @0x00000080008f0000
+[    6.683965] CPU43: Booted secondary processor 0x0000000a03 [0x701f6622]
+[    6.836538] Detected PIPT I-cache on CPU44
+[    6.836570] GICv3: CPU44: found redistributor b00 region 44:0x000008002ad80000
+[    6.837300] GICv3: CPU44: using allocated LPI pending table @0x0000008000900000
+[    6.837569] CPU44: Booted secondary processor 0x0000000b00 [0x701f6622]
+[    6.984403] Detected PIPT I-cache on CPU45
+[    6.984432] GICv3: CPU45: found redistributor b01 region 45:0x000008002ada0000
+[    6.984461] GICv3: CPU45: using allocated LPI pending table @0x0000008000910000
+[    6.984475] CPU45: Booted secondary processor 0x0000000b01 [0x701f6622]
+[    7.133741] Detected PIPT I-cache on CPU46
+[    7.133771] GICv3: CPU46: found redistributor b02 region 46:0x000008002adc0000
+[    7.133904] GICv3: CPU46: using allocated LPI pending table @0x0000008000920000
+[    7.133918] CPU46: Booted secondary processor 0x0000000b02 [0x701f6622]
+[    7.282575] Detected PIPT I-cache on CPU47
+[    7.282604] GICv3: CPU47: found redistributor b03 region 47:0x000008002ade0000
+[    7.282634] GICv3: CPU47: using allocated LPI pending table @0x0000008000930000
+[    7.282648] CPU47: Booted secondary processor 0x0000000b03 [0x701f6622]
+[    7.426238] Detected PIPT I-cache on CPU48
+[    7.426277] GICv3: CPU48: found redistributor c00 region 48:0x000008002ae00000
+[    7.426327] GICv3: CPU48: using allocated LPI pending table @0x0000008000940000
+[    7.426353] CPU48: Booted secondary processor 0x0000000c00 [0x701f6622]
+[    7.574477] Detected PIPT I-cache on CPU49
+[    7.574511] GICv3: CPU49: found redistributor c01 region 49:0x000008002ae20000
+[    7.574678] GICv3: CPU49: using allocated LPI pending table @0x0000008000950000
+[    7.574702] CPU49: Booted secondary processor 0x0000000c01 [0x701f6622]
+[    7.723308] Detected PIPT I-cache on CPU50
+[    7.723342] GICv3: CPU50: found redistributor c02 region 50:0x000008002ae40000
+[    7.723488] GICv3: CPU50: using allocated LPI pending table @0x0000008000960000
+[    7.723503] CPU50: Booted secondary processor 0x0000000c02 [0x701f6622]
+[    7.872598] Detected PIPT I-cache on CPU51
+[    7.872633] GICv3: CPU51: found redistributor c03 region 51:0x000008002ae60000
+[    7.872769] GICv3: CPU51: using allocated LPI pending table @0x0000008000970000
+[    7.872785] CPU51: Booted secondary processor 0x0000000c03 [0x701f6622]
+[    8.015191] Detected PIPT I-cache on CPU52
+[    8.015232] GICv3: CPU52: found redistributor d00 region 52:0x000008002ae80000
+[    8.015286] GICv3: CPU52: using allocated LPI pending table @0x0000008000980000
+[    8.015314] CPU52: Booted secondary processor 0x0000000d00 [0x701f6622]
+[    8.164072] Detected PIPT I-cache on CPU53
+[    8.164108] GICv3: CPU53: found redistributor d01 region 53:0x000008002aea0000
+[    8.164326] GICv3: CPU53: using allocated LPI pending table @0x0000008000990000
+[    8.164392] CPU53: Booted secondary processor 0x0000000d01 [0x701f6622]
+[    8.313299] Detected PIPT I-cache on CPU54
+[    8.313336] GICv3: CPU54: found redistributor d02 region 54:0x000008002aec0000
+[    8.313441] GICv3: CPU54: using allocated LPI pending table @0x00000080009a0000
+[    8.313456] CPU54: Booted secondary processor 0x0000000d02 [0x701f6622]
+[    8.452780] Detected PIPT I-cache on CPU55
+[    8.452817] GICv3: CPU55: found redistributor d03 region 55:0x000008002aee0000
+[    8.452911] GICv3: CPU55: using allocated LPI pending table @0x00000080009b0000
+[    8.452927] CPU55: Booted secondary processor 0x0000000d03 [0x701f6622]
+[    8.594138] Detected PIPT I-cache on CPU56
+[    8.594180] GICv3: CPU56: found redistributor e00 region 56:0x000008002af00000
+[    8.594230] GICv3: CPU56: using allocated LPI pending table @0x00000080009c0000
+[    8.594305] CPU56: Booted secondary processor 0x0000000e00 [0x701f6622]
+[    8.743394] Detected PIPT I-cache on CPU57
+[    8.743430] GICv3: CPU57: found redistributor e01 region 57:0x000008002af20000
+[    8.743504] GICv3: CPU57: using allocated LPI pending table @0x00000080009d0000
+[    8.743519] CPU57: Booted secondary processor 0x0000000e01 [0x701f6622]
+[    8.882856] Detected PIPT I-cache on CPU58
+[    8.882892] GICv3: CPU58: found redistributor e02 region 58:0x000008002af40000
+[    8.882966] GICv3: CPU58: using allocated LPI pending table @0x00000080009e0000
+[    8.882990] CPU58: Booted secondary processor 0x0000000e02 [0x701f6622]
+[    9.022890] Detected PIPT I-cache on CPU59
+[    9.022927] GICv3: CPU59: found redistributor e03 region 59:0x000008002af60000
+[    9.022996] GICv3: CPU59: using allocated LPI pending table @0x00000080009f0000
+[    9.023012] CPU59: Booted secondary processor 0x0000000e03 [0x701f6622]
+[    9.163526] Detected PIPT I-cache on CPU60
+[    9.163569] GICv3: CPU60: found redistributor f00 region 60:0x000008002af80000
+[    9.163660] GICv3: CPU60: using allocated LPI pending table @0x0000008000a00000
+[    9.163688] CPU60: Booted secondary processor 0x0000000f00 [0x701f6622]
+[    9.313314] Detected PIPT I-cache on CPU61
+[    9.313352] GICv3: CPU61: found redistributor f01 region 61:0x000008002afa0000
+[    9.313386] GICv3: CPU61: using allocated LPI pending table @0x0000008000a10000
+[    9.313402] CPU61: Booted secondary processor 0x0000000f01 [0x701f6622]
+[    9.453261] Detected PIPT I-cache on CPU62
+[    9.453310] GICv3: CPU62: found redistributor f02 region 62:0x000008002afc0000
+[    9.453343] GICv3: CPU62: using allocated LPI pending table @0x0000008000a20000
+[    9.453358] CPU62: Booted secondary processor 0x0000000f02 [0x701f6622]
+[    9.593059] Detected PIPT I-cache on CPU63
+[    9.593098] GICv3: CPU63: found redistributor f03 region 63:0x000008002afe0000
+[    9.593130] GICv3: CPU63: using allocated LPI pending table @0x0000008000a30000
+[    9.593146] CPU63: Booted secondary processor 0x0000000f03 [0x701f6622]
+[    9.593364] smp: Brought up 8 nodes, 64 CPUs
+[    9.593371] SMP: Total of 64 processors activated.
+[    9.593376] CPU features: detected: CRC32 instructions
+[    9.608442] CPU: All CPU(s) started at EL2
+[    9.608554] alternatives: patching kernel code
+[    9.618729] devtmpfs: initialized
+[    9.620710] clocksource: jiffies: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 19112604462750000 ns
+[    9.620734] futex hash table entries: 16384 (order: 4, 1048576 bytes)
+[    9.621695] pinctrl core: initialized pinctrl subsystem
+[    9.621901] SMBIOS 3.2.0 present.
+[    9.621906] DMI: Phytium FT-2000+/64/FT-2000+/64, BIOS V1006 May 16 2025
+[    9.622922] NET: Registered protocol family 16
+[    9.624184] cpuidle: using governor menu
+[    9.624368] hw-breakpoint: found 6 breakpoint and 4 watchpoint registers.
+[    9.625273] DMA: preallocated 256 KiB pool for atomic allocations
+[    9.625530] ACPI: bus type PCI registered
+[    9.625533] acpiphp: ACPI Hot Plug PCI Controller Driver version: 0.5
+[    9.625657] Serial: AMBA PL011 UART driver
+[    9.633702] HugeTLB registered 2.00 MiB page size, pre-allocated 0 pages
+[    9.633705] HugeTLB registered 512 MiB page size, pre-allocated 0 pages
+[    9.636271] ACPI: Added _OSI(Module Device)
+[    9.636274] ACPI: Added _OSI(Processor Device)
+[    9.636276] ACPI: Added _OSI(3.0 _SCP Extensions)
+[    9.636278] ACPI: Added _OSI(Processor Aggregator Device)
+[    9.636281] ACPI: Added _OSI(Linux-Dell-Video)
+[    9.636283] ACPI: Added _OSI(Linux-Lenovo-NV-HDMI-Audio)
+[    9.637903] ACPI: 2 ACPI AML tables successfully acquired and loaded
+[    9.643372] ACPI: Interpreter enabled
+[    9.643376] ACPI: Using GIC for interrupt routing
+[    9.643404] ACPI: MCFG table detected, 1 entries
+[    9.656063] ACPI: PCI Interrupt Link [LNKA] (IRQs *83)
+[    9.656091] ACPI: PCI Interrupt Link [LNKB] (IRQs *84)
+[    9.656115] ACPI: PCI Interrupt Link [LNKC] (IRQs *85)
+[    9.656139] ACPI: PCI Interrupt Link [LNKD] (IRQs *86)
+[    9.656378] ACPI: PCI Root Bridge [PCI0] (domain 0000 [bus 00-ff])
+[    9.656384] acpi PNP0A08:00: _OSC: OS supports [ExtendedConfig ASPM ClockPM Segments MSI EDR]
+[    9.656598] acpi PNP0A08:00: _OSC: platform does not support [PCIeHotplug SHPCHotplug PME AER LTR DPC]
+[    9.656792] acpi PNP0A08:00: _OSC: OS now controls [PCIeCapability]
+[    9.657164] acpi PNP0A08:00: ECAM area [mem 0x80040000000-0x8004fffffff] reserved by PNP0C02:00
+[    9.657454] acpi PNP0A08:00: ECAM at [mem 0x80040000000-0x8004fffffff] for [bus 00-ff]
+[    9.657694] Remapped I/O 0x0000080050000000 to [io  0x0000-0xefffff window]
+[    9.657794] PCI host bridge to bus 0000:00
+[    9.657798] pci_bus 0000:00: root bus resource [io  0x0000-0xefffff window]
+[    9.657802] pci_bus 0000:00: root bus resource [mem 0x80060000000-0x8007fffffff window] (bus address [0x60000000-0x7fffffff])
+[    9.657805] pci_bus 0000:00: root bus resource [mem 0x82000000000-0x83fffffffff window] (bus address [0x2000000000-0x3fffffffff])
+[    9.657809] pci_bus 0000:00: root bus resource [bus 00-ff]
+[    9.657826] pci 0000:00:00.0: [17cd:fc16] type 01 class 0x060400
+[    9.657842] pci 0000:00:00.0: reg 0x10: [mem 0x82101000000-0x821013fffff 64bit]
+[    9.657889] pci 0000:00:00.0: supports D1
+[    9.657892] pci 0000:00:00.0: PME# supported from D0 D1 D3hot
+[    9.658035] pci 0000:00:01.0: [17cd:fc08] type 01 class 0x060400
+[    9.658049] pci 0000:00:01.0: reg 0x10: [mem 0x82100c00000-0x82100ffffff 64bit]
+[    9.658094] pci 0000:00:01.0: supports D1
+[    9.658096] pci 0000:00:01.0: PME# supported from D0 D1 D3hot
+[    9.658210] pci 0000:00:02.0: [17cd:fc01] type 01 class 0x060400
+[    9.658224] pci 0000:00:02.0: reg 0x10: [mem 0x82100800000-0x82100bfffff 64bit]
+[    9.658268] pci 0000:00:02.0: supports D1
+[    9.658270] pci 0000:00:02.0: PME# supported from D0 D1 D3hot
+[    9.658385] pci 0000:00:03.0: [17cd:fc16] type 01 class 0x060400
+[    9.658405] pci 0000:00:03.0: reg 0x10: [mem 0x82100400000-0x821007fffff 64bit]
+[    9.658466] pci 0000:00:03.0: supports D1
+[    9.658468] pci 0000:00:03.0: PME# supported from D0 D1 D3hot
+[    9.658592] pci 0000:00:04.0: [17cd:fc08] type 01 class 0x060400
+[    9.658613] pci 0000:00:04.0: reg 0x10: [mem 0x82100000000-0x821003fffff 64bit]
+[    9.658673] pci 0000:00:04.0: supports D1
+[    9.658675] pci 0000:00:04.0: PME# supported from D0 D1 D3hot
+[    9.658863] pci 0000:01:00.0: [10b5:8748] type 01 class 0x060400
+[    9.658892] pci 0000:01:00.0: reg 0x10: [mem 0x80061000000-0x8006103ffff 64bit]
+[    9.658983] pci 0000:01:00.0: PME# supported from D0 D3hot D3cold
+[    9.692438] pci 0000:02:01.0: [10b5:8748] type 01 class 0x060400
+[    9.692583] pci 0000:02:01.0: PME# supported from D0 D3hot D3cold
+[    9.692757] pci 0000:02:08.0: [10b5:8748] type 01 class 0x060400
+[    9.692908] pci 0000:02:08.0: PME# supported from D0 D3hot D3cold
+[    9.693062] pci 0000:02:09.0: [10b5:8748] type 01 class 0x060400
+[    9.693212] pci 0000:02:09.0: PME# supported from D0 D3hot D3cold
+[    9.693390] pci 0000:02:10.0: [10b5:8748] type 01 class 0x060400
+[    9.693541] pci 0000:02:10.0: PME# supported from D0 D3hot D3cold
+[    9.693697] pci 0000:02:11.0: [10b5:8748] type 01 class 0x060400
+[    9.693847] pci 0000:02:11.0: PME# supported from D0 D3hot D3cold
+[    9.694078] pci 0000:03:00.0: [10ee:7028] type 00 class 0x058000
+[    9.694106] pci 0000:03:00.0: reg 0x10: [mem 0x80060000000-0x80060ffffff]
+[    9.694240] pci 0000:03:00.0: PME# supported from D0 D1 D2 D3hot
+[    9.694710] pci 0000:08:00.0: [10b5:8748] type 01 class 0x060400
+[    9.694739] pci 0000:08:00.0: reg 0x10: [mem 0x80062300000-0x8006233ffff 64bit]
+[    9.694829] pci 0000:08:00.0: PME# supported from D0 D3hot D3cold
+[    9.733458] pci 0000:09:01.0: [10b5:8748] type 01 class 0x060400
+[    9.733611] pci 0000:09:01.0: PME# supported from D0 D3hot D3cold
+[    9.733790] pci 0000:09:02.0: [10b5:8748] type 01 class 0x060400
+[    9.733940] pci 0000:09:02.0: PME# supported from D0 D3hot D3cold
+[    9.734099] pci 0000:09:08.0: [10b5:8748] type 01 class 0x060400
+[    9.734248] pci 0000:09:08.0: PME# supported from D0 D3hot D3cold
+[    9.734400] pci 0000:09:09.0: [10b5:8748] type 01 class 0x060400
+[    9.734537] pci 0000:09:09.0: PME# supported from D0 D3hot D3cold
+[    9.734686] pci 0000:09:0a.0: [10b5:8748] type 01 class 0x060400
+[    9.734834] pci 0000:09:0a.0: PME# supported from D0 D3hot D3cold
+[    9.734989] pci 0000:09:0b.0: [10b5:8748] type 01 class 0x060400
+[    9.735137] pci 0000:09:0b.0: PME# supported from D0 D3hot D3cold
+[    9.735295] pci 0000:09:10.0: [10b5:8748] type 01 class 0x060400
+[    9.735427] pci 0000:09:10.0: PME# supported from D0 D3hot D3cold
+[    9.735575] pci 0000:09:11.0: [10b5:8748] type 01 class 0x060400
+[    9.735712] pci 0000:09:11.0: PME# supported from D0 D3hot D3cold
+[    9.736134] pci 0000:0d:00.0: [8088:0107] type 00 class 0x020000
+[    9.736184] pci 0000:0d:00.0: reg 0x10: [mem 0x80062200000-0x8006221ffff 64bit]
+[    9.736222] pci 0000:0d:00.0: reg 0x20: [mem 0x80062280000-0x80062283fff 64bit]
+[    9.736234] pci 0000:0d:00.0: reg 0x30: [mem 0xfff80000-0xffffffff pref]
+[    9.736358] pci 0000:0d:00.0: PME# supported from D0 D3hot
+[    9.736419] pci 0000:0d:00.0: reg 0x17c: [mem 0x00000000-0x0000ffff 64bit]
+[    9.736422] pci 0000:0d:00.0: VF(n) BAR0 space: [mem 0x00000000-0x0007ffff 64bit] (contains BAR0 for 8 VFs)
+[    9.736460] pci 0000:0d:00.0: reg 0x18c: [mem 0x00000000-0x0000ffff 64bit]
+[    9.736463] pci 0000:0d:00.0: VF(n) BAR4 space: [mem 0x00000000-0x0007ffff 64bit] (contains BAR4 for 8 VFs)
+[    9.736674] pci 0000:0d:00.1: [8088:0107] type 00 class 0x020000
+[    9.736724] pci 0000:0d:00.1: reg 0x10: [mem 0x80062220000-0x8006223ffff 64bit]
+[    9.736762] pci 0000:0d:00.1: reg 0x20: [mem 0x80062284000-0x80062287fff 64bit]
+[    9.736774] pci 0000:0d:00.1: reg 0x30: [mem 0xfff80000-0xffffffff pref]
+[    9.736898] pci 0000:0d:00.1: PME# supported from D0 D3hot
+[    9.736951] pci 0000:0d:00.1: reg 0x17c: [mem 0x00000000-0x0000ffff 64bit]
+[    9.736954] pci 0000:0d:00.1: VF(n) BAR0 space: [mem 0x00000000-0x0007ffff 64bit] (contains BAR0 for 8 VFs)
+[    9.736992] pci 0000:0d:00.1: reg 0x18c: [mem 0x00000000-0x0000ffff 64bit]
+[    9.736994] pci 0000:0d:00.1: VF(n) BAR4 space: [mem 0x00000000-0x0007ffff 64bit] (contains BAR4 for 8 VFs)
+[    9.737218] pci 0000:0d:00.2: [8088:0107] type 00 class 0x020000
+[    9.737267] pci 0000:0d:00.2: reg 0x10: [mem 0x80062240000-0x8006225ffff 64bit]
+[    9.737305] pci 0000:0d:00.2: reg 0x20: [mem 0x80062288000-0x8006228bfff 64bit]
+[    9.737317] pci 0000:0d:00.2: reg 0x30: [mem 0xfff80000-0xffffffff pref]
+[    9.737442] pci 0000:0d:00.2: PME# supported from D0 D3hot
+[    9.737495] pci 0000:0d:00.2: reg 0x17c: [mem 0x00000000-0x0000ffff 64bit]
+[    9.737498] pci 0000:0d:00.2: VF(n) BAR0 space: [mem 0x00000000-0x0007ffff 64bit] (contains BAR0 for 8 VFs)
+[    9.737536] pci 0000:0d:00.2: reg 0x18c: [mem 0x00000000-0x0000ffff 64bit]
+[    9.737538] pci 0000:0d:00.2: VF(n) BAR4 space: [mem 0x00000000-0x0007ffff 64bit] (contains BAR4 for 8 VFs)
+[    9.737741] pci 0000:0d:00.3: [8088:0107] type 00 class 0x020000
+[    9.737790] pci 0000:0d:00.3: reg 0x10: [mem 0x80062260000-0x8006227ffff 64bit]
+[    9.737828] pci 0000:0d:00.3: reg 0x20: [mem 0x8006228c000-0x8006228ffff 64bit]
+[    9.737840] pci 0000:0d:00.3: reg 0x30: [mem 0xfff80000-0xffffffff pref]
+[    9.737964] pci 0000:0d:00.3: PME# supported from D0 D3hot
+[    9.738017] pci 0000:0d:00.3: reg 0x17c: [mem 0x00000000-0x0000ffff 64bit]
+[    9.738020] pci 0000:0d:00.3: VF(n) BAR0 space: [mem 0x00000000-0x0007ffff 64bit] (contains BAR0 for 8 VFs)
+[    9.738058] pci 0000:0d:00.3: reg 0x18c: [mem 0x00000000-0x0000ffff 64bit]
+[    9.738060] pci 0000:0d:00.3: VF(n) BAR4 space: [mem 0x00000000-0x0007ffff 64bit] (contains BAR4 for 8 VFs)
+[    9.772539] pci 0000:10:00.0: [1db7:dc3a] type 01 class 0x060400
+[    9.772706] pci 0000:10:00.0: PME# supported from D0 D3hot D3cold
+[    9.772799] pci 0000:10:00.0: 63.008 Gb/s available PCIe bandwidth, limited by 8.0 GT/s PCIe x8 link at 0000:00:01.0 (capable of 126.016 Gb/s with 8.0 GT/s PCIe x16 link)
+[    9.802425] pci 0000:11:01.0: [1db7:dc3a] type 01 class 0x060400
+[    9.802602] pci 0000:11:01.0: PME# supported from D0 D3hot D3cold
+[    9.802797] pci 0000:11:02.0: [1db7:dc3a] type 01 class 0x060400
+[    9.802973] pci 0000:11:02.0: PME# supported from D0 D3hot D3cold
+[    9.803219] pci 0000:11:03.0: [1db7:dc3a] type 01 class 0x060400
+[    9.803410] pci 0000:11:03.0: PME# supported from D0 D3hot D3cold
+[    9.803586] pci 0000:11:04.0: [1db7:dc3a] type 01 class 0x060400
+[    9.803762] pci 0000:11:04.0: PME# supported from D0 D3hot D3cold
+[    9.803937] pci 0000:11:05.0: [1db7:dc3a] type 01 class 0x060400
+[    9.804112] pci 0000:11:05.0: PME# supported from D0 D3hot D3cold
+[    9.804286] pci 0000:11:06.0: [1db7:dc3a] type 01 class 0x060400
+[    9.804462] pci 0000:11:06.0: PME# supported from D0 D3hot D3cold
+[    9.804639] pci 0000:11:07.0: [1db7:dc3a] type 01 class 0x060400
+[    9.804815] pci 0000:11:07.0: PME# supported from D0 D3hot D3cold
+[    9.804991] pci 0000:11:08.0: [1db7:dc3a] type 01 class 0x060400
+[    9.805167] pci 0000:11:08.0: PME# supported from D0 D3hot D3cold
+[    9.805344] pci 0000:11:09.0: [1db7:dc3a] type 01 class 0x060400
+[    9.805520] pci 0000:11:09.0: PME# supported from D0 D3hot D3cold
+[    9.805699] pci 0000:11:0a.0: [1db7:dc3a] type 01 class 0x060400
+[    9.805874] pci 0000:11:0a.0: PME# supported from D0 D3hot D3cold
+[    9.806075] pci 0000:11:0b.0: [1db7:dc3a] type 01 class 0x060400
+[    9.806251] pci 0000:11:0b.0: PME# supported from D0 D3hot D3cold
+[    9.806432] pci 0000:11:0c.0: [1db7:dc3a] type 01 class 0x060400
+[    9.806607] pci 0000:11:0c.0: PME# supported from D0 D3hot D3cold
+[    9.806883] pci 0000:12:00.0: [1db7:dc20] type 00 class 0x0b0400
+[    9.806922] pci 0000:12:00.0: reg 0x10: [mem 0x80061c00000-0x80061dfffff]
+[    9.806947] pci 0000:12:00.0: reg 0x18: [mem 0x82000000000-0x8207fffffff 64bit pref]
+[    9.806982] pci 0000:12:00.0: enabling Extended Tags
+[    9.807086] pci 0000:12:00.0: supports D1 D2
+[    9.807088] pci 0000:12:00.0: PME# supported from D0 D1 D2 D3hot D3cold
+[    9.807190] pci 0000:12:00.0: 63.008 Gb/s available PCIe bandwidth, limited by 8.0 GT/s PCIe x8 link at 0000:00:01.0 (capable of 126.016 Gb/s with 8.0 GT/s PCIe x16 link)
+[    9.807298] pci 0000:12:00.1: [1db7:dc21] type 00 class 0x040000
+[    9.807331] pci 0000:12:00.1: reg 0x10: [mem 0x80061a00000-0x80061bfffff]
+[    9.807356] pci 0000:12:00.1: reg 0x18: [mem 0x820e0000000-0x820ffffffff 64bit pref]
+[    9.807391] pci 0000:12:00.1: enabling Extended Tags
+[    9.807613] pci 0000:12:00.2: [1db7:dc22] type 00 class 0x038000
+[    9.807649] pci 0000:12:00.2: reg 0x10: [mem 0x80061800000-0x800619fffff]
+[    9.807680] pci 0000:12:00.2: reg 0x18: [mem 0x82080000000-0x820bfffffff 64bit pref]
+[    9.807724] pci 0000:12:00.2: enabling Extended Tags
+[    9.807948] pci 0000:12:00.3: [1db7:dc3c] type 00 class 0x088000
+[    9.807981] pci 0000:12:00.3: reg 0x10: [mem 0x80061600000-0x800617fffff]
+[    9.808039] pci 0000:12:00.3: enabling Extended Tags
+[    9.808262] pci 0000:12:00.5: [1db7:dc23] type 00 class 0x040100
+[    9.808294] pci 0000:12:00.5: reg 0x10: [mem 0x80061400000-0x800615fffff]
+[    9.808353] pci 0000:12:00.5: enabling Extended Tags
+[    9.808574] pci 0000:12:00.6: [1db7:dc24] type 00 class 0x120000
+[    9.808607] pci 0000:12:00.6: reg 0x10: [mem 0x80061200000-0x800613fffff]
+[    9.808631] pci 0000:12:00.6: reg 0x18: [mem 0x820c0000000-0x820dfffffff 64bit pref]
+[    9.808666] pci 0000:12:00.6: enabling Extended Tags
+[    9.809051] pci 0000:13:00.0: [1db7:dc27] type 00 class 0x0c0330
+[    9.809091] pci 0000:13:00.0: reg 0x10: [mem 0x80062038000-0x8006203ffff]
+[    9.809150] pci 0000:13:00.0: enabling Extended Tags
+[    9.809254] pci 0000:13:00.0: supports D1 D2
+[    9.809256] pci 0000:13:00.0: PME# supported from D0 D1 D2 D3hot D3cold
+[    9.809463] pci 0000:13:00.1: [1db7:dc27] type 00 class 0x0c0330
+[    9.809500] pci 0000:13:00.1: reg 0x10: [mem 0x80062030000-0x80062037fff]
+[    9.809559] pci 0000:13:00.1: enabling Extended Tags
+[    9.809658] pci 0000:13:00.1: supports D1 D2
+[    9.809661] pci 0000:13:00.1: PME# supported from D0 D1 D2 D3hot D3cold
+[    9.809848] pci 0000:13:00.2: [1db7:dc27] type 00 class 0x0c0330
+[    9.809884] pci 0000:13:00.2: reg 0x10: [mem 0x80062028000-0x8006202ffff]
+[    9.809944] pci 0000:13:00.2: enabling Extended Tags
+[    9.810043] pci 0000:13:00.2: supports D1 D2
+[    9.810045] pci 0000:13:00.2: PME# supported from D0 D1 D2 D3hot D3cold
+[    9.810214] pci 0000:13:00.3: [1db7:dc27] type 00 class 0x0c0330
+[    9.810250] pci 0000:13:00.3: reg 0x10: [mem 0x80062020000-0x80062027fff]
+[    9.810309] pci 0000:13:00.3: enabling Extended Tags
+[    9.810408] pci 0000:13:00.3: supports D1 D2
+[    9.810410] pci 0000:13:00.3: PME# supported from D0 D1 D2 D3hot D3cold
+[    9.810578] pci 0000:13:00.4: [1db7:dc27] type 00 class 0x0c0330
+[    9.810615] pci 0000:13:00.4: reg 0x10: [mem 0x80062018000-0x8006201ffff]
+[    9.810674] pci 0000:13:00.4: enabling Extended Tags
+[    9.810773] pci 0000:13:00.4: supports D1 D2
+[    9.810775] pci 0000:13:00.4: PME# supported from D0 D1 D2 D3hot D3cold
+[    9.810944] pci 0000:13:00.5: [1db7:dc27] type 00 class 0x0c0330
+[    9.810980] pci 0000:13:00.5: reg 0x10: [mem 0x80062010000-0x80062017fff]
+[    9.811039] pci 0000:13:00.5: enabling Extended Tags
+[    9.811138] pci 0000:13:00.5: supports D1 D2
+[    9.811140] pci 0000:13:00.5: PME# supported from D0 D1 D2 D3hot D3cold
+[    9.811309] pci 0000:13:00.6: [1db7:dc27] type 00 class 0x0c0330
+[    9.811345] pci 0000:13:00.6: reg 0x10: [mem 0x80062008000-0x8006200ffff]
+[    9.811404] pci 0000:13:00.6: enabling Extended Tags
+[    9.811503] pci 0000:13:00.6: supports D1 D2
+[    9.811506] pci 0000:13:00.6: PME# supported from D0 D1 D2 D3hot D3cold
+[    9.811682] pci 0000:13:00.7: [1db7:dc27] type 00 class 0x0c0330
+[    9.811718] pci 0000:13:00.7: reg 0x10: [mem 0x80062000000-0x80062007fff]
+[    9.811777] pci 0000:13:00.7: enabling Extended Tags
+[    9.811877] pci 0000:13:00.7: supports D1 D2
+[    9.811879] pci 0000:13:00.7: PME# supported from D0 D1 D2 D3hot D3cold
+[    9.812226] pci 0000:14:00.0: [1db7:dc26] type 00 class 0x010601
+[    9.812326] pci 0000:14:00.0: reg 0x24: [mem 0x80061f10000-0x80061f17fff]
+[    9.812349] pci 0000:14:00.0: enabling Extended Tags
+[    9.812456] pci 0000:14:00.0: supports D1 D2
+[    9.812458] pci 0000:14:00.0: PME# supported from D0 D1 D2 D3hot D3cold
+[    9.812666] pci 0000:14:00.1: [1db7:dc34] type 00 class 0x088000
+[    9.812699] pci 0000:14:00.1: reg 0x10: [mem 0x80061f08000-0x80061f0ffff]
+[    9.812760] pci 0000:14:00.1: enabling Extended Tags
+[    9.812987] pci 0000:14:00.2: [1db7:dc34] type 00 class 0x088000
+[    9.813020] pci 0000:14:00.2: reg 0x10: [mem 0x80061f00000-0x80061f07fff]
+[    9.813081] pci 0000:14:00.2: enabling Extended Tags
+[    9.814002] pci 0000:1d:00.0: [1db7:dc35] type 00 class 0xffff00
+[    9.814100] pci 0000:1d:00.0: enabling Extended Tags
+[    9.814206] pci 0000:1d:00.0: supports D1 D2
+[    9.814209] pci 0000:1d:00.0: PME# supported from D0 D1 D2 D3hot D3cold
+[    9.814417] pci 0000:1d:00.7: [1db7:dc2f] type 00 class 0x088000
+[    9.814451] pci 0000:1d:00.7: reg 0x10: [mem 0x80061e00000-0x80061e07fff]
+[    9.814734] pci 0000:1d:01.3: [1db7:dc2e] type 00 class 0x070000
+[    9.814768] pci 0000:1d:01.3: reg 0x10: [mem 0x00000000-0x00007fff]
+[    9.815050] pci 0000:1d:01.4: [1db7:dc2e] type 00 class 0x070000
+[    9.815084] pci 0000:1d:01.4: reg 0x10: [mem 0x00000000-0x00007fff]
+[    9.815365] pci 0000:1d:02.0: [1db7:dc2e] type 00 class 0x070000
+[    9.815399] pci 0000:1d:02.0: reg 0x10: [mem 0x00000000-0x00007fff]
+[    9.815689] pci 0000:1d:02.4: [1db7:dc2e] type 00 class 0x070000
+[    9.815723] pci 0000:1d:02.4: reg 0x10: [mem 0x00000000-0x00007fff]
+[    9.816005] pci 0000:1d:02.5: [1db7:dc2e] type 00 class 0x070000
+[    9.816038] pci 0000:1d:02.5: reg 0x10: [mem 0x00000000-0x00007fff]
+[    9.816319] pci 0000:1d:02.6: [1db7:dc2e] type 00 class 0x070000
+[    9.816352] pci 0000:1d:02.6: reg 0x10: [mem 0x00000000-0x00007fff]
+[    9.816633] pci 0000:1d:02.7: [1db7:dc38] type 00 class 0x088000
+[    9.816667] pci 0000:1d:02.7: reg 0x10: [mem 0x00000000-0x00007fff]
+[    9.816727] pci 0000:1d:02.7: enabling Extended Tags
+[    9.816953] pci 0000:1d:03.0: [1db7:dc36] type 00 class 0x088000
+[    9.816987] pci 0000:1d:03.0: reg 0x10: [mem 0x00000000-0x00007fff]
+[    9.817047] pci 0000:1d:03.0: enabling Extended Tags
+[    9.817304] pci 0000:1d:03.1: [1db7:dc31] type 00 class 0x088000
+[    9.817337] pci 0000:1d:03.1: reg 0x10: [mem 0x00000000-0x00007fff]
+[    9.817398] pci 0000:1d:03.1: enabling Extended Tags
+[    9.817624] pci 0000:1d:03.2: [1db7:dc32] type 00 class 0x0c0500
+[    9.817658] pci 0000:1d:03.2: reg 0x10: [mem 0x00000000-0x00007fff]
+[    9.817940] pci 0000:1d:03.6: [1db7:dc2b] type 00 class 0x040100
+[    9.817973] pci 0000:1d:03.6: reg 0x10: [mem 0x00000000-0x00007fff]
+[    9.818033] pci 0000:1d:03.6: enabling Extended Tags
+[    9.818559] pci 0000:1e:00.0: [8088:2001] type 00 class 0x020000
+[    9.818607] pci 0000:1e:00.0: reg 0x10: [mem 0x80062100000-0x8006211ffff 64bit]
+[    9.818643] pci 0000:1e:00.0: reg 0x20: [mem 0x80062140000-0x80062143fff 64bit]
+[    9.818655] pci 0000:1e:00.0: reg 0x30: [mem 0xfff80000-0xffffffff pref]
+[    9.818780] pci 0000:1e:00.0: PME# supported from D0 D3hot
+[    9.818839] pci 0000:1e:00.0: reg 0x19c: [mem 0x00000000-0x0000ffff 64bit]
+[    9.818842] pci 0000:1e:00.0: VF(n) BAR0 space: [mem 0x00000000-0x003fffff 64bit] (contains BAR0 for 64 VFs)
+[    9.818878] pci 0000:1e:00.0: reg 0x1ac: [mem 0x00000000-0x0000ffff 64bit]
+[    9.818880] pci 0000:1e:00.0: VF(n) BAR4 space: [mem 0x00000000-0x003fffff 64bit] (contains BAR4 for 64 VFs)
+[    9.819380] pci 0000:1e:00.1: [8088:2001] type 00 class 0x020000
+[    9.819427] pci 0000:1e:00.1: reg 0x10: [mem 0x80062120000-0x8006213ffff 64bit]
+[    9.819463] pci 0000:1e:00.1: reg 0x20: [mem 0x80062144000-0x80062147fff 64bit]
+[    9.819474] pci 0000:1e:00.1: reg 0x30: [mem 0xfff80000-0xffffffff pref]
+[    9.819593] pci 0000:1e:00.1: PME# supported from D0 D3hot
+[    9.819643] pci 0000:1e:00.1: reg 0x19c: [mem 0x00000000-0x0000ffff 64bit]
+[    9.819646] pci 0000:1e:00.1: VF(n) BAR0 space: [mem 0x00000000-0x003fffff 64bit] (contains BAR0 for 64 VFs)
+[    9.819682] pci 0000:1e:00.1: reg 0x1ac: [mem 0x00000000-0x0000ffff 64bit]
+[    9.819684] pci 0000:1e:00.1: VF(n) BAR4 space: [mem 0x00000000-0x003fffff 64bit] (contains BAR4 for 64 VFs)
+[    9.853654] pci_bus 0000:00: on NUMA node 0
+[    9.853660] pci 0000:02:01.0: bridge window [io  0x1000-0x0fff] to [bus 03] add_size 1000
+[    9.853664] pci 0000:02:01.0: bridge window [mem 0x00100000-0x000fffff 64bit pref] to [bus 03] add_size 200000 add_align 100000
+[    9.853667] pci 0000:02:01.0: bridge window [mem 0x01000000-0x01ffffff] to [bus 03] add_size 1000000 add_align 1000000
+[    9.853675] pci 0000:01:00.0: bridge window [io  0x1000-0x0fff] to [bus 02-07] add_size 1000
+[    9.853678] pci 0000:01:00.0: bridge window [mem 0x00100000-0x001fffff 64bit pref] to [bus 02-07] add_size 200000 add_align 100000
+[    9.853682] pci 0000:01:00.0: bridge window [mem 0x01000000-0x01ffffff] to [bus 02-07] add_size 1000000 add_align 1000000
+[    9.853685] pci 0000:00:00.0: bridge window [io  0x1000-0x0fff] to [bus 01-07] add_size 1000
+[    9.853689] pci 0000:00:00.0: bridge window [mem 0x00100000-0x001fffff 64bit pref] to [bus 01-07] add_size 200000 add_align 100000
+[    9.853692] pci 0000:00:00.0: bridge window [mem 0x00800000-0x01ffffff] to [bus 01-07] add_size 1800000 add_align 1000000
+[    9.853695] pci 0000:09:01.0: bridge window [io  0x1000-0x0fff] to [bus 0a] add_size 1000
+[    9.853699] pci 0000:09:01.0: bridge window [mem 0x00100000-0x000fffff 64bit pref] to [bus 0a] add_size 200000 add_align 100000
+[    9.853701] pci 0000:09:01.0: bridge window [mem 0x00100000-0x000fffff] to [bus 0a] add_size 200000 add_align 100000
+[    9.853713] pci 0000:09:09.0: bridge window [mem 0x00100000-0x003fffff] to [bus 0d] add_size 400000 add_align 100000
+[    9.853719] pci 0000:11:01.0: bridge window [io  0x1000-0x0fff] to [bus 12] add_size 1000
+[    9.853724] pci 0000:11:01.0: bridge window [mem 0x20000000-0x11fffffff 64bit pref] to [bus 12] add_size 20000000 add_align 20000000
+[    9.853728] pci 0000:11:01.0: bridge window [mem 0x00200000-0x00dfffff] to [bus 12] add_size 200000 add_align 200000
+[    9.853733] pci 0000:11:02.0: bridge window [io  0x1000-0x0fff] to [bus 13] add_size 1000
+[    9.853737] pci 0000:11:02.0: bridge window [mem 0x00100000-0x000fffff 64bit pref] to [bus 13] add_size 200000 add_align 100000
+[    9.853742] pci 0000:11:02.0: bridge window [mem 0x00100000-0x001fffff] to [bus 13] add_size 200000 add_align 100000
+[    9.853745] pci 0000:11:03.0: bridge window [io  0x1000-0x0fff] to [bus 14] add_size 1000
+[    9.853748] pci 0000:11:03.0: bridge window [mem 0x00100000-0x000fffff 64bit pref] to [bus 14] add_size 200000 add_align 100000
+[    9.853752] pci 0000:11:03.0: bridge window [mem 0x00100000-0x001fffff] to [bus 14] add_size 200000 add_align 100000
+[    9.853754] pci 0000:11:04.0: bridge window [io  0x1000-0x0fff] to [bus 15] add_size 1000
+[    9.853757] pci 0000:11:04.0: bridge window [mem 0x00100000-0x000fffff 64bit pref] to [bus 15] add_size 200000 add_align 100000
+[    9.853760] pci 0000:11:04.0: bridge window [mem 0x00100000-0x000fffff] to [bus 15] add_size 200000 add_align 100000
+[    9.853763] pci 0000:11:05.0: bridge window [io  0x1000-0x0fff] to [bus 16] add_size 1000
+[    9.853766] pci 0000:11:05.0: bridge window [mem 0x00100000-0x000fffff 64bit pref] to [bus 16] add_size 200000 add_align 100000
+[    9.853768] pci 0000:11:05.0: bridge window [mem 0x00100000-0x000fffff] to [bus 16] add_size 200000 add_align 100000
+[    9.853771] pci 0000:11:06.0: bridge window [io  0x1000-0x0fff] to [bus 17] add_size 1000
+[    9.853774] pci 0000:11:06.0: bridge window [mem 0x00100000-0x000fffff 64bit pref] to [bus 17] add_size 200000 add_align 100000
+[    9.853776] pci 0000:11:06.0: bridge window [mem 0x00100000-0x000fffff] to [bus 17] add_size 200000 add_align 100000
+[    9.853779] pci 0000:11:07.0: bridge window [io  0x1000-0x0fff] to [bus 18] add_size 1000
+[    9.853782] pci 0000:11:07.0: bridge window [mem 0x00100000-0x000fffff 64bit pref] to [bus 18] add_size 200000 add_align 100000
+[    9.853784] pci 0000:11:07.0: bridge window [mem 0x00100000-0x000fffff] to [bus 18] add_size 200000 add_align 100000
+[    9.853787] pci 0000:11:08.0: bridge window [io  0x1000-0x0fff] to [bus 19] add_size 1000
+[    9.853790] pci 0000:11:08.0: bridge window [mem 0x00100000-0x000fffff 64bit pref] to [bus 19] add_size 200000 add_align 100000
+[    9.853793] pci 0000:11:08.0: bridge window [mem 0x00100000-0x000fffff] to [bus 19] add_size 200000 add_align 100000
+[    9.853796] pci 0000:11:09.0: bridge window [io  0x1000-0x0fff] to [bus 1a] add_size 1000
+[    9.853798] pci 0000:11:09.0: bridge window [mem 0x00100000-0x000fffff 64bit pref] to [bus 1a] add_size 200000 add_align 100000
+[    9.853801] pci 0000:11:09.0: bridge window [mem 0x00100000-0x000fffff] to [bus 1a] add_size 200000 add_align 100000
+[    9.853804] pci 0000:11:0a.0: bridge window [io  0x1000-0x0fff] to [bus 1b] add_size 1000
+[    9.853806] pci 0000:11:0a.0: bridge window [mem 0x00100000-0x000fffff 64bit pref] to [bus 1b] add_size 200000 add_align 100000
+[    9.853809] pci 0000:11:0a.0: bridge window [mem 0x00100000-0x000fffff] to [bus 1b] add_size 200000 add_align 100000
+[    9.853812] pci 0000:11:0b.0: bridge window [io  0x1000-0x0fff] to [bus 1c] add_size 1000
+[    9.853815] pci 0000:11:0b.0: bridge window [mem 0x00100000-0x000fffff 64bit pref] to [bus 1c] add_size 200000 add_align 100000
+[    9.853817] pci 0000:11:0b.0: bridge window [mem 0x00100000-0x000fffff] to [bus 1c] add_size 200000 add_align 100000
+[    9.853825] pci 0000:11:0c.0: bridge window [io  0x1000-0x0fff] to [bus 1d] add_size 1000
+[    9.853829] pci 0000:11:0c.0: bridge window [mem 0x00100000-0x000fffff 64bit pref] to [bus 1d] add_size 200000 add_align 100000
+[    9.853836] pci 0000:11:0c.0: bridge window [mem 0x00100000-0x001fffff] to [bus 1d] add_size 200000 add_align 100000
+[    9.853844] pci 0000:10:00.0: bridge window [io  0x1000-0x0fff] to [bus 11-1d] add_size c000
+[    9.853850] pci 0000:10:00.0: bridge window [mem 0x10000000-0x11fffffff 64bit pref] to [bus 11-1d] add_size 30000000 add_align 20000000
+[    9.853855] pci 0000:10:00.0: bridge window [mem 0x00100000-0x017fffff] to [bus 11-1d] add_size 1900000 add_align 200000
+[    9.853859] pci 0000:09:10.0: bridge window [io  0x1000-0x0fff] to [bus 10-1d] add_size c000
+[    9.853862] pci 0000:09:10.0: bridge window [mem 0x10000000-0x11fffffff 64bit pref] to [bus 10-1d] add_size 30000000 add_align 20000000
+[    9.853865] pci 0000:09:10.0: bridge window [mem 0x00100000-0x017fffff] to [bus 10-1d] add_size 1900000 add_align 200000
+[    9.853872] pci 0000:09:11.0: bridge window [mem 0x00100000-0x002fffff] to [bus 1e] add_size 1000000 add_align 100000
+[    9.853878] pci 0000:08:00.0: bridge window [io  0x1000-0x0fff] to [bus 09-1e] add_size d000
+[    9.853883] pci 0000:08:00.0: bridge window [mem 0x08000000-0x11fffffff 64bit pref] to [bus 09-1e] add_size 48000000 add_align 20000000
+[    9.853887] pci 0000:08:00.0: bridge window [mem 0x00100000-0x01dfffff] to [bus 09-1e] add_size 2f00000 add_align 200000
+[    9.853890] pci 0000:00:01.0: bridge window [io  0x1000-0x0fff] to [bus 08-1e] add_size d000
+[    9.853893] pci 0000:00:01.0: bridge window [mem 0x08000000-0x11fffffff 64bit pref] to [bus 08-1e] add_size 48000000 add_align 20000000
+[    9.853897] pci 0000:00:01.0: bridge window [mem 0x00100000-0x01efffff] to [bus 08-1e] add_size 3000000 add_align 200000
+[    9.853913] pci 0000:00:01.0: BAR 15: assigned [mem 0x82000000000-0x8215fffffff 64bit pref]
+[    9.853917] pci 0000:00:00.0: BAR 14: assigned [mem 0x80060000000-0x80062ffffff]
+[    9.853922] pci 0000:00:00.0: BAR 0: assigned [mem 0x82160000000-0x821603fffff 64bit]
+[    9.853930] pci 0000:00:01.0: BAR 0: assigned [mem 0x82160400000-0x821607fffff 64bit]
+[    9.853938] pci 0000:00:02.0: BAR 0: assigned [mem 0x82160800000-0x82160bfffff 64bit]
+[    9.853946] pci 0000:00:03.0: BAR 0: assigned [mem 0x82160c00000-0x82160ffffff 64bit]
+[    9.853956] pci 0000:00:04.0: BAR 0: assigned [mem 0x82161000000-0x821613fffff 64bit]
+[    9.853965] pci 0000:00:01.0: BAR 14: assigned [mem 0x80063000000-0x80067dfffff]
+[    9.853970] pci 0000:00:00.0: BAR 15: assigned [mem 0x82161400000-0x821616fffff 64bit pref]
+[    9.853973] pci 0000:00:00.0: BAR 13: assigned [io  0x1000-0x1fff]
+[    9.853976] pci 0000:00:01.0: BAR 13: assigned [io  0x2000-0xefff]
+[    9.853986] pci 0000:01:00.0: BAR 14: assigned [mem 0x80060000000-0x80061ffffff]
+[    9.853989] pci 0000:01:00.0: BAR 15: assigned [mem 0x82161400000-0x821616fffff 64bit pref]
+[    9.853994] pci 0000:01:00.0: BAR 0: assigned [mem 0x80062000000-0x8006203ffff 64bit]
+[    9.854004] pci 0000:01:00.0: BAR 13: assigned [io  0x1000-0x1fff]
+[    9.854011] pci 0000:02:01.0: BAR 14: assigned [mem 0x80060000000-0x80061ffffff]
+[    9.854014] pci 0000:02:01.0: BAR 15: assigned [mem 0x82161400000-0x821615fffff 64bit pref]
+[    9.854018] pci 0000:02:01.0: BAR 13: assigned [io  0x1000-0x1fff]
+[    9.854023] pci 0000:03:00.0: BAR 0: assigned [mem 0x80060000000-0x80060ffffff]
+[    9.854030] pci 0000:02:01.0: PCI bridge to [bus 03]
+[    9.854034] pci 0000:02:01.0:   bridge window [io  0x1000-0x1fff]
+[    9.854039] pci 0000:02:01.0:   bridge window [mem 0x80060000000-0x80061ffffff]
+[    9.854043] pci 0000:02:01.0:   bridge window [mem 0x82161400000-0x821615fffff 64bit pref]
+[    9.854050] pci 0000:02:08.0: PCI bridge to [bus 04]
+[    9.854063] pci 0000:02:09.0: PCI bridge to [bus 05]
+[    9.854075] pci 0000:02:10.0: PCI bridge to [bus 06]
+[    9.854087] pci 0000:02:11.0: PCI bridge to [bus 07]
+[    9.854099] pci 0000:01:00.0: PCI bridge to [bus 02-07]
+[    9.854102] pci 0000:01:00.0:   bridge window [io  0x1000-0x1fff]
+[    9.854107] pci 0000:01:00.0:   bridge window [mem 0x80060000000-0x80061ffffff]
+[    9.854111] pci 0000:01:00.0:   bridge window [mem 0x82161400000-0x821616fffff 64bit pref]
+[    9.854116] pci 0000:00:00.0: PCI bridge to [bus 01-07]
+[    9.854119] pci 0000:00:00.0:   bridge window [io  0x1000-0x1fff]
+[    9.854122] pci 0000:00:00.0:   bridge window [mem 0x80060000000-0x80062ffffff]
+[    9.854125] pci 0000:00:00.0:   bridge window [mem 0x82161400000-0x821616fffff 64bit pref]
+[    9.854133] pci 0000:08:00.0: BAR 15: assigned [mem 0x82000000000-0x8215fffffff 64bit pref]
+[    9.854136] pci 0000:08:00.0: BAR 14: assigned [mem 0x80063000000-0x80067bfffff]
+[    9.854141] pci 0000:08:00.0: BAR 0: assigned [mem 0x80067c00000-0x80067c3ffff 64bit]
+[    9.854150] pci 0000:08:00.0: BAR 13: assigned [io  0x2000-0xefff]
+[    9.854159] pci 0000:09:10.0: BAR 15: assigned [mem 0x82000000000-0x8213fffffff 64bit pref]
+[    9.854162] pci 0000:09:10.0: BAR 14: assigned [mem 0x80063000000-0x80065ffffff]
+[    9.854166] pci 0000:09:01.0: BAR 14: assigned [mem 0x80066000000-0x800661fffff]
+[    9.854169] pci 0000:09:01.0: BAR 15: assigned [mem 0x82140000000-0x821401fffff 64bit pref]
+[    9.854173] pci 0000:09:09.0: BAR 14: assigned [mem 0x80066200000-0x800668fffff]
+[    9.854176] pci 0000:09:11.0: BAR 14: assigned [mem 0x80066900000-0x80067afffff]
+[    9.854180] pci 0000:09:01.0: BAR 13: assigned [io  0x2000-0x2fff]
+[    9.854183] pci 0000:09:10.0: BAR 13: assigned [io  0x3000-0xefff]
+[    9.854187] pci 0000:09:01.0: PCI bridge to [bus 0a]
+[    9.854190] pci 0000:09:01.0:   bridge window [io  0x2000-0x2fff]
+[    9.854196] pci 0000:09:01.0:   bridge window [mem 0x80066000000-0x800661fffff]
+[    9.854200] pci 0000:09:01.0:   bridge window [mem 0x82140000000-0x821401fffff 64bit pref]
+[    9.854207] pci 0000:09:02.0: PCI bridge to [bus 0b]
+[    9.854220] pci 0000:09:08.0: PCI bridge to [bus 0c]
+[    9.854243] pci 0000:0d:00.0: BAR 6: assigned [mem 0x80066200000-0x8006627ffff pref]
+[    9.854247] pci 0000:0d:00.1: BAR 6: assigned [mem 0x80066280000-0x800662fffff pref]
+[    9.854251] pci 0000:0d:00.2: BAR 6: assigned [mem 0x80066300000-0x8006637ffff pref]
+[    9.854255] pci 0000:0d:00.3: BAR 6: assigned [mem 0x80066380000-0x800663fffff pref]
+[    9.854260] pci 0000:0d:00.0: BAR 0: assigned [mem 0x80066400000-0x8006641ffff 64bit]
+[    9.854278] pci 0000:0d:00.1: BAR 0: assigned [mem 0x80066420000-0x8006643ffff 64bit]
+[    9.854295] pci 0000:0d:00.2: BAR 0: assigned [mem 0x80066440000-0x8006645ffff 64bit]
+[    9.854313] pci 0000:0d:00.3: BAR 0: assigned [mem 0x80066460000-0x8006647ffff 64bit]
+[    9.854331] pci 0000:0d:00.0: BAR 7: assigned [mem 0x80066480000-0x800664fffff 64bit]
+[    9.854341] pci 0000:0d:00.0: BAR 11: assigned [mem 0x80066500000-0x8006657ffff 64bit]
+[    9.854351] pci 0000:0d:00.1: BAR 7: assigned [mem 0x80066580000-0x800665fffff 64bit]
+[    9.854361] pci 0000:0d:00.1: BAR 11: assigned [mem 0x80066600000-0x8006667ffff 64bit]
+[    9.854371] pci 0000:0d:00.2: BAR 7: assigned [mem 0x80066680000-0x800666fffff 64bit]
+[    9.854381] pci 0000:0d:00.2: BAR 11: assigned [mem 0x80066700000-0x8006677ffff 64bit]
+[    9.854392] pci 0000:0d:00.3: BAR 7: assigned [mem 0x80066780000-0x800667fffff 64bit]
+[    9.854402] pci 0000:0d:00.3: BAR 11: assigned [mem 0x80066800000-0x8006687ffff 64bit]
+[    9.854412] pci 0000:0d:00.0: BAR 4: assigned [mem 0x80066880000-0x80066883fff 64bit]
+[    9.854430] pci 0000:0d:00.1: BAR 4: assigned [mem 0x80066884000-0x80066887fff 64bit]
+[    9.854448] pci 0000:0d:00.2: BAR 4: assigned [mem 0x80066888000-0x8006688bfff 64bit]
+[    9.854465] pci 0000:0d:00.3: BAR 4: assigned [mem 0x8006688c000-0x8006688ffff 64bit]
+[    9.854485] pci 0000:09:09.0: PCI bridge to [bus 0d]
+[    9.854491] pci 0000:09:09.0:   bridge window [mem 0x80066200000-0x800668fffff]
+[    9.854500] pci 0000:09:0a.0: PCI bridge to [bus 0e]
+[    9.854512] pci 0000:09:0b.0: PCI bridge to [bus 0f]
+[    9.854527] pci 0000:10:00.0: BAR 15: assigned [mem 0x82000000000-0x8213fffffff 64bit pref]
+[    9.854531] pci 0000:10:00.0: BAR 14: assigned [mem 0x80063000000-0x80065ffffff]
+[    9.854534] pci 0000:10:00.0: BAR 13: assigned [io  0x3000-0xefff]
+[    9.854555] pci 0000:11:01.0: BAR 15: assigned [mem 0x82000000000-0x8211fffffff 64bit pref]
+[    9.854558] pci 0000:11:01.0: BAR 14: assigned [mem 0x80063000000-0x80063dfffff]
+[    9.854562] pci 0000:11:02.0: BAR 14: assigned [mem 0x80063e00000-0x800640fffff]
+[    9.854566] pci 0000:11:02.0: BAR 15: assigned [mem 0x82120000000-0x821201fffff 64bit pref]
+[    9.854569] pci 0000:11:03.0: BAR 14: assigned [mem 0x80064100000-0x800643fffff]
+[    9.854572] pci 0000:11:03.0: BAR 15: assigned [mem 0x82120200000-0x821203fffff 64bit pref]
+[    9.854576] pci 0000:11:04.0: BAR 14: assigned [mem 0x80064400000-0x800645fffff]
+[    9.854579] pci 0000:11:04.0: BAR 15: assigned [mem 0x82120400000-0x821205fffff 64bit pref]
+[    9.854583] pci 0000:11:05.0: BAR 14: assigned [mem 0x80064600000-0x800647fffff]
+[    9.854586] pci 0000:11:05.0: BAR 15: assigned [mem 0x82120600000-0x821207fffff 64bit pref]
+[    9.854590] pci 0000:11:06.0: BAR 14: assigned [mem 0x80064800000-0x800649fffff]
+[    9.854593] pci 0000:11:06.0: BAR 15: assigned [mem 0x82120800000-0x821209fffff 64bit pref]
+[    9.854597] pci 0000:11:07.0: BAR 14: assigned [mem 0x80064a00000-0x80064bfffff]
+[    9.854600] pci 0000:11:07.0: BAR 15: assigned [mem 0x82120a00000-0x82120bfffff 64bit pref]
+[    9.854604] pci 0000:11:08.0: BAR 14: assigned [mem 0x80064c00000-0x80064dfffff]
+[    9.854607] pci 0000:11:08.0: BAR 15: assigned [mem 0x82120c00000-0x82120dfffff 64bit pref]
+[    9.854611] pci 0000:11:09.0: BAR 14: assigned [mem 0x80064e00000-0x80064ffffff]
+[    9.854614] pci 0000:11:09.0: BAR 15: assigned [mem 0x82120e00000-0x82120ffffff 64bit pref]
+[    9.854618] pci 0000:11:0a.0: BAR 14: assigned [mem 0x80065000000-0x800651fffff]
+[    9.854622] pci 0000:11:0a.0: BAR 15: assigned [mem 0x82121000000-0x821211fffff 64bit pref]
+[    9.854626] pci 0000:11:0b.0: BAR 14: assigned [mem 0x80065200000-0x800653fffff]
+[    9.854629] pci 0000:11:0b.0: BAR 15: assigned [mem 0x82121200000-0x821213fffff 64bit pref]
+[    9.854633] pci 0000:11:0c.0: BAR 14: assigned [mem 0x80065400000-0x800656fffff]
+[    9.854637] pci 0000:11:0c.0: BAR 15: assigned [mem 0x82121400000-0x821215fffff 64bit pref]
+[    9.854640] pci 0000:11:01.0: BAR 13: assigned [io  0x3000-0x3fff]
+[    9.854643] pci 0000:11:02.0: BAR 13: assigned [io  0x4000-0x4fff]
+[    9.854646] pci 0000:11:03.0: BAR 13: assigned [io  0x5000-0x5fff]
+[    9.854650] pci 0000:11:04.0: BAR 13: assigned [io  0x6000-0x6fff]
+[    9.854653] pci 0000:11:05.0: BAR 13: assigned [io  0x7000-0x7fff]
+[    9.854656] pci 0000:11:06.0: BAR 13: assigned [io  0x8000-0x8fff]
+[    9.854659] pci 0000:11:07.0: BAR 13: assigned [io  0x9000-0x9fff]
+[    9.854663] pci 0000:11:08.0: BAR 13: assigned [io  0xa000-0xafff]
+[    9.854666] pci 0000:11:09.0: BAR 13: assigned [io  0xb000-0xbfff]
+[    9.854669] pci 0000:11:0a.0: BAR 13: assigned [io  0xc000-0xcfff]
+[    9.854673] pci 0000:11:0b.0: BAR 13: assigned [io  0xd000-0xdfff]
+[    9.854677] pci 0000:11:0c.0: BAR 13: assigned [io  0xe000-0xefff]
+[    9.854688] pci 0000:12:00.0: BAR 2: assigned [mem 0x82000000000-0x8207fffffff 64bit pref]
+[    9.854703] pci 0000:12:00.2: BAR 2: assigned [mem 0x82080000000-0x820bfffffff 64bit pref]
+[    9.854718] pci 0000:12:00.1: BAR 2: assigned [mem 0x820c0000000-0x820dfffffff 64bit pref]
+[    9.854733] pci 0000:12:00.6: BAR 2: assigned [mem 0x820e0000000-0x820ffffffff 64bit pref]
+[    9.854747] pci 0000:12:00.0: BAR 0: assigned [mem 0x80063000000-0x800631fffff]
+[    9.854754] pci 0000:12:00.1: BAR 0: assigned [mem 0x80063200000-0x800633fffff]
+[    9.854761] pci 0000:12:00.2: BAR 0: assigned [mem 0x80063400000-0x800635fffff]
+[    9.854767] pci 0000:12:00.3: BAR 0: assigned [mem 0x80063600000-0x800637fffff]
+[    9.854774] pci 0000:12:00.5: BAR 0: assigned [mem 0x80063800000-0x800639fffff]
+[    9.854781] pci 0000:12:00.6: BAR 0: assigned [mem 0x80063a00000-0x80063bfffff]
+[    9.854788] pci 0000:11:01.0: PCI bridge to [bus 12]
+[    9.854792] pci 0000:11:01.0:   bridge window [io  0x3000-0x3fff]
+[    9.854798] pci 0000:11:01.0:   bridge window [mem 0x80063000000-0x80063dfffff]
+[    9.854803] pci 0000:11:01.0:   bridge window [mem 0x82000000000-0x8211fffffff 64bit pref]
+[    9.854815] pci 0000:13:00.0: BAR 0: assigned [mem 0x80063e00000-0x80063e07fff]
+[    9.854822] pci 0000:13:00.1: BAR 0: assigned [mem 0x80063e08000-0x80063e0ffff]
+[    9.854829] pci 0000:13:00.2: BAR 0: assigned [mem 0x80063e10000-0x80063e17fff]
+[    9.854836] pci 0000:13:00.3: BAR 0: assigned [mem 0x80063e18000-0x80063e1ffff]
+[    9.854843] pci 0000:13:00.4: BAR 0: assigned [mem 0x80063e20000-0x80063e27fff]
+[    9.854849] pci 0000:13:00.5: BAR 0: assigned [mem 0x80063e28000-0x80063e2ffff]
+[    9.854856] pci 0000:13:00.6: BAR 0: assigned [mem 0x80063e30000-0x80063e37fff]
+[    9.854863] pci 0000:13:00.7: BAR 0: assigned [mem 0x80063e38000-0x80063e3ffff]
+[    9.854870] pci 0000:11:02.0: PCI bridge to [bus 13]
+[    9.854874] pci 0000:11:02.0:   bridge window [io  0x4000-0x4fff]
+[    9.854880] pci 0000:11:02.0:   bridge window [mem 0x80063e00000-0x800640fffff]
+[    9.854885] pci 0000:11:02.0:   bridge window [mem 0x82120000000-0x821201fffff 64bit pref]
+[    9.854895] pci 0000:14:00.0: BAR 5: assigned [mem 0x80064100000-0x80064107fff]
+[    9.854902] pci 0000:14:00.1: BAR 0: assigned [mem 0x80064108000-0x8006410ffff]
+[    9.854909] pci 0000:14:00.2: BAR 0: assigned [mem 0x80064110000-0x80064117fff]
+[    9.854915] pci 0000:11:03.0: PCI bridge to [bus 14]
+[    9.854918] pci 0000:11:03.0:   bridge window [io  0x5000-0x5fff]
+[    9.854925] pci 0000:11:03.0:   bridge window [mem 0x80064100000-0x800643fffff]
+[    9.854930] pci 0000:11:03.0:   bridge window [mem 0x82120200000-0x821203fffff 64bit pref]
+[    9.854938] pci 0000:11:04.0: PCI bridge to [bus 15]
+[    9.854942] pci 0000:11:04.0:   bridge window [io  0x6000-0x6fff]
+[    9.854948] pci 0000:11:04.0:   bridge window [mem 0x80064400000-0x800645fffff]
+[    9.854953] pci 0000:11:04.0:   bridge window [mem 0x82120400000-0x821205fffff 64bit pref]
+[    9.854961] pci 0000:11:05.0: PCI bridge to [bus 16]
+[    9.854964] pci 0000:11:05.0:   bridge window [io  0x7000-0x7fff]
+[    9.854970] pci 0000:11:05.0:   bridge window [mem 0x80064600000-0x800647fffff]
+[    9.854975] pci 0000:11:05.0:   bridge window [mem 0x82120600000-0x821207fffff 64bit pref]
+[    9.854983] pci 0000:11:06.0: PCI bridge to [bus 17]
+[    9.854987] pci 0000:11:06.0:   bridge window [io  0x8000-0x8fff]
+[    9.854993] pci 0000:11:06.0:   bridge window [mem 0x80064800000-0x800649fffff]
+[    9.854998] pci 0000:11:06.0:   bridge window [mem 0x82120800000-0x821209fffff 64bit pref]
+[    9.855006] pci 0000:11:07.0: PCI bridge to [bus 18]
+[    9.855009] pci 0000:11:07.0:   bridge window [io  0x9000-0x9fff]
+[    9.855015] pci 0000:11:07.0:   bridge window [mem 0x80064a00000-0x80064bfffff]
+[    9.855020] pci 0000:11:07.0:   bridge window [mem 0x82120a00000-0x82120bfffff 64bit pref]
+[    9.855028] pci 0000:11:08.0: PCI bridge to [bus 19]
+[    9.855032] pci 0000:11:08.0:   bridge window [io  0xa000-0xafff]
+[    9.855038] pci 0000:11:08.0:   bridge window [mem 0x80064c00000-0x80064dfffff]
+[    9.855043] pci 0000:11:08.0:   bridge window [mem 0x82120c00000-0x82120dfffff 64bit pref]
+[    9.855051] pci 0000:11:09.0: PCI bridge to [bus 1a]
+[    9.855054] pci 0000:11:09.0:   bridge window [io  0xb000-0xbfff]
+[    9.855060] pci 0000:11:09.0:   bridge window [mem 0x80064e00000-0x80064ffffff]
+[    9.855065] pci 0000:11:09.0:   bridge window [mem 0x82120e00000-0x82120ffffff 64bit pref]
+[    9.855073] pci 0000:11:0a.0: PCI bridge to [bus 1b]
+[    9.855077] pci 0000:11:0a.0:   bridge window [io  0xc000-0xcfff]
+[    9.855083] pci 0000:11:0a.0:   bridge window [mem 0x80065000000-0x800651fffff]
+[    9.855088] pci 0000:11:0a.0:   bridge window [mem 0x82121000000-0x821211fffff 64bit pref]
+[    9.855096] pci 0000:11:0b.0: PCI bridge to [bus 1c]
+[    9.855099] pci 0000:11:0b.0:   bridge window [io  0xd000-0xdfff]
+[    9.855105] pci 0000:11:0b.0:   bridge window [mem 0x80065200000-0x800653fffff]
+[    9.855110] pci 0000:11:0b.0:   bridge window [mem 0x82121200000-0x821213fffff 64bit pref]
+[    9.855124] pci 0000:1d:00.7: BAR 0: assigned [mem 0x80065400000-0x80065407fff]
+[    9.855131] pci 0000:1d:01.3: BAR 0: assigned [mem 0x80065408000-0x8006540ffff]
+[    9.855138] pci 0000:1d:01.4: BAR 0: assigned [mem 0x80065410000-0x80065417fff]
+[    9.855145] pci 0000:1d:02.0: BAR 0: assigned [mem 0x80065418000-0x8006541ffff]
+[    9.855152] pci 0000:1d:02.4: BAR 0: assigned [mem 0x80065420000-0x80065427fff]
+[    9.855159] pci 0000:1d:02.5: BAR 0: assigned [mem 0x80065428000-0x8006542ffff]
+[    9.855166] pci 0000:1d:02.6: BAR 0: assigned [mem 0x80065430000-0x80065437fff]
+[    9.855173] pci 0000:1d:02.7: BAR 0: assigned [mem 0x80065438000-0x8006543ffff]
+[    9.855180] pci 0000:1d:03.0: BAR 0: assigned [mem 0x80065440000-0x80065447fff]
+[    9.855187] pci 0000:1d:03.1: BAR 0: assigned [mem 0x80065448000-0x8006544ffff]
+[    9.855194] pci 0000:1d:03.2: BAR 0: assigned [mem 0x80065450000-0x80065457fff]
+[    9.855201] pci 0000:1d:03.6: BAR 0: assigned [mem 0x80065458000-0x8006545ffff]
+[    9.855209] pci 0000:11:0c.0: PCI bridge to [bus 1d]
+[    9.855212] pci 0000:11:0c.0:   bridge window [io  0xe000-0xefff]
+[    9.855218] pci 0000:11:0c.0:   bridge window [mem 0x80065400000-0x800656fffff]
+[    9.855224] pci 0000:11:0c.0:   bridge window [mem 0x82121400000-0x821215fffff 64bit pref]
+[    9.855231] pci 0000:10:00.0: PCI bridge to [bus 11-1d]
+[    9.855235] pci 0000:10:00.0:   bridge window [io  0x3000-0xefff]
+[    9.855241] pci 0000:10:00.0:   bridge window [mem 0x80063000000-0x80065ffffff]
+[    9.855246] pci 0000:10:00.0:   bridge window [mem 0x82000000000-0x8213fffffff 64bit pref]
+[    9.855254] pci 0000:09:10.0: PCI bridge to [bus 10-1d]
+[    9.855257] pci 0000:09:10.0:   bridge window [io  0x3000-0xefff]
+[    9.855262] pci 0000:09:10.0:   bridge window [mem 0x80063000000-0x80065ffffff]
+[    9.855266] pci 0000:09:10.0:   bridge window [mem 0x82000000000-0x8213fffffff 64bit pref]
+[    9.855276] pci 0000:1e:00.0: BAR 6: assigned [mem 0x80066900000-0x8006697ffff pref]
+[    9.855280] pci 0000:1e:00.1: BAR 6: assigned [mem 0x80066980000-0x800669fffff pref]
+[    9.855285] pci 0000:1e:00.0: BAR 0: assigned [mem 0x80066a00000-0x80066a1ffff 64bit]
+[    9.855301] pci 0000:1e:00.1: BAR 0: assigned [mem 0x80066a20000-0x80066a3ffff 64bit]
+[    9.855318] pci 0000:1e:00.0: BAR 7: assigned [mem 0x80066a40000-0x80066e3ffff 64bit]
+[    9.855328] pci 0000:1e:00.0: BAR 11: assigned [mem 0x80066e40000-0x8006723ffff 64bit]
+[    9.855338] pci 0000:1e:00.1: BAR 7: assigned [mem 0x80067240000-0x8006763ffff 64bit]
+[    9.855348] pci 0000:1e:00.1: BAR 11: assigned [mem 0x80067640000-0x80067a3ffff 64bit]
+[    9.855358] pci 0000:1e:00.0: BAR 4: assigned [mem 0x80067a40000-0x80067a43fff 64bit]
+[    9.855375] pci 0000:1e:00.1: BAR 4: assigned [mem 0x80067a44000-0x80067a47fff 64bit]
+[    9.855391] pci 0000:09:11.0: PCI bridge to [bus 1e]
+[    9.855396] pci 0000:09:11.0:   bridge window [mem 0x80066900000-0x80067afffff]
+[    9.855405] pci 0000:08:00.0: PCI bridge to [bus 09-1e]
+[    9.855408] pci 0000:08:00.0:   bridge window [io  0x2000-0xefff]
+[    9.855413] pci 0000:08:00.0:   bridge window [mem 0x80063000000-0x80067bfffff]
+[    9.855417] pci 0000:08:00.0:   bridge window [mem 0x82000000000-0x8215fffffff 64bit pref]
+[    9.855422] pci 0000:00:01.0: PCI bridge to [bus 08-1e]
+[    9.855425] pci 0000:00:01.0:   bridge window [io  0x2000-0xefff]
+[    9.855428] pci 0000:00:01.0:   bridge window [mem 0x80063000000-0x80067dfffff]
+[    9.855431] pci 0000:00:01.0:   bridge window [mem 0x82000000000-0x8215fffffff 64bit pref]
+[    9.855435] pci 0000:00:02.0: PCI bridge to [bus 1f]
+[    9.855441] pci 0000:00:03.0: PCI bridge to [bus 20]
+[    9.855450] pci 0000:00:04.0: PCI bridge to [bus 21]
+[    9.855459] pci_bus 0000:00: resource 4 [io  0x0000-0xefffff window]
+[    9.855462] pci_bus 0000:00: resource 5 [mem 0x80060000000-0x8007fffffff window]
+[    9.855465] pci_bus 0000:00: resource 6 [mem 0x82000000000-0x83fffffffff window]
+[    9.855467] pci_bus 0000:01: resource 0 [io  0x1000-0x1fff]
+[    9.855470] pci_bus 0000:01: resource 1 [mem 0x80060000000-0x80062ffffff]
+[    9.855472] pci_bus 0000:01: resource 2 [mem 0x82161400000-0x821616fffff 64bit pref]
+[    9.855474] pci_bus 0000:02: resource 0 [io  0x1000-0x1fff]
+[    9.855477] pci_bus 0000:02: resource 1 [mem 0x80060000000-0x80061ffffff]
+[    9.855479] pci_bus 0000:02: resource 2 [mem 0x82161400000-0x821616fffff 64bit pref]
+[    9.855481] pci_bus 0000:03: resource 0 [io  0x1000-0x1fff]
+[    9.855483] pci_bus 0000:03: resource 1 [mem 0x80060000000-0x80061ffffff]
+[    9.855486] pci_bus 0000:03: resource 2 [mem 0x82161400000-0x821615fffff 64bit pref]
+[    9.855488] pci_bus 0000:08: resource 0 [io  0x2000-0xefff]
+[    9.855491] pci_bus 0000:08: resource 1 [mem 0x80063000000-0x80067dfffff]
+[    9.855493] pci_bus 0000:08: resource 2 [mem 0x82000000000-0x8215fffffff 64bit pref]
+[    9.855495] pci_bus 0000:09: resource 0 [io  0x2000-0xefff]
+[    9.855497] pci_bus 0000:09: resource 1 [mem 0x80063000000-0x80067bfffff]
+[    9.855499] pci_bus 0000:09: resource 2 [mem 0x82000000000-0x8215fffffff 64bit pref]
+[    9.855502] pci_bus 0000:0a: resource 0 [io  0x2000-0x2fff]
+[    9.855504] pci_bus 0000:0a: resource 1 [mem 0x80066000000-0x800661fffff]
+[    9.855506] pci_bus 0000:0a: resource 2 [mem 0x82140000000-0x821401fffff 64bit pref]
+[    9.855509] pci_bus 0000:0d: resource 1 [mem 0x80066200000-0x800668fffff]
+[    9.855511] pci_bus 0000:10: resource 0 [io  0x3000-0xefff]
+[    9.855514] pci_bus 0000:10: resource 1 [mem 0x80063000000-0x80065ffffff]
+[    9.855516] pci_bus 0000:10: resource 2 [mem 0x82000000000-0x8213fffffff 64bit pref]
+[    9.855518] pci_bus 0000:11: resource 0 [io  0x3000-0xefff]
+[    9.855520] pci_bus 0000:11: resource 1 [mem 0x80063000000-0x80065ffffff]
+[    9.855522] pci_bus 0000:11: resource 2 [mem 0x82000000000-0x8213fffffff 64bit pref]
+[    9.855524] pci_bus 0000:12: resource 0 [io  0x3000-0x3fff]
+[    9.855527] pci_bus 0000:12: resource 1 [mem 0x80063000000-0x80063dfffff]
+[    9.855529] pci_bus 0000:12: resource 2 [mem 0x82000000000-0x8211fffffff 64bit pref]
+[    9.855531] pci_bus 0000:13: resource 0 [io  0x4000-0x4fff]
+[    9.855533] pci_bus 0000:13: resource 1 [mem 0x80063e00000-0x800640fffff]
+[    9.855535] pci_bus 0000:13: resource 2 [mem 0x82120000000-0x821201fffff 64bit pref]
+[    9.855538] pci_bus 0000:14: resource 0 [io  0x5000-0x5fff]
+[    9.855540] pci_bus 0000:14: resource 1 [mem 0x80064100000-0x800643fffff]
+[    9.855542] pci_bus 0000:14: resource 2 [mem 0x82120200000-0x821203fffff 64bit pref]
+[    9.855544] pci_bus 0000:15: resource 0 [io  0x6000-0x6fff]
+[    9.855546] pci_bus 0000:15: resource 1 [mem 0x80064400000-0x800645fffff]
+[    9.855549] pci_bus 0000:15: resource 2 [mem 0x82120400000-0x821205fffff 64bit pref]
+[    9.855551] pci_bus 0000:16: resource 0 [io  0x7000-0x7fff]
+[    9.855553] pci_bus 0000:16: resource 1 [mem 0x80064600000-0x800647fffff]
+[    9.855555] pci_bus 0000:16: resource 2 [mem 0x82120600000-0x821207fffff 64bit pref]
+[    9.855558] pci_bus 0000:17: resource 0 [io  0x8000-0x8fff]
+[    9.855560] pci_bus 0000:17: resource 1 [mem 0x80064800000-0x800649fffff]
+[    9.855562] pci_bus 0000:17: resource 2 [mem 0x82120800000-0x821209fffff 64bit pref]
+[    9.855564] pci_bus 0000:18: resource 0 [io  0x9000-0x9fff]
+[    9.855566] pci_bus 0000:18: resource 1 [mem 0x80064a00000-0x80064bfffff]
+[    9.855568] pci_bus 0000:18: resource 2 [mem 0x82120a00000-0x82120bfffff 64bit pref]
+[    9.855571] pci_bus 0000:19: resource 0 [io  0xa000-0xafff]
+[    9.855573] pci_bus 0000:19: resource 1 [mem 0x80064c00000-0x80064dfffff]
+[    9.855575] pci_bus 0000:19: resource 2 [mem 0x82120c00000-0x82120dfffff 64bit pref]
+[    9.855577] pci_bus 0000:1a: resource 0 [io  0xb000-0xbfff]
+[    9.855580] pci_bus 0000:1a: resource 1 [mem 0x80064e00000-0x80064ffffff]
+[    9.855582] pci_bus 0000:1a: resource 2 [mem 0x82120e00000-0x82120ffffff 64bit pref]
+[    9.855584] pci_bus 0000:1b: resource 0 [io  0xc000-0xcfff]
+[    9.855586] pci_bus 0000:1b: resource 1 [mem 0x80065000000-0x800651fffff]
+[    9.855588] pci_bus 0000:1b: resource 2 [mem 0x82121000000-0x821211fffff 64bit pref]
+[    9.855591] pci_bus 0000:1c: resource 0 [io  0xd000-0xdfff]
+[    9.855593] pci_bus 0000:1c: resource 1 [mem 0x80065200000-0x800653fffff]
+[    9.855595] pci_bus 0000:1c: resource 2 [mem 0x82121200000-0x821213fffff 64bit pref]
+[    9.855597] pci_bus 0000:1d: resource 0 [io  0xe000-0xefff]
+[    9.855599] pci_bus 0000:1d: resource 1 [mem 0x80065400000-0x800656fffff]
+[    9.855602] pci_bus 0000:1d: resource 2 [mem 0x82121400000-0x821215fffff 64bit pref]
+[    9.855604] pci_bus 0000:1e: resource 1 [mem 0x80066900000-0x80067afffff]
+[    9.856504] vgaarb: loaded
+[    9.857139] SCSI subsystem initialized
+[    9.857286] libata version 3.00 loaded.
+[    9.857369] ACPI: bus type USB registered
+[    9.857417] usbcore: registered new interface driver usbfs
+[    9.857437] usbcore: registered new interface driver hub
+[    9.857524] usbcore: registered new device driver usb
+[    9.859084] pps_core: LinuxPPS API ver. 1 registered
+[    9.859086] pps_core: Software ver. 5.3.6 - Copyright 2005-2007 Rodolfo Giometti <giometti@linux.it>
+[    9.859093] PTP clock support registered
+[    9.859327] EDAC MC: Ver: 3.0.0
+[    9.859813] Registered efivars operations
+[    9.861492] NetLabel: Initializing
+[    9.861494] NetLabel:  domain hash size = 128
+[    9.861496] NetLabel:  protocols = UNLABELED CIPSOv4 CALIPSO
+[    9.861529] NetLabel:  unlabeled traffic allowed by default
+[    9.861819] clocksource: Switched to clocksource arch_sys_counter
+[    9.909641] VFS: Disk quotas dquot_6.6.0
+[    9.909953] VFS: Dquot-cache hash table entries: 8192 (order 0, 65536 bytes)
+[    9.910413] KYSEC: Init kysecfs SUCCESS!
+[    9.910436] Init box entries under sysfs SUCCESS!
+[    9.910449] Init kicfs SUCCESS!
+[    9.910519] pnp: PnP ACPI init
+[    9.911152] system 00:00: [mem 0x80040000000-0x8004fffffff] could not be reserved
+[    9.911163] system 00:00: Plug and Play ACPI device, IDs PNP0c02 (active)
+[    9.911259] pnp: PnP ACPI: found 1 devices
+[    9.915805] NET: Registered protocol family 2
+[    9.916081] IP idents hash table entries: 262144 (order: 5, 2097152 bytes)
+[    9.919292] tcp_listen_portaddr_hash hash table entries: 16384 (order: 4, 1048576 bytes)
+[    9.919751] Table-perturb hash table entries: 65536 (order: 2, 262144 bytes)
+[    9.919787] TCP established hash table entries: 262144 (order: 5, 2097152 bytes)
+[    9.920240] TCP bind hash table entries: 65536 (order: 5, 3670016 bytes)
+[    9.922334] TCP: Hash tables configured (established 262144 bind 65536)
+[    9.922747] UDP hash table entries: 16384 (order: 5, 2097152 bytes)
+[    9.924019] UDP-Lite hash table entries: 16384 (order: 5, 2097152 bytes)
+[    9.925903] NET: Registered protocol family 1
+[    9.925922] NET: Registered protocol family 44
+[    9.926180] pci 0000:13:00.0: enabling device (0000 -> 0002)
+[    9.926224] pci 0000:13:00.1: enabling device (0000 -> 0002)
+[    9.926261] pci 0000:13:00.2: enabling device (0000 -> 0002)
+[    9.926297] pci 0000:13:00.3: enabling device (0000 -> 0002)
+[    9.926334] pci 0000:13:00.4: enabling device (0000 -> 0002)
+[    9.926370] pci 0000:13:00.5: enabling device (0000 -> 0002)
+[    9.926406] pci 0000:13:00.6: enabling device (0000 -> 0002)
+[    9.926443] pci 0000:13:00.7: enabling device (0000 -> 0002)
+[    9.926559] PCI: CLS 0 bytes, default 64
+[    9.926668] Unpacking initramfs...
+[   10.495756] Freeing initrd memory: 27648K
+[   10.500889] hw perfevents: enabled with armv8_pmuv3_0 PMU driver, 7 counters available
+[   10.501021] kvm [1]: 8-bit VMID
+[   10.501024] kvm [1]: IPA Size Limit: 44bits
+[   10.501680] kvm [1]: vgic-v2@80029c20000
+[   10.501701] kvm [1]: GIC system register CPU interface enabled
+[   10.502523] kvm [1]: vgic interrupt IRQ1
+[   10.503250] kvm [1]: Hyp mode initialized successfully
+[   10.506663] Initialise system trusted keyrings
+[   10.507317] workingset: timestamp_bits=41 max_order=19 bucket_order=0
+[   10.511276] zbud: loaded
+[   10.517272] SGI XFS with ACLs, security attributes, no debug enabled
+[   10.520484] aufs 4.19-20200518
+[   10.591872] NET: Registered protocol family 38
+[   10.591879] Key type asymmetric registered
+[   10.591881] Asymmetric key parser 'x509' registered
+[   10.591905] Block layer SCSI generic (bsg) driver version 0.4 loaded (major 246)
+[   10.591996] io scheduler noop registered
+[   10.591999] io scheduler deadline registered (default)
+[   10.592449] io scheduler cfq registered
+[   10.592452] io scheduler mq-deadline registered (default)
+[   10.592454] io scheduler kyber registered
+[   10.592791] io scheduler bfq registered
+[   10.594186] atomic64_test: passed
+[   10.595623] shpchp: Standard Hot Plug PCI Controller Driver version: 0.4
+[   10.871916] thermal LNXTHERM:00: registered as thermal_zone0
+[   10.871920] ACPI: Thermal Zone [TZ0] (63 C)
+[   11.141949] thermal LNXTHERM:01: registered as thermal_zone1
+[   11.141951] ACPI: Thermal Zone [TZ1] (63 C)
+[   11.411900] thermal LNXTHERM:02: registered as thermal_zone2
+[   11.411902] ACPI: Thermal Zone [TZ2] (63 C)
+[   11.681949] thermal LNXTHERM:03: registered as thermal_zone3
+[   11.681951] ACPI: Thermal Zone [TZ3] (63 C)
+[   11.951900] thermal LNXTHERM:04: registered as thermal_zone4
+[   11.951903] ACPI: Thermal Zone [TZ4] (63 C)
+[   12.221949] thermal LNXTHERM:05: registered as thermal_zone5
+[   12.221952] ACPI: Thermal Zone [TZ5] (62 C)
+[   12.491900] thermal LNXTHERM:06: registered as thermal_zone6
+[   12.491902] ACPI: Thermal Zone [TZ6] (62 C)
+[   12.761898] thermal LNXTHERM:07: registered as thermal_zone7
+[   12.761900] ACPI: Thermal Zone [TZ7] (62 C)
+[   12.762307] Serial: 8250/16550 driver, 4 ports, IRQ sharing enabled
+[   12.763036] BRCM2032:00: ttyS0 at MMIO 0x80028001000 (irq = 71, base_baud = 3125000) is a 16550A
+[   12.763683] arm-smmu arm-smmu.0.auto: probing hardware configuration...
+[   12.763686] arm-smmu arm-smmu.0.auto: SMMUv2 with:
+[   12.763689] arm-smmu arm-smmu.0.auto: 	stage 1 translation
+[   12.763691] arm-smmu arm-smmu.0.auto: 	stage 2 translation
+[   12.763693] arm-smmu arm-smmu.0.auto: 	nested translation
+[   12.763695] arm-smmu arm-smmu.0.auto: 	coherent table walk
+[   12.763699] arm-smmu arm-smmu.0.auto: 	stream matching with 32 register groups
+[   12.763702] arm-smmu arm-smmu.0.auto: 	32 context banks (0 stage-2 only)
+[   12.763707] arm-smmu arm-smmu.0.auto: 	Supported page sizes: 0x61311000
+[   12.763709] arm-smmu arm-smmu.0.auto: 	Stage-1: 48-bit VA -> 48-bit IPA
+[   12.763711] arm-smmu arm-smmu.0.auto: 	Stage-2: 48-bit IPA -> 48-bit PA
+[   12.763988] arm-smmu arm-smmu.1.auto: probing hardware configuration...
+[   12.763991] arm-smmu arm-smmu.1.auto: SMMUv2 with:
+[   12.763993] arm-smmu arm-smmu.1.auto: 	stage 1 translation
+[   12.763995] arm-smmu arm-smmu.1.auto: 	stage 2 translation
+[   12.763997] arm-smmu arm-smmu.1.auto: 	nested translation
+[   12.763999] arm-smmu arm-smmu.1.auto: 	coherent table walk
+[   12.764003] arm-smmu arm-smmu.1.auto: 	stream matching with 32 register groups
+[   12.764007] arm-smmu arm-smmu.1.auto: 	32 context banks (0 stage-2 only)
+[   12.764011] arm-smmu arm-smmu.1.auto: 	Supported page sizes: 0x61311000
+[   12.764013] arm-smmu arm-smmu.1.auto: 	Stage-1: 48-bit VA -> 48-bit IPA
+[   12.764015] arm-smmu arm-smmu.1.auto: 	Stage-2: 48-bit IPA -> 48-bit PA
+[   12.765494] ACPI PPTT: No PPTT table found, cache topology may be inaccurate
+[   12.765497] ACPI PPTT: No PPTT table found, cache topology may be inaccurate
+[   12.765500] cacheinfo: Unable to detect cache hierarchy for CPU 0
+[   12.765839] rdac: device handler registered
+[   12.765926] hp_sw: device handler registered
+[   12.765929] emc: device handler registered
+[   12.766051] alua: device handler registered
+[   12.767526] iommu: Adding device 0000:14:00.0 to group 0
+[   12.767737] PCI Interrupt Link [LNKD] enabled at IRQ 86
+[   12.767794] ahci 0000:14:00.0: version 3.0
+[   12.768027] ahci 0000:14:00.0: SSS flag set, parallel bus scan disabled
+[   12.768086] ahci 0000:14:00.0: AHCI 0001.0301 32 slots 4 ports 6 Gbps 0xb impl SATA mode
+[   12.768090] ahci 0000:14:00.0: flags: 64bit ncq sntf stag pm led clo only pmp fbs pio slum part ccc sadm sds apst 
+[   12.768112] ahci 0000:14:00.0: port 0 is not capable of FBS
+[   12.768150] ahci 0000:14:00.0: port 1 is not capable of FBS
+[   12.768186] ahci 0000:14:00.0: port 3 is not capable of FBS
+[   12.769024] scsi host0: ahci
+[   12.769563] scsi host1: ahci
+[   12.769779] scsi host2: ahci
+[   12.769967] scsi host3: ahci
+[   12.770094] ata1: SATA max UDMA/133 abar m32768@0x80064100000 port 0x80064100100 irq 77
+[   12.770098] ata2: SATA max UDMA/133 abar m32768@0x80064100000 port 0x80064100180 irq 77
+[   12.770100] ata3: DUMMY
+[   12.770104] ata4: SATA max UDMA/133 abar m32768@0x80064100000 port 0x80064100280 irq 77
+[   12.770332] libphy: Fixed MDIO Bus: probed
+[   12.770543] ehci_hcd: USB 2.0 'Enhanced' Host Controller (EHCI) Driver
+[   12.770551] ehci-pci: EHCI PCI platform driver
+[   12.770638] ehci-platform: EHCI generic platform driver
+[   12.770659] ohci_hcd: USB 1.1 'Open' Host Controller (OHCI) Driver
+[   12.770666] ohci-pci: OHCI PCI platform driver
+[   12.770749] uhci_hcd: USB Universal Host Controller Interface driver
+[   12.771694] iommu: Adding device 0000:13:00.0 to group 1
+[   12.771891] PCI Interrupt Link [LNKC] enabled at IRQ 85
+[   12.772098] xhci_hcd 0000:13:00.0: xHCI Host Controller
+[   12.772189] xhci_hcd 0000:13:00.0: new USB bus registered, assigned bus number 1
+[   12.772225] bit_mask is 44
+[   12.772226] bit_mask is 44
+[   12.772339] xhci_hcd 0000:13:00.0: hcc params 0x08007f0d hci version 0x110 quirks 0x0000000000000010
+[   12.772822] usb usb1: New USB device found, idVendor=1d6b, idProduct=0002, bcdDevice= 4.19
+[   12.772825] usb usb1: New USB device strings: Mfr=3, Product=2, SerialNumber=1
+[   12.772828] usb usb1: Product: xHCI Host Controller
+[   12.772831] usb usb1: Manufacturer: Linux 4.19.90-52.23.rt02.v2207.gfb08.ky10.aarch64 xhci-hcd
+[   12.772833] usb usb1: SerialNumber: 0000:13:00.0
+[   12.773061] hub 1-0:1.0: USB hub found
+[   12.773076] hub 1-0:1.0: 1 port detected
+[   12.773417] xhci_hcd 0000:13:00.0: xHCI Host Controller
+[   12.773490] xhci_hcd 0000:13:00.0: new USB bus registered, assigned bus number 2
+[   12.773498] xhci_hcd 0000:13:00.0: Host supports USB 3.1 Enhanced SuperSpeed
+[   12.773537] usb usb2: We don't know the algorithms for LPM for this host, disabling LPM.
+[   12.773587] usb usb2: New USB device found, idVendor=1d6b, idProduct=0003, bcdDevice= 4.19
+[   12.773590] usb usb2: New USB device strings: Mfr=3, Product=2, SerialNumber=1
+[   12.773593] usb usb2: Product: xHCI Host Controller
+[   12.773595] usb usb2: Manufacturer: Linux 4.19.90-52.23.rt02.v2207.gfb08.ky10.aarch64 xhci-hcd
+[   12.773597] usb usb2: SerialNumber: 0000:13:00.0
+[   12.773811] hub 2-0:1.0: USB hub found
+[   12.773826] hub 2-0:1.0: 1 port detected
+[   12.774002] xhci_hcd 0000:13:00.1: read stream conflict, idx: 2, conflict_idx: 1
+[   12.774163] xhci_hcd 0000:13:00.1: xHCI Host Controller
+[   12.774238] xhci_hcd 0000:13:00.1: new USB bus registered, assigned bus number 3
+[   12.774271] bit_mask is 44
+[   12.774273] bit_mask is 44
+[   12.774384] xhci_hcd 0000:13:00.1: hcc params 0x08007f0d hci version 0x110 quirks 0x0000000000000010
+[   12.774841] usb usb3: New USB device found, idVendor=1d6b, idProduct=0002, bcdDevice= 4.19
+[   12.774844] usb usb3: New USB device strings: Mfr=3, Product=2, SerialNumber=1
+[   12.774846] usb usb3: Product: xHCI Host Controller
+[   12.774849] usb usb3: Manufacturer: Linux 4.19.90-52.23.rt02.v2207.gfb08.ky10.aarch64 xhci-hcd
+[   12.774851] usb usb3: SerialNumber: 0000:13:00.1
+[   12.775053] hub 3-0:1.0: USB hub found
+[   12.775067] hub 3-0:1.0: 1 port detected
+[   12.775372] xhci_hcd 0000:13:00.1: xHCI Host Controller
+[   12.775440] xhci_hcd 0000:13:00.1: new USB bus registered, assigned bus number 4
+[   12.775448] xhci_hcd 0000:13:00.1: Host supports USB 3.1 Enhanced SuperSpeed
+[   12.775483] usb usb4: We don't know the algorithms for LPM for this host, disabling LPM.
+[   12.775527] usb usb4: New USB device found, idVendor=1d6b, idProduct=0003, bcdDevice= 4.19
+[   12.775530] usb usb4: New USB device strings: Mfr=3, Product=2, SerialNumber=1
+[   12.775533] usb usb4: Product: xHCI Host Controller
+[   12.775535] usb usb4: Manufacturer: Linux 4.19.90-52.23.rt02.v2207.gfb08.ky10.aarch64 xhci-hcd
+[   12.775537] usb usb4: SerialNumber: 0000:13:00.1
+[   12.775723] hub 4-0:1.0: USB hub found
+[   12.775737] hub 4-0:1.0: 1 port detected
+[   12.775900] xhci_hcd 0000:13:00.2: read stream conflict, idx: 2, conflict_idx: 1
+[   12.776057] xhci_hcd 0000:13:00.2: xHCI Host Controller
+[   12.776132] xhci_hcd 0000:13:00.2: new USB bus registered, assigned bus number 5
+[   12.776165] bit_mask is 44
+[   12.776167] bit_mask is 44
+[   12.776277] xhci_hcd 0000:13:00.2: hcc params 0x08007f0d hci version 0x110 quirks 0x0000000000000010
+[   12.776755] usb usb5: New USB device found, idVendor=1d6b, idProduct=0002, bcdDevice= 4.19
+[   12.776759] usb usb5: New USB device strings: Mfr=3, Product=2, SerialNumber=1
+[   12.776761] usb usb5: Product: xHCI Host Controller
+[   12.776763] usb usb5: Manufacturer: Linux 4.19.90-52.23.rt02.v2207.gfb08.ky10.aarch64 xhci-hcd
+[   12.776765] usb usb5: SerialNumber: 0000:13:00.2
+[   12.776977] hub 5-0:1.0: USB hub found
+[   12.776993] hub 5-0:1.0: 1 port detected
+[   12.777297] xhci_hcd 0000:13:00.2: xHCI Host Controller
+[   12.777367] xhci_hcd 0000:13:00.2: new USB bus registered, assigned bus number 6
+[   12.777374] xhci_hcd 0000:13:00.2: Host supports USB 3.1 Enhanced SuperSpeed
+[   12.777410] usb usb6: We don't know the algorithms for LPM for this host, disabling LPM.
+[   12.777456] usb usb6: New USB device found, idVendor=1d6b, idProduct=0003, bcdDevice= 4.19
+[   12.777459] usb usb6: New USB device strings: Mfr=3, Product=2, SerialNumber=1
+[   12.777461] usb usb6: Product: xHCI Host Controller
+[   12.777463] usb usb6: Manufacturer: Linux 4.19.90-52.23.rt02.v2207.gfb08.ky10.aarch64 xhci-hcd
+[   12.777466] usb usb6: SerialNumber: 0000:13:00.2
+[   12.777654] hub 6-0:1.0: USB hub found
+[   12.777668] hub 6-0:1.0: 1 port detected
+[   12.777831] xhci_hcd 0000:13:00.3: read stream conflict, idx: 2, conflict_idx: 1
+[   12.777989] xhci_hcd 0000:13:00.3: xHCI Host Controller
+[   12.778065] xhci_hcd 0000:13:00.3: new USB bus registered, assigned bus number 7
+[   12.778099] bit_mask is 44
+[   12.778100] bit_mask is 44
+[   12.778233] xhci_hcd 0000:13:00.3: hcc params 0x08007f0d hci version 0x110 quirks 0x0000000000000010
+[   12.778682] usb usb7: New USB device found, idVendor=1d6b, idProduct=0002, bcdDevice= 4.19
+[   12.778685] usb usb7: New USB device strings: Mfr=3, Product=2, SerialNumber=1
+[   12.778687] usb usb7: Product: xHCI Host Controller
+[   12.778690] usb usb7: Manufacturer: Linux 4.19.90-52.23.rt02.v2207.gfb08.ky10.aarch64 xhci-hcd
+[   12.778692] usb usb7: SerialNumber: 0000:13:00.3
+[   12.778884] hub 7-0:1.0: USB hub found
+[   12.778898] hub 7-0:1.0: 1 port detected
+[   12.779199] xhci_hcd 0000:13:00.3: xHCI Host Controller
+[   12.779267] xhci_hcd 0000:13:00.3: new USB bus registered, assigned bus number 8
+[   12.779274] xhci_hcd 0000:13:00.3: Host supports USB 3.1 Enhanced SuperSpeed
+[   12.779310] usb usb8: We don't know the algorithms for LPM for this host, disabling LPM.
+[   12.779354] usb usb8: New USB device found, idVendor=1d6b, idProduct=0003, bcdDevice= 4.19
+[   12.779357] usb usb8: New USB device strings: Mfr=3, Product=2, SerialNumber=1
+[   12.779360] usb usb8: Product: xHCI Host Controller
+[   12.779362] usb usb8: Manufacturer: Linux 4.19.90-52.23.rt02.v2207.gfb08.ky10.aarch64 xhci-hcd
+[   12.779364] usb usb8: SerialNumber: 0000:13:00.3
+[   12.779557] hub 8-0:1.0: USB hub found
+[   12.779571] hub 8-0:1.0: 1 port detected
+[   12.779733] xhci_hcd 0000:13:00.4: read stream conflict, idx: 2, conflict_idx: 1
+[   12.779889] xhci_hcd 0000:13:00.4: xHCI Host Controller
+[   12.779984] xhci_hcd 0000:13:00.4: new USB bus registered, assigned bus number 9
+[   12.780018] bit_mask is 44
+[   12.780020] bit_mask is 44
+[   12.780130] xhci_hcd 0000:13:00.4: hcc params 0x08007f0d hci version 0x110 quirks 0x0000000000000010
+[   12.780578] usb usb9: New USB device found, idVendor=1d6b, idProduct=0002, bcdDevice= 4.19
+[   12.780581] usb usb9: New USB device strings: Mfr=3, Product=2, SerialNumber=1
+[   12.780583] usb usb9: Product: xHCI Host Controller
+[   12.780586] usb usb9: Manufacturer: Linux 4.19.90-52.23.rt02.v2207.gfb08.ky10.aarch64 xhci-hcd
+[   12.780588] usb usb9: SerialNumber: 0000:13:00.4
+[   12.780779] hub 9-0:1.0: USB hub found
+[   12.780792] hub 9-0:1.0: 1 port detected
+[   12.781092] xhci_hcd 0000:13:00.4: xHCI Host Controller
+[   12.781160] xhci_hcd 0000:13:00.4: new USB bus registered, assigned bus number 10
+[   12.781168] xhci_hcd 0000:13:00.4: Host supports USB 3.1 Enhanced SuperSpeed
+[   12.781203] usb usb10: We don't know the algorithms for LPM for this host, disabling LPM.
+[   12.781247] usb usb10: New USB device found, idVendor=1d6b, idProduct=0003, bcdDevice= 4.19
+[   12.781250] usb usb10: New USB device strings: Mfr=3, Product=2, SerialNumber=1
+[   12.781252] usb usb10: Product: xHCI Host Controller
+[   12.781255] usb usb10: Manufacturer: Linux 4.19.90-52.23.rt02.v2207.gfb08.ky10.aarch64 xhci-hcd
+[   12.781257] usb usb10: SerialNumber: 0000:13:00.4
+[   12.781474] hub 10-0:1.0: USB hub found
+[   12.781488] hub 10-0:1.0: 1 port detected
+[   12.781650] xhci_hcd 0000:13:00.5: read stream conflict, idx: 2, conflict_idx: 1
+[   12.781840] xhci_hcd 0000:13:00.5: xHCI Host Controller
+[   12.782133] xhci_hcd 0000:13:00.5: new USB bus registered, assigned bus number 11
+[   12.782168] bit_mask is 44
+[   12.782170] bit_mask is 44
+[   12.782284] xhci_hcd 0000:13:00.5: hcc params 0x08007f0d hci version 0x110 quirks 0x0000000000000010
+[   12.782746] usb usb11: New USB device found, idVendor=1d6b, idProduct=0002, bcdDevice= 4.19
+[   12.782750] usb usb11: New USB device strings: Mfr=3, Product=2, SerialNumber=1
+[   12.782752] usb usb11: Product: xHCI Host Controller
+[   12.782755] usb usb11: Manufacturer: Linux 4.19.90-52.23.rt02.v2207.gfb08.ky10.aarch64 xhci-hcd
+[   12.782757] usb usb11: SerialNumber: 0000:13:00.5
+[   12.782958] hub 11-0:1.0: USB hub found
+[   12.782972] hub 11-0:1.0: 1 port detected
+[   12.783284] xhci_hcd 0000:13:00.5: xHCI Host Controller
+[   12.783352] xhci_hcd 0000:13:00.5: new USB bus registered, assigned bus number 12
+[   12.783360] xhci_hcd 0000:13:00.5: Host supports USB 3.1 Enhanced SuperSpeed
+[   12.783394] usb usb12: We don't know the algorithms for LPM for this host, disabling LPM.
+[   12.783440] usb usb12: New USB device found, idVendor=1d6b, idProduct=0003, bcdDevice= 4.19
+[   12.783443] usb usb12: New USB device strings: Mfr=3, Product=2, SerialNumber=1
+[   12.783445] usb usb12: Product: xHCI Host Controller
+[   12.783447] usb usb12: Manufacturer: Linux 4.19.90-52.23.rt02.v2207.gfb08.ky10.aarch64 xhci-hcd
+[   12.783450] usb usb12: SerialNumber: 0000:13:00.5
+[   12.783658] hub 12-0:1.0: USB hub found
+[   12.783673] hub 12-0:1.0: 1 port detected
+[   12.783838] xhci_hcd 0000:13:00.6: read stream conflict, idx: 2, conflict_idx: 1
+[   12.784000] xhci_hcd 0000:13:00.6: xHCI Host Controller
+[   12.784075] xhci_hcd 0000:13:00.6: new USB bus registered, assigned bus number 13
+[   12.784109] bit_mask is 44
+[   12.784110] bit_mask is 44
+[   12.784227] xhci_hcd 0000:13:00.6: hcc params 0x08007f0d hci version 0x110 quirks 0x0000000000000010
+[   12.784688] usb usb13: New USB device found, idVendor=1d6b, idProduct=0002, bcdDevice= 4.19
+[   12.784691] usb usb13: New USB device strings: Mfr=3, Product=2, SerialNumber=1
+[   12.784694] usb usb13: Product: xHCI Host Controller
+[   12.784696] usb usb13: Manufacturer: Linux 4.19.90-52.23.rt02.v2207.gfb08.ky10.aarch64 xhci-hcd
+[   12.784698] usb usb13: SerialNumber: 0000:13:00.6
+[   12.784888] hub 13-0:1.0: USB hub found
+[   12.784902] hub 13-0:1.0: 1 port detected
+[   12.785205] xhci_hcd 0000:13:00.6: xHCI Host Controller
+[   12.785272] xhci_hcd 0000:13:00.6: new USB bus registered, assigned bus number 14
+[   12.785280] xhci_hcd 0000:13:00.6: Host supports USB 3.1 Enhanced SuperSpeed
+[   12.785316] usb usb14: We don't know the algorithms for LPM for this host, disabling LPM.
+[   12.785361] usb usb14: New USB device found, idVendor=1d6b, idProduct=0003, bcdDevice= 4.19
+[   12.785364] usb usb14: New USB device strings: Mfr=3, Product=2, SerialNumber=1
+[   12.785367] usb usb14: Product: xHCI Host Controller
+[   12.785369] usb usb14: Manufacturer: Linux 4.19.90-52.23.rt02.v2207.gfb08.ky10.aarch64 xhci-hcd
+[   12.785371] usb usb14: SerialNumber: 0000:13:00.6
+[   12.785555] hub 14-0:1.0: USB hub found
+[   12.785569] hub 14-0:1.0: 1 port detected
+[   12.785730] xhci_hcd 0000:13:00.7: read stream conflict, idx: 2, conflict_idx: 1
+[   12.785887] xhci_hcd 0000:13:00.7: xHCI Host Controller
+[   12.785961] xhci_hcd 0000:13:00.7: new USB bus registered, assigned bus number 15
+[   12.785995] bit_mask is 44
+[   12.785997] bit_mask is 44
+[   12.786185] xhci_hcd 0000:13:00.7: hcc params 0x08007f0d hci version 0x110 quirks 0x0000000000000010
+[   12.786684] usb usb15: New USB device found, idVendor=1d6b, idProduct=0002, bcdDevice= 4.19
+[   12.786687] usb usb15: New USB device strings: Mfr=3, Product=2, SerialNumber=1
+[   12.786690] usb usb15: Product: xHCI Host Controller
+[   12.786693] usb usb15: Manufacturer: Linux 4.19.90-52.23.rt02.v2207.gfb08.ky10.aarch64 xhci-hcd
+[   12.786695] usb usb15: SerialNumber: 0000:13:00.7
+[   12.786892] hub 15-0:1.0: USB hub found
+[   12.786906] hub 15-0:1.0: 1 port detected
+[   12.787232] xhci_hcd 0000:13:00.7: xHCI Host Controller
+[   12.787301] xhci_hcd 0000:13:00.7: new USB bus registered, assigned bus number 16
+[   12.787309] xhci_hcd 0000:13:00.7: Host supports USB 3.1 Enhanced SuperSpeed
+[   12.787344] usb usb16: We don't know the algorithms for LPM for this host, disabling LPM.
+[   12.787388] usb usb16: New USB device found, idVendor=1d6b, idProduct=0003, bcdDevice= 4.19
+[   12.787392] usb usb16: New USB device strings: Mfr=3, Product=2, SerialNumber=1
+[   12.787394] usb usb16: Product: xHCI Host Controller
+[   12.787396] usb usb16: Manufacturer: Linux 4.19.90-52.23.rt02.v2207.gfb08.ky10.aarch64 xhci-hcd
+[   12.787399] usb usb16: SerialNumber: 0000:13:00.7
+[   12.787585] hub 16-0:1.0: USB hub found
+[   12.787599] hub 16-0:1.0: 1 port detected
+[   12.787910] mousedev: PS/2 mouse device common for all mice
+[   12.787999] i2c /dev entries driver
+[   12.788612] device-mapper: uevent: version 1.0.3
+[   12.788924] device-mapper: ioctl: 4.39.0-ioctl (2018-04-03) initialised: dm-devel@redhat.com
+[   12.789359] hidraw: raw HID events driver (C) Jiri Kosina
+[   12.789722] usbcore: registered new interface driver usbhid
+[   12.789724] usbhid: USB HID core driver
+[   12.790133] Initializing XFRM netlink socket
+[   12.791026] NET: Registered protocol family 10
+[   12.791929] Segment Routing with IPv6
+[   12.791964] NET: Registered protocol family 17
+[   12.792441] registered taskstats version 1
+[   12.792449] Loading compiled-in X.509 certificates
+[   12.846074] Loaded X.509 cert 'Kylin Software: Kylin Enterprise Linux kernel signing key: bbf015b9483a20566414e7fa1ef691f88873fbf1'
+[   12.847020] Loaded X.509 cert 'Kylin Software: Kylin Linux kernel signing key: 33b184906948ac617841b9e3a146d74ec51ed4a8'
+[   12.847248] zswap: loaded using pool lzo/zbud
+[   12.853812] Key type big_key registered
+[   12.859687] Key type encrypted registered
+[   12.860548] PCI Interrupt Link [LNKA] enabled at IRQ 83
+[   12.862430] PCI Interrupt Link [LNKB] enabled at IRQ 84
+[   13.093066] ata1: SATA link down (SStatus 0 SControl 300)
+[   13.141813] usb 3-1: new low-speed USB device number 2 using xhci_hcd
+[   13.141829] usb 1-1: new low-speed USB device number 2 using xhci_hcd
+[   13.325517] usb 3-1: New USB device found, idVendor=413c, idProduct=301a, bcdDevice= 1.00
+[   13.325520] usb 3-1: New USB device strings: Mfr=1, Product=2, SerialNumber=0
+[   13.325523] usb 3-1: Product: Dell MS116 USB Optical Mouse
+[   13.325525] usb 3-1: Manufacturer: PixArt
+[   13.327480] input: PixArt Dell MS116 USB Optical Mouse as /devices/pci0000:00/0000:00:01.0/0000:08:00.0/0000:09:10.0/0000:10:00.0/0000:11:02.0/0000:13:00.1/usb3/3-1/3-1:1.0/0003:413C:301A.0001/input/input0
+[   13.327522] usb 1-1: New USB device found, idVendor=046d, idProduct=c31c, bcdDevice=49.20
+[   13.327525] usb 1-1: New USB device strings: Mfr=1, Product=2, SerialNumber=0
+[   13.327527] usb 1-1: Product: USB Keyboard
+[   13.327530] usb 1-1: Manufacturer: Logitech
+[   13.327668] hid-generic 0003:413C:301A.0001: input,hidraw0: USB HID v1.11 Mouse [PixArt Dell MS116 USB Optical Mouse] on usb-0000:13:00.1-1/input0
+[   13.333185] input: Logitech USB Keyboard as /devices/pci0000:00/0000:00:01.0/0000:08:00.0/0000:09:10.0/0000:10:00.0/0000:11:02.0/0000:13:00.0/usb1/1-1/1-1:1.0/0003:046D:C31C.0002/input/input1
+[   13.402137] hid-generic 0003:046D:C31C.0002: input,hidraw1: USB HID v1.10 Keyboard [Logitech USB Keyboard] on usb-0000:13:00.0-1/input0
+[   13.408084] input: Logitech USB Keyboard Consumer Control as /devices/pci0000:00/0000:00:01.0/0000:08:00.0/0000:09:10.0/0000:10:00.0/0000:11:02.0/0000:13:00.0/usb1/1-1/1-1:1.1/0003:046D:C31C.0003/input/input2
+[   13.471966] input: Logitech USB Keyboard System Control as /devices/pci0000:00/0000:00:01.0/0000:08:00.0/0000:09:10.0/0000:10:00.0/0000:11:02.0/0000:13:00.0/usb1/1-1/1-1:1.1/0003:046D:C31C.0003/input/input3
+[   13.472070] hid-generic 0003:046D:C31C.0003: input,hidraw2: USB HID v1.10 Device [Logitech USB Keyboard] on usb-0000:13:00.0-1/input1
+[   13.591830] ata2: SATA link up 6.0 Gbps (SStatus 133 SControl 300)
+[   13.592060] ata2.00: ATA-11: SATA SSD, SBF261.5, max UDMA/133
+[   13.592063] ata2.00: 250069680 sectors, multi 16: LBA48 NCQ (depth 32), AA
+[   13.592205] ata2.00: configured for UDMA/133
+[   13.592691] scsi 1:0:0:0: Direct-Access     ATA      SATA SSD         61.5 PQ: 0 ANSI: 5
+[   13.593125] sd 1:0:0:0: [sda] 250069680 512-byte logical blocks: (128 GB/119 GiB)
+[   13.593157] sd 1:0:0:0: [sda] Write Protect is off
+[   13.593160] sd 1:0:0:0: [sda] Mode Sense: 00 3a 00 00
+[   13.593187] sd 1:0:0:0: Attached scsi generic sg0 type 0
+[   13.593208] sd 1:0:0:0: [sda] Write cache: enabled, read cache: enabled, doesn't support DPO or FUA
+[   13.594669]  sda: sda1 sda2 sda3
+[   13.597467] sd 1:0:0:0: [sda] Attached SCSI disk
+[   14.091826] ata4: SATA link up 6.0 Gbps (SStatus 133 SControl 300)
+[   14.094017] ata4.00: ATA-11: Jupiter NWT 816XN 1TB, SN14572, max UDMA/133
+[   14.094020] ata4.00: 1953525168 sectors, multi 1: LBA48 NCQ (depth 32), AA
+[   14.096217] ata4.00: configured for UDMA/133
+[   14.096697] scsi 3:0:0:0: Direct-Access     ATA      Jupiter NWT 816X 572  PQ: 0 ANSI: 5
+[   14.097104] sd 3:0:0:0: Attached scsi generic sg1 type 0
+[   14.097119] sd 3:0:0:0: [sdb] 1953525168 512-byte logical blocks: (1.00 TB/932 GiB)
+[   14.097146] sd 3:0:0:0: [sdb] Write Protect is off
+[   14.097149] sd 3:0:0:0: [sdb] Mode Sense: 00 3a 00 00
+[   14.097193] sd 3:0:0:0: [sdb] Write cache: enabled, read cache: enabled, doesn't support DPO or FUA
+[   14.100277] sd 3:0:0:0: [sdb] Attached SCSI disk
+[   14.102245] Freeing unused kernel memory: 6656K
+[   14.102291] Run /init as init process
+[   14.118045] systemd[1]: System time before build time, advancing clock.
+[   14.131681] systemd[1]: systemd v243-55.p01.se.01.gfb06.ky10 running in system mode. (+PAM +AUDIT +SELINUX +IMA -APPARMOR +SMACK +SYSVINIT +UTMP +LIBCRYPTSETUP +GCRYPT +GNUTLS +ACL +XZ +LZ4 +SECCOMP +BLKID +ELFUTILS +KMOD +IDN2 -IDN +PCRE2 default-hierarchy=legacy)
+[   14.132785] systemd[1]: Detected architecture arm64.
+[   14.132790] systemd[1]: Running in initial RAM disk.
+[   14.138435] systemd[1]: Set hostname to <localhost.localdomain>.
+[   14.305760] random: systemd: uninitialized urandom read (16 bytes read)
+[   14.305786] systemd[1]: Reached target Local File Systems.
+[   14.305892] random: systemd: uninitialized urandom read (16 bytes read)
+[   14.305909] systemd[1]: Reached target Slices.
+[   14.305930] random: systemd: uninitialized urandom read (16 bytes read)
+[   14.305946] systemd[1]: Reached target Swap.
+[   14.305977] systemd[1]: Reached target Timers.
+[   14.309033] systemd[1]: Condition check resulted in Journal Audit Socket being skipped.
+[   14.309352] systemd[1]: Listening on Journal Socket (/dev/log).
+[   15.273416] rtc-ds1307: probe of i2c-DS139900:00 failed with error -121
+[   15.403940] random: systemd-journal: uninitialized urandom read (16 bytes read)
+[   15.404274] random: systemd: uninitialized urandom read (16 bytes read)
+[   15.409408] random: systemd-journal: uninitialized urandom read (16 bytes read)
+[   15.486048] iommu: Adding device 0000:12:00.2 to group 2
+[   15.504375] [drm] Supports vblank timestamp caching Rev 2 (21.10.2013).
+[   15.504379] [drm] No driver support for vblank timestamp query.
+[   15.679340] [drm] Cannot find any crtc or sizes
+[   15.679412] [drm] Initialized dc 1.1.0 20201220 for 0000:12:00.2 on minor 0
+[   15.766824] [drm] aux(2) read reply timeout
+[   15.791851] [drm] aux(2) read reply timeout
+[   15.816864] [drm] aux(2) read reply timeout
+[   15.836877] [drm] aux(2) read reply timeout
+[   15.876876] [drm] aux(2) read reply timeout
+[   15.906846] [drm] aux(2) read reply timeout
+[   15.928825] pcips2 0000:14:00.1: read stream conflict, idx: 3, conflict_idx: 0
+[   15.941810] [drm] aux(2) read reply timeout
+[   15.941832] pcips2 0000:14:00.1: enabling device (0000 -> 0002)
+[   15.941984] pcips2 0000:14:00.1: phytium_pci_ps2_probe 248: [bar 0] addr: 0x80064108000 size: 0x8000, irq:76
+[   15.942104] pcips2 0000:14:00.2: read stream conflict, idx: 3, conflict_idx: 0
+[   15.961576] [drm] aux(2) read reply timeout
+[   15.961682] pcips2 0000:14:00.2: enabling device (0000 -> 0002)
+[   15.961773] pcips2 0000:14:00.2: phytium_pci_ps2_probe 248: [bar 0] addr: 0x80064110000 size: 0x8000, irq:76
+[   15.981599] [drm] aux(2) read reply timeout
+[   16.016870] [drm] aux(2) read reply timeout
+[   16.041827] [drm] aux(2) read reply timeout
+[   16.076850] [drm] aux(2) read reply timeout
+[   16.101811] [drm] aux(2) read reply timeout
+[   16.126837] [drm] aux(2) read reply timeout
+[   16.156819] [drm] aux(2) read reply timeout
+[   16.186860] [drm] aux(2) read reply timeout
+[   16.216816] [drm] aux(2) read reply timeout
+[   16.237829] iommu: Adding device 0000:1d:03.1 to group 3
+[   16.241891] iommu: Adding device 0000:1d:01.3 to group 4
+[   16.246876] [drm] aux(2) read reply timeout
+[   16.246897] gpio-phytium-pci 0000:1d:03.1: enabling device (0000 -> 0002)
+[   16.247093] serial 0000:1d:01.3: enabling device (0000 -> 0002)
+[   16.248182] serial 0000:1d:01.4: read stream conflict, idx: 5, conflict_idx: 4
+[   16.248994] serial 0000:1d:01.4: enabling device (0000 -> 0002)
+[   16.252256] iommu: Adding device 0000:1d:02.0 to group 5
+[   16.265899] gpio-phytium-pci 0000:1d:03.1: Phytium PCI GPIO controller @0xffff000018178000 registered
+[   16.266763] [drm] aux(2) read reply timeout
+[   16.266780] serial 0000:1d:02.0: enabling device (0000 -> 0002)
+[   16.268246] serial 0000:1d:02.4: read stream conflict, idx: 6, conflict_idx: 5
+[   16.269323] serial 0000:1d:02.4: enabling device (0000 -> 0002)
+[   16.270407] serial 0000:1d:02.5: read stream conflict, idx: 6, conflict_idx: 5
+[   16.279109] i2c-phytium-pci 0000:1d:03.2: read stream conflict, idx: 6, conflict_idx: 3
+[   16.301813] [drm] aux(2) read reply timeout
+[   16.301833] serial 0000:1d:02.5: enabling device (0000 -> 0002)
+[   16.301925] i2c-phytium-pci 0000:1d:03.2: enabling device (0000 -> 0002)
+[   16.312087] serial 0000:1d:02.6: read stream conflict, idx: 6, conflict_idx: 5
+[   16.317897] [drm] aux(2) read reply timeout
+[   16.317915] serial 0000:1d:02.6: enabling device (0000 -> 0002)
+[   16.333642] [drm] aux(2) read reply timeout
+[   16.337030] i2c i2c-2: supports SMBALERT#
+[   16.347987] Serial: Phytium PCI UART driver
+[   16.356822] [drm] aux(2) read reply timeout
+[   16.356950] 0000:1d:01.3: ttyFTX0 at MMIO 0x80065408000 (irq = 87, base_baud = 0) is a pci-uart
+[   16.371644] phytium_uart 0000:1d:01.4: read stream conflict, idx: 6, conflict_idx: 4
+[   16.372515] [drm] aux(2) read reply timeout
+[   16.372548] 0000:1d:01.4: ttyFTX1 at MMIO 0x80065410000 (irq = 87, base_baud = 0) is a pci-uart
+[   16.391830] [drm] aux(2) read reply timeout
+[   16.391878] 0000:1d:02.0: ttyFTX2 at MMIO 0x80065418000 (irq = 87, base_baud = 0) is a pci-uart
+[   16.407108] phytium_uart 0000:1d:02.4: read stream conflict, idx: 6, conflict_idx: 5
+[   16.407824] [drm] aux(2) read reply timeout
+[   16.407854] 0000:1d:02.4: ttyFTX3 at MMIO 0x80065420000 (irq = 87, base_baud = 0) is a pci-uart
+[   16.422415] phytium_uart 0000:1d:02.5: read stream conflict, idx: 6, conflict_idx: 5
+[   16.423751] [drm] aux(2) read reply timeout
+[   16.423782] 0000:1d:02.5: ttyFTX4 at MMIO 0x80065428000 (irq = 87, base_baud = 0) is a pci-uart
+[   16.426591] random: systemd: uninitialized urandom read (16 bytes read)
+[   16.426623] random: systemd: uninitialized urandom read (16 bytes read)
+[   16.426643] random: systemd: uninitialized urandom read (16 bytes read)
+[   16.434546] phytium_uart 0000:1d:02.6: read stream conflict, idx: 6, conflict_idx: 5
+[   16.440323] [drm] aux(2) read reply timeout
+[   16.440353] 0000:1d:02.6: ttyFTX5 at MMIO 0x80065430000 (irq = 87, base_baud = 0) is a pci-uart
+[   16.466818] [drm] aux(2) read reply timeout
+[   16.491811] [drm] aux(2) read reply timeout
+[   16.516856] [drm] aux(2) read reply timeout
+[   16.550713] [drm] aux(2) read reply timeout
+[   16.550730] [drm:phytium_dp_detect_dpcd [phytium_dc_drm]] *ERROR* get DPCD DFP fail
+[   16.971820] atkbd serio0: keyboard reset failed on 0000:14:00.1
+[   17.449146] random: lvm: uninitialized urandom read (2 bytes read)
+[   17.531482] [drm] not support bpc(0)
+[   17.531485] [drm] not support color_format(0)
+[   17.551222] random: crng init done
+[   17.551225] random: 113 urandom warning(s) missed due to ratelimiting
+[   17.617072] [drm] not support bpc(0)
+[   17.617075] [drm] not support color_format(0)
+[   18.035677] Console: switching to colour frame buffer device 240x67
+[   18.050816] phytium_display_pci 0000:12:00.2: fb0:  frame buffer device
+[   18.317718] XFS (dm-0): Mounting V5 Filesystem
+[   18.344831] XFS (dm-0): Starting recovery (logdev: internal)
+[   18.358251] XFS (dm-0): Ending recovery (logdev: internal)
+[   18.401839] atkbd serio1: keyboard reset failed on 0000:14:00.2
+[   24.088329] systemd-journald[780]: Received SIGTERM from PID 1 (systemd).
+[   24.146987] systemd: 32 output lines suppressed due to ratelimiting
+[   24.187264] request_module fs-efivarfs succeeded, but still no fs?
+[   24.188648] systemd[1]: systemd v243-55.p01.se.01.gfb06.ky10 running in system mode. (+PAM +AUDIT +SELINUX +IMA -APPARMOR +SMACK +SYSVINIT +UTMP +LIBCRYPTSETUP +GCRYPT +GNUTLS +ACL +XZ +LZ4 +SECCOMP +BLKID +ELFUTILS +KMOD +IDN2 -IDN +PCRE2 default-hierarchy=legacy)
+[   24.189666] systemd[1]: Detected architecture arm64.
+[   24.191189] systemd[1]: Set hostname to <localhost.localdomain>.
+[   24.293331] systemd-rc-local-generator[2597]: /etc/rc.d/rc.local is not marked executable, skipping.
+[   24.401707] systemd[1]: /usr/lib/systemd/system/dbus.socket:5: ListenStream= references a path below legacy directory /var/run/, updating /var/run/dbus/system_bus_socket → /run/dbus/system_bus_socket; please update the unit file accordingly.
+[   24.435503] systemd[1]: /usr/lib/systemd/system/sssd.service:12: PIDFile= references a path below legacy directory /var/run/, updating /var/run/sssd.pid → /run/sssd.pid; please update the unit file accordingly.
+[   24.455444] systemd[1]: /usr/lib/systemd/system/cups.socket:6: ListenStream= references a path below legacy directory /var/run/, updating /var/run/cups/cups.sock → /run/cups/cups.sock; please update the unit file accordingly.
+[   24.458472] systemd[1]: Configuration file /usr/lib/systemd/system/checkdynamic.service is marked executable. Please remove executable permission bits. Proceeding anyway.
+[   24.568312] systemd[1]: initrd-switch-root.service: Succeeded.
+[   24.569379] systemd[1]: Stopped Switch Root.
+[   24.569907] systemd[1]: systemd-journald.service: Service has no hold-off time (RestartSec=0), scheduling restart.
+[   24.598484] VFS: Open an write opened block device exclusively dm-1 [2615 swapon].
+[   24.671845] Adding 8388544k swap on /dev/mapper/klas-swap.  Priority:-2 extents:1 across:8388544k SSFS
+[   24.738355] systemd-journald[2628]: Received client request to flush runtime journal.
+[   25.869919] WangXun 10 Gigabit PCI Express Network Driver - version 1.3.4kylinft
+[   25.869922] Copyright (c) 2015 -2017 Beijing WangXun Technology Co., Ltd
+[   25.872147] iommu: Adding device 0000:1e:00.0 to group 6
+[   25.873055] txgbe 0000:1e:00.0: enabling device (0000 -> 0002)
+[   25.873180] txgbe: 0000:1e:00.0: txgbe_check_options: FCoE Offload feature enabled
+[   25.885694] WangXun Gigabit PCI Express Network Driver - version 1.2.5
+[   25.885697] Copyright (c) 2018 -2019 Beijing WangXun Technology Co., Ltd
+[   25.887353] iommu: Adding device 0000:0d:00.0 to group 7
+[   25.888358] ngbe 0000:0d:00.0: enabling device (0000 -> 0002)
+[   26.258033] ngbe 0000:0d:00.0: 16.000 Gb/s available PCIe bandwidth (5.0 GT/s PCIe x4 link)
+[   26.265115] ngbe 0000:0d:00.0 eth0: NCSI : unsupported
+[   26.265118] ngbe 0000:0d:00.0 eth0: PHY: Internal, PBA No: Wang Xun GbE Family Controller
+[   26.265122] ngbe 0000:0d:00.0 eth0: 02:02:03:04:05:06
+[   26.265125] ngbe 0000:0d:00.0 eth0: Enabled Features: RxQ: 8 TxQ: 8 
+[   26.265128] ngbe 0000:0d:00.0 eth0: WangXun(R) Gigabit Network Connection
+[   26.265132] ngbe 0000:0d:00.0: hwmon_device_register() is deprecated. Please convert the driver to use hwmon_device_register_with_info().
+[   26.277878] ngbe 0000:0d:00.1: read stream conflict, idx: 8, conflict_idx: 7
+[   26.279323] ngbe 0000:0d:00.1: enabling device (0000 -> 0002)
+[   26.477261] ngbe 0000:0d:00.1: 16.000 Gb/s available PCIe bandwidth (5.0 GT/s PCIe x4 link)
+[   26.484340] ngbe 0000:0d:00.1 eth1: NCSI : unsupported
+[   26.484344] ngbe 0000:0d:00.1 eth1: PHY: Internal, PBA No: Wang Xun GbE Family Controller
+[   26.484347] ngbe 0000:0d:00.1 eth1: 02:02:03:04:05:07
+[   26.484350] ngbe 0000:0d:00.1 eth1: Enabled Features: RxQ: 8 TxQ: 8 
+[   26.484353] ngbe 0000:0d:00.1 eth1: WangXun(R) Gigabit Network Connection
+[   26.484498] ngbe 0000:0d:00.2: read stream conflict, idx: 8, conflict_idx: 7
+[   26.484933] ngbe 0000:0d:00.2: enabling device (0000 -> 0002)
+[   26.567389] ngbe 0000:0d:00.2: 16.000 Gb/s available PCIe bandwidth (5.0 GT/s PCIe x4 link)
+[   26.574468] ngbe 0000:0d:00.2 eth2: NCSI : unsupported
+[   26.574471] ngbe 0000:0d:00.2 eth2: PHY: Internal, PBA No: Wang Xun GbE Family Controller
+[   26.574474] ngbe 0000:0d:00.2 eth2: 02:02:03:04:05:08
+[   26.574477] ngbe 0000:0d:00.2 eth2: Enabled Features: RxQ: 8 TxQ: 8 
+[   26.574480] ngbe 0000:0d:00.2 eth2: WangXun(R) Gigabit Network Connection
+[   26.574587] ngbe 0000:0d:00.3: read stream conflict, idx: 8, conflict_idx: 7
+[   26.574920] ngbe 0000:0d:00.3: enabling device (0000 -> 0002)
+[   26.690724] ngbe 0000:0d:00.3: 16.000 Gb/s available PCIe bandwidth (5.0 GT/s PCIe x4 link)
+[   26.697803] ngbe 0000:0d:00.3 eth3: NCSI : unsupported
+[   26.697807] ngbe 0000:0d:00.3 eth3: PHY: Internal, PBA No: Wang Xun GbE Family Controller
+[   26.697810] ngbe 0000:0d:00.3 eth3: 02:02:03:04:05:09
+[   26.697814] ngbe 0000:0d:00.3 eth3: Enabled Features: RxQ: 8 TxQ: 8 
+[   26.697816] ngbe 0000:0d:00.3 eth3: WangXun(R) Gigabit Network Connection
+[   26.883549] ngbe 0000:0d:00.0 enp13s0f0: renamed from eth0
+[   27.061474] ngbe 0000:0d:00.2 enp13s0f2: renamed from eth2
+[   27.420636] ngbe 0000:0d:00.1 enp13s0f1: renamed from eth1
+[   27.710795] ngbe 0000:0d:00.3 enp13s0f3: renamed from eth3
+[   28.268910] txgbe 0000:1e:00.0: 32.000 Gb/s available PCIe bandwidth (5.0 GT/s PCIe x8 link)
+[   28.268916] txgbe 0000:1e:00.0 eth0: NCSI : unsupported
+[   28.304909] txgbe 0000:1e:00.0 eth0: PHY: 1, PBA No: WangXun(R) 10G Ethernet Card
+[   28.304913] txgbe 0000:1e:00.0: 02:02:03:04:05:06
+[   28.304917] txgbe 0000:1e:00.0 eth0: Enabled Features: RxQ: 63 TxQ: 63 FdirHash 
+[   28.313199] txgbe 0000:1e:00.0 eth0: WangXun(R) 10 Gigabit Network Connection
+[   28.313204] txgbe 0000:1e:00.0: hwmon_device_register() is deprecated. Please convert the driver to use hwmon_device_register_with_info().
+[   28.313397] txgbe 0000:1e:00.1: read stream conflict, idx: 8, conflict_idx: 6
+[   28.313593] txgbe 0000:1e:00.1: enabling device (0000 -> 0002)
+[   28.313720] txgbe: 0000:1e:00.1: txgbe_check_options: FCoE Offload feature enabled
+[   28.397924] XFS (sda2): Mounting V5 Filesystem
+[   28.420720] XFS (sda2): Starting recovery (logdev: internal)
+[   28.428346] XFS (sda2): Ending recovery (logdev: internal)
+[   28.595569] RPC: Registered named UNIX socket transport module.
+[   28.595574] RPC: Registered udp transport module.
+[   28.595576] RPC: Registered tcp transport module.
+[   28.595578] RPC: Registered tcp NFSv4.1 backchannel transport module.
+[   29.618042] txgbe 0000:1e:00.1: 32.000 Gb/s available PCIe bandwidth (5.0 GT/s PCIe x8 link)
+[   29.618046] txgbe 0000:1e:00.1 eth1: NCSI : unsupported
+[   29.653981] txgbe 0000:1e:00.1 eth1: PHY: 1, PBA No: WangXun(R) 10G Ethernet Card
+[   29.653985] txgbe 0000:1e:00.1: 02:02:03:04:05:07
+[   29.653989] txgbe 0000:1e:00.1 eth1: Enabled Features: RxQ: 63 TxQ: 63 FdirHash 
+[   29.662266] txgbe 0000:1e:00.1 eth1: WangXun(R) 10 Gigabit Network Connection
+[   39.217576] Loading iSCSI transport class v2.0-870.
+[   39.234471] txgbe 0000:1e:00.0 enp30s0f0: renamed from eth0
+[   39.332967] txgbe 0000:1e:00.1 enp30s0f1: renamed from eth1
+[   39.748763] ngbe 0000:0d:00.0: registered PHC device on enp13s0f0
+[   41.073617] ngbe 0000:0d:00.1: registered PHC device on enp13s0f1
+[   41.602104] ngbe 0000:0d:00.2: registered PHC device on enp13s0f2
+[   41.942039] ngbe 0000:0d:00.3: registered PHC device on enp13s0f3
+[   42.542077] txgbe 0000:1e:00.0: registered PHC device on enp30s0f0
+[   42.542413] txgbe 0000:1e:00.0: It is set to kr.
+[   42.942055] txgbe 0000:1e:00.1: registered PHC device on enp30s0f1
+[   42.942390] txgbe 0000:1e:00.1: It is set to kr.
+[   49.534498] bridge: filtering via arp/ip/ip6tables is no longer available by default. Update your scripts to load br_netfilter if you need this.
+[   49.546683] tun: Universal TUN/TAP device driver, 1.6
+[   49.547851] virbr0: port 1(virbr0-nic) entered blocking state
+[   49.547856] virbr0: port 1(virbr0-nic) entered disabled state
+[   49.548035] device virbr0-nic entered promiscuous mode
+[   49.755120] [drm] not support bpc(0)
+[   49.755125] [drm] not support color_format(0)
+[   49.841124] [drm] not support bpc(0)
+[   49.841129] [drm] not support color_format(0)
+[   49.979654] virbr0: port 1(virbr0-nic) entered blocking state
+[   49.979660] virbr0: port 1(virbr0-nic) entered listening state
+[   50.142345] virbr0: port 1(virbr0-nic) entered disabled state
+[   51.918444] [drm] not support bpc(0)
+[   51.918448] [drm] not support color_format(0)
+[   55.014503] [drm] not support bpc(0)
+[   55.014507] [drm] not support color_format(0)
+[   58.110274] [drm] not support bpc(0)
+[   58.110278] [drm] not support color_format(0)
+[   61.208703] [drm] not support bpc(0)
+[   61.208710] [drm] not support color_format(0)
+[   64.305411] [drm] not support bpc(0)
+[   64.305415] [drm] not support color_format(0)
+[   67.400769] [drm] not support bpc(0)
+[   67.400772] [drm] not support color_format(0)
+[   70.495821] [drm] not support bpc(0)
+[   70.495825] [drm] not support color_format(0)
+[   73.590938] [drm] not support bpc(0)
+[   73.590942] [drm] not support color_format(0)
+[   76.686371] [drm] not support bpc(0)
+[   76.686375] [drm] not support color_format(0)
+[   79.782185] [drm] not support bpc(0)
+[   79.782188] [drm] not support color_format(0)
+[   82.877492] [drm] not support bpc(0)
+[   82.877496] [drm] not support color_format(0)
+[   85.972577] [drm] not support bpc(0)
+[   85.972581] [drm] not support color_format(0)
+[   89.068237] [drm] not support bpc(0)
+[   89.068241] [drm] not support color_format(0)
+[   92.163495] [drm] not support bpc(0)
+[   92.163499] [drm] not support color_format(0)
+[   93.255949] fuse init (API version 7.27)
+[   94.414714] [drm] not support bpc(0)
+[   94.414719] [drm] not support color_format(0)
+[   94.502383] [drm] not support bpc(0)
+[   94.502387] [drm] not support color_format(0)
+[   94.591219] [drm] not support bpc(0)
+[   94.591223] [drm] not support color_format(0)
+[   94.678617] [drm] not support bpc(0)
+[   94.678621] [drm] not support color_format(0)
+[  274.376640] ly_p2s_driver: loading out-of-tree module taints kernel.
+[  274.376813] ly_p2s_driver: module verification failed: signature and/or required key missing - tainting kernel
+[  274.377710] iommu: Adding device 0000:03:00.0 to group 8
+[  274.377766] pcie2srio_driver 0000:03:00.0: enabling device (0000 -> 0002)
+[  274.377806] 1. pcie dev bar0 addr:0xffff000014000000
+[  274.378045] WARNING: CPU: 0 PID: 191 at mm/page_alloc.c:4857 __alloc_pages_nodemask+0x6c8/0xdf8
+[  274.378046] Modules linked in: ly_p2s_driver(OE+) fuse xt_CHECKSUM xt_MASQUERADE tun bridge stp llc ip6t_rpfilter ip6t_REJECT nf_reject_ipv6 ipt_REJECT nf_reject_ipv4 xt_conntrack ebtable_nat ebtable_broute ip6table_nat ip6table_mangle ip6table_raw ip6table_security iptable_nat nf_nat iptable_mangle iptable_raw iptable_security nf_conntrack nf_defrag_ipv6 nf_defrag_ipv4 ip_set nfnetlink ebtable_filter ebtables ip6table_filter ip6_tables rfkill scsi_transport_iscsi iptable_filter sunrpc vfat fat joydev psmouse ngbe txgbe sch_fq_codel ip_tables phytium_uart i2c_phytium_pci i2c_phytium_core serio_raw 8250_pci gpio_phytium_pci i2c_smbus phytium_ps2 phytium_dc_drm rtc_ds1307 dm_mirror dm_region_hash dm_log ttm
+[  274.378085] CPU: 0 PID: 191 Comm: kworker/0:2 Kdump: loaded Tainted: G           OE     4.19.90-52.23.rt02.v2207.gfb08.ky10.aarch64 #1
+[  274.378086] Source Version: 06c16932f5321c5a7456ccad774ee1dc1525f3b1
+[  274.378087] Hardware name: Phytium FT-2000+/64/FT-2000+/64, BIOS V1006 May 16 2025
+[  274.378092] Workqueue: events work_for_cpu_fn
+[  274.378095] pstate: 20000005 (nzCv daif -PAN -UAO)
+[  274.378097] pc : __alloc_pages_nodemask+0x6c8/0xdf8
+[  274.378100] lr : dma_direct_alloc_pages+0xb8/0x208
+[  274.378101] sp : ffff808006173b20
+[  274.378102] x29: ffff808006173b20 x28: 00000000006000c0 
+[  274.378104] x27: 000000000000000c x26: ffff000002840550 
+[  274.378105] x25: 0000000000001000 x24: 0000000000001000 
+[  274.378107] x23: ffff00000953a290 x22: ffff0000092d6000 
+[  274.378108] x21: 0000000000000000 x20: 0000000010000000 
+[  274.378110] x19: 0000000000000000 x18: 0000000000000000 
+[  274.378111] x17: 0000fffc46027960 x16: ffff000008363f18 
+[  274.378112] x15: ffffffffffffffff x14: 6f69727332656963 
+[  274.378114] x13: 0000000000000040 x12: 0000000000000228 
+[  274.378115] x11: 0000000000000000 x10: 0000000000000000 
+[  274.378116] x9 : 0000000000000000 x8 : 343d4d554e514553 
+[  274.378117] x7 : 007265766972645f x6 : 0000000000000000 
+[  274.378119] x5 : ffff0000080b2490 x4 : 0000000000000000 
+[  274.378120] x3 : 0000000000000000 x2 : 0000000000000000 
+[  274.378121] x1 : 000000000000000c x0 : ffff000008192568 
+[  274.378123] Call trace:
+[  274.378125]  __alloc_pages_nodemask+0x6c8/0xdf8
+[  274.378127]  dma_direct_alloc_pages+0xb8/0x208
+[  274.378129]  __dma_alloc+0x74/0x1e0
+[  274.378134]  pci_msi_probe+0x2b0/0x2c0 [ly_p2s_driver]
+[  274.378136]  local_pci_probe+0x44/0xa8
+[  274.378138]  work_for_cpu_fn+0x20/0x30
+[  274.378140]  process_one_work+0x1f4/0x500
+[  274.378141]  worker_thread+0x23c/0x480
+[  274.378143]  kthread+0x134/0x138
+[  274.378145]  ret_from_fork+0x10/0x18
+[  274.378146] ---[ end trace 0000000000000002 ]---

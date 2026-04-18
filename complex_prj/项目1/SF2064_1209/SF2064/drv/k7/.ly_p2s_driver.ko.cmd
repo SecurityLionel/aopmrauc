@@ -1,0 +1,1 @@
+cmd_/root/SF2064/drv/k7/ly_p2s_driver.ko := ld -r -EL  -maarch64linux -T ./scripts/module-common.lds -T ./arch/arm64/kernel/module.lds  --build-id  -o /root/SF2064/drv/k7/ly_p2s_driver.ko /root/SF2064/drv/k7/ly_p2s_driver.o /root/SF2064/drv/k7/ly_p2s_driver.mod.o ;  true

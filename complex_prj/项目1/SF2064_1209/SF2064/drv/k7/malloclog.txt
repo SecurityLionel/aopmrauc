@@ -1,0 +1,2410 @@
+[  128.038072] ly_p2s_driver: loading out-of-tree module taints kernel.
+[  128.038349] ly_p2s_driver: module verification failed: signature and/or required key missing - tainting kernel
+[  128.039174] iommu: Adding device 0000:03:00.0 to group 8
+[  128.039225] pcie2srio_driver 0000:03:00.0: enabling device (0000 -> 0002)
+[  128.039264] 1. pcie dev bar0 addr:0xffff000014000000
+[  128.044725] 2. OUTB allocated: Virt=00000000fd278b7c, Phys=0x0000008014000000, Size=64MB
+[  128.049366] 3. 0 INB allocated: Virt=0000000028a71230, Phys=0x0000008018000000, Size=64MB
+[  128.054015] 3. 1 INB allocated: Virt=000000000835f497, Phys=0x000000801c000000, Size=64MB
+[  128.058811] 3. 2 INB allocated: Virt=0000000064fc59f9, Phys=0x000000803c000000, Size=64MB
+[  128.063451] 3. 3 INB allocated: Virt=0000000082228c0d, Phys=0x0000008040000000, Size=64MB
+[  128.068044] 3. 4 INB allocated: Virt=0000000008529524, Phys=0x0000008044000000, Size=64MB
+[  128.072679] 3. 5 INB allocated: Virt=000000002228d267, Phys=0x0000008048000000, Size=64MB
+[  128.077269] 3. 6 INB allocated: Virt=00000000d4798f88, Phys=0x000000804c000000, Size=64MB
+[  128.081888] 3. 7 INB allocated: Virt=00000000cb1dca3b, Phys=0x0000008050000000, Size=64MB
+[  128.081904] WARNING: CPU: 0 PID: 5 at mm/page_alloc.c:4857 __alloc_pages_nodemask+0x6c8/0xdf8
+[  128.081905] Modules linked in: ly_p2s_driver(OE+) fuse xt_CHECKSUM xt_MASQUERADE tun bridge stp llc ip6t_rpfilter ip6t_REJECT nf_reject_ipv6 ipt_REJECT nf_reject_ipv4 xt_conntrack ebtable_nat ebtable_broute ip6table_nat ip6table_mangle ip6table_raw ip6table_security iptable_nat nf_nat iptable_mangle iptable_raw iptable_security nf_conntrack nf_defrag_ipv6 nf_defrag_ipv4 ip_set nfnetlink ebtable_filter ebtables ip6table_filter ip6_tables rfkill scsi_transport_iscsi iptable_filter sunrpc vfat fat joydev psmouse txgbe ngbe sch_fq_codel ip_tables phytium_uart i2c_phytium_pci i2c_phytium_core serio_raw 8250_pci i2c_smbus gpio_phytium_pci phytium_ps2 phytium_dc_drm rtc_ds1307 dm_mirror dm_region_hash dm_log ttm
+[  128.081944] CPU: 0 PID: 5 Comm: kworker/0:0 Kdump: loaded Tainted: G           OE     4.19.90-52.23.rt02.v2207.gfb08.ky10.aarch64 #1
+[  128.081945] Source Version: 06c16932f5321c5a7456ccad774ee1dc1525f3b1
+[  128.081946] Hardware name: Phytium FT-2000+/64/FT-2000+/64, BIOS V1006 May 16 2025
+[  128.081951] Workqueue: events work_for_cpu_fn
+[  128.081953] pstate: 20000005 (nzCv daif -PAN -UAO)
+[  128.081955] pc : __alloc_pages_nodemask+0x6c8/0xdf8
+[  128.081958] lr : dma_direct_alloc_pages+0xb8/0x208
+[  128.081959] sp : ffff808005cdfae0
+[  128.081959] x29: ffff808005cdfae0 x28: 00000000006000c0 
+[  128.081961] x27: 000000000000000b x26: ffff808006860290 
+[  128.081963] x25: 0000000000000800 x24: 0000000000000800 
+[  128.081965] x23: ffff00000953a290 x22: ffff0000092d6000 
+[  128.081966] x21: 0000000000000000 x20: 0000000008000000 
+[  128.081967] x19: 0000000000000000 x18: 0000000000000000 
+[  128.081969] x17: 0000fffd3c33c100 x16: ffff000008375368 
+[  128.081970] x15: ffffffffffffffff x14: ffff000009efd5c0 
+[  128.081971] x13: ffff000009efd22d x12: ffff000009a42ae8 
+[  128.081973] x11: 0000000000000000 x10: ffff000009efc000 
+[  128.081974] x9 : 0000000000000000 x8 : 0000000000000004 
+[  128.081975] x7 : ffff0000080b2490 x6 : ffff80807fac1888 
+[  128.081976] x5 : ffff808006860290 x4 : 0000000000000000 
+[  128.081978] x3 : 0000000000000000 x2 : 0000000000000000 
+[  128.081979] x1 : 000000000000000b x0 : ffff000008192568 
+[  128.081980] Call trace:
+[  128.081983]  __alloc_pages_nodemask+0x6c8/0xdf8
+[  128.081984]  dma_direct_alloc_pages+0xb8/0x208
+[  128.081986]  __dma_alloc+0x74/0x1e0
+[  128.081992]  pci_msi_probe+0x424/0xad0 [ly_p2s_driver]
+[  128.081994]  local_pci_probe+0x44/0xa8
+[  128.081996]  work_for_cpu_fn+0x20/0x30
+[  128.081997]  process_one_work+0x1f4/0x500
+[  128.081999]  worker_thread+0x23c/0x480
+[  128.082000]  kthread+0x134/0x138
+[  128.082003]  ret_from_fork+0x10/0x18
+[  128.082004] ---[ end trace 0000000000000002 ]---
+[  128.082005] Failed to allocate 0 node buffer memory!
+[  128.082024] BUG: Bad page state in process kworker/0:0  pfn:801c00
+[  128.082028] page:ffff7fe020070000 count:1 mapcount:0 mapping:0000000000000000 index:0x0
+[  128.082033] flags: 0x1ffffc000000000()
+[  128.082038] raw: 01ffffc000000000 0000000000000000 dead000000000200 0000000000000000
+[  128.082042] raw: 0000000000000000 0000000000000000 00000001ffffffff 0000000000000000
+[  128.082045] page dumped because: nonzero _refcount
+[  128.082048] Modules linked in: ly_p2s_driver(OE+) fuse xt_CHECKSUM xt_MASQUERADE tun bridge stp llc ip6t_rpfilter ip6t_REJECT nf_reject_ipv6 ipt_REJECT nf_reject_ipv4 xt_conntrack ebtable_nat ebtable_broute ip6table_nat ip6table_mangle ip6table_raw ip6table_security iptable_nat nf_nat iptable_mangle iptable_raw iptable_security nf_conntrack nf_defrag_ipv6 nf_defrag_ipv4 ip_set nfnetlink ebtable_filter ebtables ip6table_filter ip6_tables rfkill scsi_transport_iscsi iptable_filter sunrpc vfat fat joydev psmouse txgbe ngbe sch_fq_codel ip_tables phytium_uart i2c_phytium_pci i2c_phytium_core serio_raw 8250_pci i2c_smbus gpio_phytium_pci phytium_ps2 phytium_dc_drm rtc_ds1307 dm_mirror dm_region_hash dm_log ttm
+[  128.082075] CPU: 0 PID: 5 Comm: kworker/0:0 Kdump: loaded Tainted: G        W  OE     4.19.90-52.23.rt02.v2207.gfb08.ky10.aarch64 #1
+[  128.082076] Source Version: 06c16932f5321c5a7456ccad774ee1dc1525f3b1
+[  128.082077] Hardware name: Phytium FT-2000+/64/FT-2000+/64, BIOS V1006 May 16 2025
+[  128.082080] Workqueue: events work_for_cpu_fn
+[  128.082082] Call trace:
+[  128.082084]  dump_backtrace+0x0/0x178
+[  128.082085]  show_stack+0x24/0x30
+[  128.082087]  dump_stack+0xb8/0x110
+[  128.082089]  bad_page+0xf0/0x150
+[  128.082091]  free_pages_check_bad+0x84/0xa0
+[  128.082093]  __free_pages_ok+0x44c/0x498
+[  128.082094]  __free_pages+0x100/0x118
+[  128.082096]  free_pages.part.4+0x34/0x40
+[  128.082098]  free_pages+0x2c/0x38
+[  128.082099]  dma_direct_free_pages+0x78/0x88
+[  128.082101]  __dma_free+0xa8/0xc0
+[  128.082103]  pci_msi_probe+0x7d4/0xad0 [ly_p2s_driver]
+[  128.082105]  local_pci_probe+0x44/0xa8
+[  128.082106]  work_for_cpu_fn+0x20/0x30
+[  128.082108]  process_one_work+0x1f4/0x500
+[  128.082109]  worker_thread+0x23c/0x480
+[  128.082111]  kthread+0x134/0x138
+[  128.082112]  ret_from_fork+0x10/0x18
+[  128.082113] Disabling lock debugging due to kernel taint
+[  128.082129] BUG: Bad page state in process kworker/0:0  pfn:802000
+[  128.082132] page:ffff7fe020080000 count:2 mapcount:0 mapping:ffff8200041653e0 index:0x0
+[  128.082137] flags: 0x1ffffc00000102c(referenced|uptodate|lru|private)
+[  128.082141] raw: 01ffffc00000102c ffff7fe0201f7fc8 ffff7fe020080048 ffff8200041653e0
+[  128.082144] raw: 0000000000000000 ffff80800de65b00 00000002ffffffff ffff82000391b080
+[  128.082147] page dumped because: page still charged to cgroup
+[  128.082150] page->mem_cgroup:ffff82000391b080
+[  128.082153] bad because of flags: 0x1020(lru|private)
+[  128.082155] Modules linked in: ly_p2s_driver(OE+) fuse xt_CHECKSUM xt_MASQUERADE tun bridge stp llc ip6t_rpfilter ip6t_REJECT nf_reject_ipv6 ipt_REJECT nf_reject_ipv4 xt_conntrack ebtable_nat ebtable_broute ip6table_nat ip6table_mangle ip6table_raw ip6table_security iptable_nat nf_nat iptable_mangle iptable_raw iptable_security nf_conntrack nf_defrag_ipv6 nf_defrag_ipv4 ip_set nfnetlink ebtable_filter ebtables ip6table_filter ip6_tables rfkill scsi_transport_iscsi iptable_filter sunrpc vfat fat joydev psmouse txgbe ngbe sch_fq_codel ip_tables phytium_uart i2c_phytium_pci i2c_phytium_core serio_raw 8250_pci i2c_smbus gpio_phytium_pci phytium_ps2 phytium_dc_drm rtc_ds1307 dm_mirror dm_region_hash dm_log ttm
+[  128.082181] CPU: 0 PID: 5 Comm: kworker/0:0 Kdump: loaded Tainted: G    B   W  OE     4.19.90-52.23.rt02.v2207.gfb08.ky10.aarch64 #1
+[  128.082182] Source Version: 06c16932f5321c5a7456ccad774ee1dc1525f3b1
+[  128.082182] Hardware name: Phytium FT-2000+/64/FT-2000+/64, BIOS V1006 May 16 2025
+[  128.082185] Workqueue: events work_for_cpu_fn
+[  128.082186] Call trace:
+[  128.082188]  dump_backtrace+0x0/0x178
+[  128.082189]  show_stack+0x24/0x30
+[  128.082190]  dump_stack+0xb8/0x110
+[  128.082191]  bad_page+0xf0/0x150
+[  128.082193]  free_pages_check_bad+0x84/0xa0
+[  128.082195]  __free_pages_ok+0x44c/0x498
+[  128.082196]  __free_pages+0x100/0x118
+[  128.082198]  free_pages.part.4+0x34/0x40
+[  128.082199]  free_pages+0x2c/0x38
+[  128.082201]  dma_direct_free_pages+0x78/0x88
+[  128.082202]  __dma_free+0xa8/0xc0
+[  128.082205]  pci_msi_probe+0x7d4/0xad0 [ly_p2s_driver]
+[  128.082206]  local_pci_probe+0x44/0xa8
+[  128.082208]  work_for_cpu_fn+0x20/0x30
+[  128.082209]  process_one_work+0x1f4/0x500
+[  128.082211]  worker_thread+0x23c/0x480
+[  128.082212]  kthread+0x134/0x138
+[  128.082213]  ret_from_fork+0x10/0x18
+[  128.082214] BUG: Bad page state in process kworker/0:0  pfn:802001
+[  128.082218] page:ffff7fe020080040 count:2 mapcount:0 mapping:ffff8200041653e0 index:0x1
+[  128.082222] flags: 0x1ffffc000021028(uptodate|lru|private|reclaim)
+[  128.082225] raw: 01ffffc000021028 ffff7fe020080008 ffff7fe020080088 ffff8200041653e0
+[  128.082229] raw: 0000000000000001 ffff80800de63780 00000002ffffffff ffff82000391b080
+[  128.082232] page dumped because: page still charged to cgroup
+[  128.082234] page->mem_cgroup:ffff82000391b080
+[  128.082237] bad because of flags: 0x1020(lru|private)
+[  128.082239] Modules linked in: ly_p2s_driver(OE+) fuse xt_CHECKSUM xt_MASQUERADE tun bridge stp llc ip6t_rpfilter ip6t_REJECT nf_reject_ipv6 ipt_REJECT nf_reject_ipv4 xt_conntrack ebtable_nat ebtable_broute ip6table_nat ip6table_mangle ip6table_raw ip6table_security iptable_nat nf_nat iptable_mangle iptable_raw iptable_security nf_conntrack nf_defrag_ipv6 nf_defrag_ipv4 ip_set nfnetlink ebtable_filter ebtables ip6table_filter ip6_tables rfkill scsi_transport_iscsi iptable_filter sunrpc vfat fat joydev psmouse txgbe ngbe sch_fq_codel ip_tables phytium_uart i2c_phytium_pci i2c_phytium_core serio_raw 8250_pci i2c_smbus gpio_phytium_pci phytium_ps2 phytium_dc_drm rtc_ds1307 dm_mirror dm_region_hash dm_log ttm
+[  128.082264] CPU: 0 PID: 5 Comm: kworker/0:0 Kdump: loaded Tainted: G    B   W  OE     4.19.90-52.23.rt02.v2207.gfb08.ky10.aarch64 #1
+[  128.082265] Source Version: 06c16932f5321c5a7456ccad774ee1dc1525f3b1
+[  128.082266] Hardware name: Phytium FT-2000+/64/FT-2000+/64, BIOS V1006 May 16 2025
+[  128.082268] Workqueue: events work_for_cpu_fn
+[  128.082269] Call trace:
+[  128.082270]  dump_backtrace+0x0/0x178
+[  128.082272]  show_stack+0x24/0x30
+[  128.082273]  dump_stack+0xb8/0x110
+[  128.082274]  bad_page+0xf0/0x150
+[  128.082276]  free_pages_check_bad+0x84/0xa0
+[  128.082278]  __free_pages_ok+0x44c/0x498
+[  128.082279]  __free_pages+0x100/0x118
+[  128.082281]  free_pages.part.4+0x34/0x40
+[  128.082283]  free_pages+0x2c/0x38
+[  128.082284]  dma_direct_free_pages+0x78/0x88
+[  128.082285]  __dma_free+0xa8/0xc0
+[  128.082288]  pci_msi_probe+0x7d4/0xad0 [ly_p2s_driver]
+[  128.082289]  local_pci_probe+0x44/0xa8
+[  128.082291]  work_for_cpu_fn+0x20/0x30
+[  128.082292]  process_one_work+0x1f4/0x500
+[  128.082294]  worker_thread+0x23c/0x480
+[  128.082295]  kthread+0x134/0x138
+[  128.082296]  ret_from_fork+0x10/0x18
+[  128.082297] BUG: Bad page state in process kworker/0:0  pfn:802002
+[  128.082301] page:ffff7fe020080080 count:2 mapcount:0 mapping:ffff8200033f7520 index:0x0
+[  128.082304] flags: 0x1ffffc00000102c(referenced|uptodate|lru|private)
+[  128.082308] raw: 01ffffc00000102c ffff7fe020080048 ffff7fe0200800c8 ffff8200033f7520
+[  128.082311] raw: 0000000000000000 ffff80800de6db00 00000002ffffffff ffff82000391b080
+[  128.082314] page dumped because: page still charged to cgroup
+[  128.082317] page->mem_cgroup:ffff82000391b080
+[  128.082319] bad because of flags: 0x1020(lru|private)
+[  128.082322] Modules linked in: ly_p2s_driver(OE+) fuse xt_CHECKSUM xt_MASQUERADE tun bridge stp llc ip6t_rpfilter ip6t_REJECT nf_reject_ipv6 ipt_REJECT nf_reject_ipv4 xt_conntrack ebtable_nat ebtable_broute ip6table_nat ip6table_mangle ip6table_raw ip6table_security iptable_nat nf_nat iptable_mangle iptable_raw iptable_security nf_conntrack nf_defrag_ipv6 nf_defrag_ipv4 ip_set nfnetlink ebtable_filter ebtables ip6table_filter ip6_tables rfkill scsi_transport_iscsi iptable_filter sunrpc vfat fat joydev psmouse txgbe ngbe sch_fq_codel ip_tables phytium_uart i2c_phytium_pci i2c_phytium_core serio_raw 8250_pci i2c_smbus gpio_phytium_pci phytium_ps2 phytium_dc_drm rtc_ds1307 dm_mirror dm_region_hash dm_log ttm
+[  128.082346] CPU: 0 PID: 5 Comm: kworker/0:0 Kdump: loaded Tainted: G    B   W  OE     4.19.90-52.23.rt02.v2207.gfb08.ky10.aarch64 #1
+[  128.082347] Source Version: 06c16932f5321c5a7456ccad774ee1dc1525f3b1
+[  128.082348] Hardware name: Phytium FT-2000+/64/FT-2000+/64, BIOS V1006 May 16 2025
+[  128.082350] Workqueue: events work_for_cpu_fn
+[  128.082351] Call trace:
+[  128.082352]  dump_backtrace+0x0/0x178
+[  128.082354]  show_stack+0x24/0x30
+[  128.082355]  dump_stack+0xb8/0x110
+[  128.082356]  bad_page+0xf0/0x150
+[  128.082358]  free_pages_check_bad+0x84/0xa0
+[  128.082360]  __free_pages_ok+0x44c/0x498
+[  128.082361]  __free_pages+0x100/0x118
+[  128.082363]  free_pages.part.4+0x34/0x40
+[  128.082364]  free_pages+0x2c/0x38
+[  128.082366]  dma_direct_free_pages+0x78/0x88
+[  128.082367]  __dma_free+0xa8/0xc0
+[  128.082370]  pci_msi_probe+0x7d4/0xad0 [ly_p2s_driver]
+[  128.082371]  local_pci_probe+0x44/0xa8
+[  128.082372]  work_for_cpu_fn+0x20/0x30
+[  128.082374]  process_one_work+0x1f4/0x500
+[  128.082375]  worker_thread+0x23c/0x480
+[  128.082376]  kthread+0x134/0x138
+[  128.082378]  ret_from_fork+0x10/0x18
+[  128.082379] BUG: Bad page state in process kworker/0:0  pfn:802003
+[  128.082382] page:ffff7fe0200800c0 count:2 mapcount:0 mapping:ffff8200033f7520 index:0x1
+[  128.082386] flags: 0x1ffffc000021028(uptodate|lru|private|reclaim)
+[  128.082390] raw: 01ffffc000021028 ffff7fe020080088 ffff7fe020080108 ffff8200033f7520
+[  128.082393] raw: 0000000000000001 ffff80800de6f200 00000002ffffffff ffff82000391b080
+[  128.082396] page dumped because: page still charged to cgroup
+[  128.082398] page->mem_cgroup:ffff82000391b080
+[  128.082401] bad because of flags: 0x1020(lru|private)
+[  128.082403] Modules linked in: ly_p2s_driver(OE+) fuse xt_CHECKSUM xt_MASQUERADE tun bridge stp llc ip6t_rpfilter ip6t_REJECT nf_reject_ipv6 ipt_REJECT nf_reject_ipv4 xt_conntrack ebtable_nat ebtable_broute ip6table_nat ip6table_mangle ip6table_raw ip6table_security iptable_nat nf_nat iptable_mangle iptable_raw iptable_security nf_conntrack nf_defrag_ipv6 nf_defrag_ipv4 ip_set nfnetlink ebtable_filter ebtables ip6table_filter ip6_tables rfkill scsi_transport_iscsi iptable_filter sunrpc vfat fat joydev psmouse txgbe ngbe sch_fq_codel ip_tables phytium_uart i2c_phytium_pci i2c_phytium_core serio_raw 8250_pci i2c_smbus gpio_phytium_pci phytium_ps2 phytium_dc_drm rtc_ds1307 dm_mirror dm_region_hash dm_log ttm
+[  128.082428] CPU: 0 PID: 5 Comm: kworker/0:0 Kdump: loaded Tainted: G    B   W  OE     4.19.90-52.23.rt02.v2207.gfb08.ky10.aarch64 #1
+[  128.082429] Source Version: 06c16932f5321c5a7456ccad774ee1dc1525f3b1
+[  128.082429] Hardware name: Phytium FT-2000+/64/FT-2000+/64, BIOS V1006 May 16 2025
+[  128.082432] Workqueue: events work_for_cpu_fn
+[  128.082433] Call trace:
+[  128.082434]  dump_backtrace+0x0/0x178
+[  128.082435]  show_stack+0x24/0x30
+[  128.082436]  dump_stack+0xb8/0x110
+[  128.082438]  bad_page+0xf0/0x150
+[  128.082439]  free_pages_check_bad+0x84/0xa0
+[  128.082441]  __free_pages_ok+0x44c/0x498
+[  128.082443]  __free_pages+0x100/0x118
+[  128.082444]  free_pages.part.4+0x34/0x40
+[  128.082446]  free_pages+0x2c/0x38
+[  128.082447]  dma_direct_free_pages+0x78/0x88
+[  128.082449]  __dma_free+0xa8/0xc0
+[  128.082451]  pci_msi_probe+0x7d4/0xad0 [ly_p2s_driver]
+[  128.082453]  local_pci_probe+0x44/0xa8
+[  128.082454]  work_for_cpu_fn+0x20/0x30
+[  128.082455]  process_one_work+0x1f4/0x500
+[  128.082457]  worker_thread+0x23c/0x480
+[  128.082458]  kthread+0x134/0x138
+[  128.082459]  ret_from_fork+0x10/0x18
+[  128.082460] BUG: Bad page state in process kworker/0:0  pfn:802004
+[  128.082464] page:ffff7fe020080100 count:2 mapcount:0 mapping:ffff8200033f7520 index:0x2
+[  128.082467] flags: 0x1ffffc000001028(uptodate|lru|private)
+[  128.082471] raw: 01ffffc000001028 ffff7fe0200800c8 ffff7fe020080148 ffff8200033f7520
+[  128.082474] raw: 0000000000000002 ffff80800de65680 00000002ffffffff ffff82000391b080
+[  128.082477] page dumped because: page still charged to cgroup
+[  128.082479] page->mem_cgroup:ffff82000391b080
+[  128.082482] bad because of flags: 0x1020(lru|private)
+[  128.082484] Modules linked in: ly_p2s_driver(OE+) fuse xt_CHECKSUM xt_MASQUERADE tun bridge stp llc ip6t_rpfilter ip6t_REJECT nf_reject_ipv6 ipt_REJECT nf_reject_ipv4 xt_conntrack ebtable_nat ebtable_broute ip6table_nat ip6table_mangle ip6table_raw ip6table_security iptable_nat nf_nat iptable_mangle iptable_raw iptable_security nf_conntrack nf_defrag_ipv6 nf_defrag_ipv4 ip_set nfnetlink ebtable_filter ebtables ip6table_filter ip6_tables rfkill scsi_transport_iscsi iptable_filter sunrpc vfat fat joydev psmouse txgbe ngbe sch_fq_codel ip_tables phytium_uart i2c_phytium_pci i2c_phytium_core serio_raw 8250_pci i2c_smbus gpio_phytium_pci phytium_ps2 phytium_dc_drm rtc_ds1307 dm_mirror dm_region_hash dm_log ttm
+[  128.082509] CPU: 0 PID: 5 Comm: kworker/0:0 Kdump: loaded Tainted: G    B   W  OE     4.19.90-52.23.rt02.v2207.gfb08.ky10.aarch64 #1
+[  128.082510] Source Version: 06c16932f5321c5a7456ccad774ee1dc1525f3b1
+[  128.082511] Hardware name: Phytium FT-2000+/64/FT-2000+/64, BIOS V1006 May 16 2025
+[  128.082514] Workqueue: events work_for_cpu_fn
+[  128.082515] Call trace:
+[  128.082516]  dump_backtrace+0x0/0x178
+[  128.082517]  show_stack+0x24/0x30
+[  128.082518]  dump_stack+0xb8/0x110
+[  128.082519]  bad_page+0xf0/0x150
+[  128.082521]  free_pages_check_bad+0x84/0xa0
+[  128.082523]  __free_pages_ok+0x44c/0x498
+[  128.082524]  __free_pages+0x100/0x118
+[  128.082526]  free_pages.part.4+0x34/0x40
+[  128.082527]  free_pages+0x2c/0x38
+[  128.082529]  dma_direct_free_pages+0x78/0x88
+[  128.082530]  __dma_free+0xa8/0xc0
+[  128.082532]  pci_msi_probe+0x7d4/0xad0 [ly_p2s_driver]
+[  128.082534]  local_pci_probe+0x44/0xa8
+[  128.082535]  work_for_cpu_fn+0x20/0x30
+[  128.082537]  process_one_work+0x1f4/0x500
+[  128.082538]  worker_thread+0x23c/0x480
+[  128.082540]  kthread+0x134/0x138
+[  128.082541]  ret_from_fork+0x10/0x18
+[  128.082542] BUG: Bad page state in process kworker/0:0  pfn:802005
+[  128.082546] page:ffff7fe020080140 count:2 mapcount:0 mapping:ffff8200040e32a0 index:0x0
+[  128.082549] flags: 0x1ffffc00000102c(referenced|uptodate|lru|private)
+[  128.082553] raw: 01ffffc00000102c ffff7fe020080108 ffff7fe020080188 ffff8200040e32a0
+[  128.082556] raw: 0000000000000000 ffff80800de67d00 00000002ffffffff ffff82000391b080
+[  128.082559] page dumped because: page still charged to cgroup
+[  128.082562] page->mem_cgroup:ffff82000391b080
+[  128.082564] bad because of flags: 0x1020(lru|private)
+[  128.082567] Modules linked in: ly_p2s_driver(OE+) fuse xt_CHECKSUM xt_MASQUERADE tun bridge stp llc ip6t_rpfilter ip6t_REJECT nf_reject_ipv6 ipt_REJECT nf_reject_ipv4 xt_conntrack ebtable_nat ebtable_broute ip6table_nat ip6table_mangle ip6table_raw ip6table_security iptable_nat nf_nat iptable_mangle iptable_raw iptable_security nf_conntrack nf_defrag_ipv6 nf_defrag_ipv4 ip_set nfnetlink ebtable_filter ebtables ip6table_filter ip6_tables rfkill scsi_transport_iscsi iptable_filter sunrpc vfat fat joydev psmouse txgbe ngbe sch_fq_codel ip_tables phytium_uart i2c_phytium_pci i2c_phytium_core serio_raw 8250_pci i2c_smbus gpio_phytium_pci phytium_ps2 phytium_dc_drm rtc_ds1307 dm_mirror dm_region_hash dm_log ttm
+[  128.082591] CPU: 0 PID: 5 Comm: kworker/0:0 Kdump: loaded Tainted: G    B   W  OE     4.19.90-52.23.rt02.v2207.gfb08.ky10.aarch64 #1
+[  128.082592] Source Version: 06c16932f5321c5a7456ccad774ee1dc1525f3b1
+[  128.082593] Hardware name: Phytium FT-2000+/64/FT-2000+/64, BIOS V1006 May 16 2025
+[  128.082595] Workqueue: events work_for_cpu_fn
+[  128.082596] Call trace:
+[  128.082598]  dump_backtrace+0x0/0x178
+[  128.082599]  show_stack+0x24/0x30
+[  128.082600]  dump_stack+0xb8/0x110
+[  128.082601]  bad_page+0xf0/0x150
+[  128.082603]  free_pages_check_bad+0x84/0xa0
+[  128.082604]  __free_pages_ok+0x44c/0x498
+[  128.082606]  __free_pages+0x100/0x118
+[  128.082607]  free_pages.part.4+0x34/0x40
+[  128.082609]  free_pages+0x2c/0x38
+[  128.082610]  dma_direct_free_pages+0x78/0x88
+[  128.082612]  __dma_free+0xa8/0xc0
+[  128.082614]  pci_msi_probe+0x7d4/0xad0 [ly_p2s_driver]
+[  128.082616]  local_pci_probe+0x44/0xa8
+[  128.082617]  work_for_cpu_fn+0x20/0x30
+[  128.082618]  process_one_work+0x1f4/0x500
+[  128.082620]  worker_thread+0x23c/0x480
+[  128.082621]  kthread+0x134/0x138
+[  128.082623]  ret_from_fork+0x10/0x18
+[  128.082624] BUG: Bad page state in process kworker/0:0  pfn:802006
+[  128.082627] page:ffff7fe020080180 count:2 mapcount:0 mapping:ffff8200040e32a0 index:0x1
+[  128.082631] flags: 0x1ffffc000021028(uptodate|lru|private|reclaim)
+[  128.082634] raw: 01ffffc000021028 ffff7fe020080148 ffff7fe0200801c8 ffff8200040e32a0
+[  128.082638] raw: 0000000000000001 ffff80800de65500 00000002ffffffff ffff82000391b080
+[  128.082640] page dumped because: page still charged to cgroup
+[  128.082643] page->mem_cgroup:ffff82000391b080
+[  128.082645] bad because of flags: 0x1020(lru|private)
+[  128.082648] Modules linked in: ly_p2s_driver(OE+) fuse xt_CHECKSUM xt_MASQUERADE tun bridge stp llc ip6t_rpfilter ip6t_REJECT nf_reject_ipv6 ipt_REJECT nf_reject_ipv4 xt_conntrack ebtable_nat ebtable_broute ip6table_nat ip6table_mangle ip6table_raw ip6table_security iptable_nat nf_nat iptable_mangle iptable_raw iptable_security nf_conntrack nf_defrag_ipv6 nf_defrag_ipv4 ip_set nfnetlink ebtable_filter ebtables ip6table_filter ip6_tables rfkill scsi_transport_iscsi iptable_filter sunrpc vfat fat joydev psmouse txgbe ngbe sch_fq_codel ip_tables phytium_uart i2c_phytium_pci i2c_phytium_core serio_raw 8250_pci i2c_smbus gpio_phytium_pci phytium_ps2 phytium_dc_drm rtc_ds1307 dm_mirror dm_region_hash dm_log ttm
+[  128.082672] CPU: 0 PID: 5 Comm: kworker/0:0 Kdump: loaded Tainted: G    B   W  OE     4.19.90-52.23.rt02.v2207.gfb08.ky10.aarch64 #1
+[  128.082673] Source Version: 06c16932f5321c5a7456ccad774ee1dc1525f3b1
+[  128.082674] Hardware name: Phytium FT-2000+/64/FT-2000+/64, BIOS V1006 May 16 2025
+[  128.082676] Workqueue: events work_for_cpu_fn
+[  128.082677] Call trace:
+[  128.082679]  dump_backtrace+0x0/0x178
+[  128.082680]  show_stack+0x24/0x30
+[  128.082681]  dump_stack+0xb8/0x110
+[  128.082682]  bad_page+0xf0/0x150
+[  128.082684]  free_pages_check_bad+0x84/0xa0
+[  128.082686]  __free_pages_ok+0x44c/0x498
+[  128.082687]  __free_pages+0x100/0x118
+[  128.082689]  free_pages.part.4+0x34/0x40
+[  128.082690]  free_pages+0x2c/0x38
+[  128.082692]  dma_direct_free_pages+0x78/0x88
+[  128.082693]  __dma_free+0xa8/0xc0
+[  128.082696]  pci_msi_probe+0x7d4/0xad0 [ly_p2s_driver]
+[  128.082697]  local_pci_probe+0x44/0xa8
+[  128.082698]  work_for_cpu_fn+0x20/0x30
+[  128.082700]  process_one_work+0x1f4/0x500
+[  128.082701]  worker_thread+0x23c/0x480
+[  128.082702]  kthread+0x134/0x138
+[  128.082704]  ret_from_fork+0x10/0x18
+[  128.082705] BUG: Bad page state in process kworker/0:0  pfn:802007
+[  128.082709] page:ffff7fe0200801c0 count:2 mapcount:0 mapping:ffff8200040e32a0 index:0x2
+[  128.082712] flags: 0x1ffffc000001028(uptodate|lru|private)
+[  128.082716] raw: 01ffffc000001028 ffff7fe020080188 ffff7fe020080208 ffff8200040e32a0
+[  128.082719] raw: 0000000000000002 ffff80800de66800 00000002ffffffff ffff82000391b080
+[  128.082722] page dumped because: page still charged to cgroup
+[  128.082725] page->mem_cgroup:ffff82000391b080
+[  128.082727] bad because of flags: 0x1020(lru|private)
+[  128.082730] Modules linked in: ly_p2s_driver(OE+) fuse xt_CHECKSUM xt_MASQUERADE tun bridge stp llc ip6t_rpfilter ip6t_REJECT nf_reject_ipv6 ipt_REJECT nf_reject_ipv4 xt_conntrack ebtable_nat ebtable_broute ip6table_nat ip6table_mangle ip6table_raw ip6table_security iptable_nat nf_nat iptable_mangle iptable_raw iptable_security nf_conntrack nf_defrag_ipv6 nf_defrag_ipv4 ip_set nfnetlink ebtable_filter ebtables ip6table_filter ip6_tables rfkill scsi_transport_iscsi iptable_filter sunrpc vfat fat joydev psmouse txgbe ngbe sch_fq_codel ip_tables phytium_uart i2c_phytium_pci i2c_phytium_core serio_raw 8250_pci i2c_smbus gpio_phytium_pci phytium_ps2 phytium_dc_drm rtc_ds1307 dm_mirror dm_region_hash dm_log ttm
+[  128.082754] CPU: 0 PID: 5 Comm: kworker/0:0 Kdump: loaded Tainted: G    B   W  OE     4.19.90-52.23.rt02.v2207.gfb08.ky10.aarch64 #1
+[  128.082755] Source Version: 06c16932f5321c5a7456ccad774ee1dc1525f3b1
+[  128.082756] Hardware name: Phytium FT-2000+/64/FT-2000+/64, BIOS V1006 May 16 2025
+[  128.082759] Workqueue: events work_for_cpu_fn
+[  128.082760] Call trace:
+[  128.082761]  dump_backtrace+0x0/0x178
+[  128.082762]  show_stack+0x24/0x30
+[  128.082763]  dump_stack+0xb8/0x110
+[  128.082765]  bad_page+0xf0/0x150
+[  128.082766]  free_pages_check_bad+0x84/0xa0
+[  128.082768]  __free_pages_ok+0x44c/0x498
+[  128.082769]  __free_pages+0x100/0x118
+[  128.082771]  free_pages.part.4+0x34/0x40
+[  128.082772]  free_pages+0x2c/0x38
+[  128.082774]  dma_direct_free_pages+0x78/0x88
+[  128.082775]  __dma_free+0xa8/0xc0
+[  128.082778]  pci_msi_probe+0x7d4/0xad0 [ly_p2s_driver]
+[  128.082779]  local_pci_probe+0x44/0xa8
+[  128.082780]  work_for_cpu_fn+0x20/0x30
+[  128.082782]  process_one_work+0x1f4/0x500
+[  128.082784]  worker_thread+0x23c/0x480
+[  128.082785]  kthread+0x134/0x138
+[  128.082786]  ret_from_fork+0x10/0x18
+[  128.082787] BUG: Bad page state in process kworker/0:0  pfn:802008
+[  128.082791] page:ffff7fe020080200 count:2 mapcount:0 mapping:ffff8200040e32a0 index:0x3
+[  128.082794] flags: 0x1ffffc000001028(uptodate|lru|private)
+[  128.082798] raw: 01ffffc000001028 ffff7fe0200801c8 ffff7fe020080248 ffff8200040e32a0
+[  128.082801] raw: 0000000000000003 ffff80800de68e80 00000002ffffffff ffff82000391b080
+[  128.082804] page dumped because: page still charged to cgroup
+[  128.082806] page->mem_cgroup:ffff82000391b080
+[  128.082809] bad because of flags: 0x1020(lru|private)
+[  128.082811] Modules linked in: ly_p2s_driver(OE+) fuse xt_CHECKSUM xt_MASQUERADE tun bridge stp llc ip6t_rpfilter ip6t_REJECT nf_reject_ipv6 ipt_REJECT nf_reject_ipv4 xt_conntrack ebtable_nat ebtable_broute ip6table_nat ip6table_mangle ip6table_raw ip6table_security iptable_nat nf_nat iptable_mangle iptable_raw iptable_security nf_conntrack nf_defrag_ipv6 nf_defrag_ipv4 ip_set nfnetlink ebtable_filter ebtables ip6table_filter ip6_tables rfkill scsi_transport_iscsi iptable_filter sunrpc vfat fat joydev psmouse txgbe ngbe sch_fq_codel ip_tables phytium_uart i2c_phytium_pci i2c_phytium_core serio_raw 8250_pci i2c_smbus gpio_phytium_pci phytium_ps2 phytium_dc_drm rtc_ds1307 dm_mirror dm_region_hash dm_log ttm
+[  128.082836] CPU: 0 PID: 5 Comm: kworker/0:0 Kdump: loaded Tainted: G    B   W  OE     4.19.90-52.23.rt02.v2207.gfb08.ky10.aarch64 #1
+[  128.082837] Source Version: 06c16932f5321c5a7456ccad774ee1dc1525f3b1
+[  128.082838] Hardware name: Phytium FT-2000+/64/FT-2000+/64, BIOS V1006 May 16 2025
+[  128.082840] Workqueue: events work_for_cpu_fn
+[  128.082841] Call trace:
+[  128.082843]  dump_backtrace+0x0/0x178
+[  128.082844]  show_stack+0x24/0x30
+[  128.082845]  dump_stack+0xb8/0x110
+[  128.082846]  bad_page+0xf0/0x150
+[  128.082848]  free_pages_check_bad+0x84/0xa0
+[  128.082849]  __free_pages_ok+0x44c/0x498
+[  128.082851]  __free_pages+0x100/0x118
+[  128.082853]  free_pages.part.4+0x34/0x40
+[  128.082854]  free_pages+0x2c/0x38
+[  128.082855]  dma_direct_free_pages+0x78/0x88
+[  128.082857]  __dma_free+0xa8/0xc0
+[  128.082859]  pci_msi_probe+0x7d4/0xad0 [ly_p2s_driver]
+[  128.082861]  local_pci_probe+0x44/0xa8
+[  128.082862]  work_for_cpu_fn+0x20/0x30
+[  128.082864]  process_one_work+0x1f4/0x500
+[  128.082865]  worker_thread+0x23c/0x480
+[  128.082866]  kthread+0x134/0x138
+[  128.082868]  ret_from_fork+0x10/0x18
+[  128.082869] BUG: Bad page state in process kworker/0:0  pfn:802009
+[  128.082872] page:ffff7fe020080240 count:2 mapcount:0 mapping:ffff820004162920 index:0x0
+[  128.082876] flags: 0x1ffffc00000102c(referenced|uptodate|lru|private)
+[  128.082879] raw: 01ffffc00000102c ffff7fe020080208 ffff7fe020080288 ffff820004162920
+[  128.082883] raw: 0000000000000000 ffff80800de65d80 00000002ffffffff ffff82000391b080
+[  128.082885] page dumped because: page still charged to cgroup
+[  128.082888] page->mem_cgroup:ffff82000391b080
+[  128.082891] bad because of flags: 0x1020(lru|private)
+[  128.082893] Modules linked in: ly_p2s_driver(OE+) fuse xt_CHECKSUM xt_MASQUERADE tun bridge stp llc ip6t_rpfilter ip6t_REJECT nf_reject_ipv6 ipt_REJECT nf_reject_ipv4 xt_conntrack ebtable_nat ebtable_broute ip6table_nat ip6table_mangle ip6table_raw ip6table_security iptable_nat nf_nat iptable_mangle iptable_raw iptable_security nf_conntrack nf_defrag_ipv6 nf_defrag_ipv4 ip_set nfnetlink ebtable_filter ebtables ip6table_filter ip6_tables rfkill scsi_transport_iscsi iptable_filter sunrpc vfat fat joydev psmouse txgbe ngbe sch_fq_codel ip_tables phytium_uart i2c_phytium_pci i2c_phytium_core serio_raw 8250_pci i2c_smbus gpio_phytium_pci phytium_ps2 phytium_dc_drm rtc_ds1307 dm_mirror dm_region_hash dm_log ttm
+[  128.082918] CPU: 0 PID: 5 Comm: kworker/0:0 Kdump: loaded Tainted: G    B   W  OE     4.19.90-52.23.rt02.v2207.gfb08.ky10.aarch64 #1
+[  128.082918] Source Version: 06c16932f5321c5a7456ccad774ee1dc1525f3b1
+[  128.082919] Hardware name: Phytium FT-2000+/64/FT-2000+/64, BIOS V1006 May 16 2025
+[  128.082922] Workqueue: events work_for_cpu_fn
+[  128.082923] Call trace:
+[  128.082924]  dump_backtrace+0x0/0x178
+[  128.082925]  show_stack+0x24/0x30
+[  128.082926]  dump_stack+0xb8/0x110
+[  128.082928]  bad_page+0xf0/0x150
+[  128.082929]  free_pages_check_bad+0x84/0xa0
+[  128.082931]  __free_pages_ok+0x44c/0x498
+[  128.082932]  __free_pages+0x100/0x118
+[  128.082934]  free_pages.part.4+0x34/0x40
+[  128.082936]  free_pages+0x2c/0x38
+[  128.082937]  dma_direct_free_pages+0x78/0x88
+[  128.082938]  __dma_free+0xa8/0xc0
+[  128.082941]  pci_msi_probe+0x7d4/0xad0 [ly_p2s_driver]
+[  128.082942]  local_pci_probe+0x44/0xa8
+[  128.082944]  work_for_cpu_fn+0x20/0x30
+[  128.082945]  process_one_work+0x1f4/0x500
+[  128.082947]  worker_thread+0x23c/0x480
+[  128.082948]  kthread+0x134/0x138
+[  128.082949]  ret_from_fork+0x10/0x18
+[  128.082950] BUG: Bad page state in process kworker/0:0  pfn:80200a
+[  128.082953] page:ffff7fe020080280 count:2 mapcount:0 mapping:ffff820004162920 index:0x1
+[  128.082957] flags: 0x1ffffc000021028(uptodate|lru|private|reclaim)
+[  128.082960] raw: 01ffffc000021028 ffff7fe020080248 ffff7fe0200802c8 ffff820004162920
+[  128.082964] raw: 0000000000000001 ffff80800de69200 00000002ffffffff ffff82000391b080
+[  128.082967] page dumped because: page still charged to cgroup
+[  128.082969] page->mem_cgroup:ffff82000391b080
+[  128.082972] bad because of flags: 0x1020(lru|private)
+[  128.082974] Modules linked in: ly_p2s_driver(OE+) fuse xt_CHECKSUM xt_MASQUERADE tun bridge stp llc ip6t_rpfilter ip6t_REJECT nf_reject_ipv6 ipt_REJECT nf_reject_ipv4 xt_conntrack ebtable_nat ebtable_broute ip6table_nat ip6table_mangle ip6table_raw ip6table_security iptable_nat nf_nat iptable_mangle iptable_raw iptable_security nf_conntrack nf_defrag_ipv6 nf_defrag_ipv4 ip_set nfnetlink ebtable_filter ebtables ip6table_filter ip6_tables rfkill scsi_transport_iscsi iptable_filter sunrpc vfat fat joydev psmouse txgbe ngbe sch_fq_codel ip_tables phytium_uart i2c_phytium_pci i2c_phytium_core serio_raw 8250_pci i2c_smbus gpio_phytium_pci phytium_ps2 phytium_dc_drm rtc_ds1307 dm_mirror dm_region_hash dm_log ttm
+[  128.082999] CPU: 0 PID: 5 Comm: kworker/0:0 Kdump: loaded Tainted: G    B   W  OE     4.19.90-52.23.rt02.v2207.gfb08.ky10.aarch64 #1
+[  128.082999] Source Version: 06c16932f5321c5a7456ccad774ee1dc1525f3b1
+[  128.083000] Hardware name: Phytium FT-2000+/64/FT-2000+/64, BIOS V1006 May 16 2025
+[  128.083003] Workqueue: events work_for_cpu_fn
+[  128.083004] Call trace:
+[  128.083005]  dump_backtrace+0x0/0x178
+[  128.083006]  show_stack+0x24/0x30
+[  128.083007]  dump_stack+0xb8/0x110
+[  128.083008]  bad_page+0xf0/0x150
+[  128.083010]  free_pages_check_bad+0x84/0xa0
+[  128.083012]  __free_pages_ok+0x44c/0x498
+[  128.083013]  __free_pages+0x100/0x118
+[  128.083015]  free_pages.part.4+0x34/0x40
+[  128.083016]  free_pages+0x2c/0x38
+[  128.083018]  dma_direct_free_pages+0x78/0x88
+[  128.083019]  __dma_free+0xa8/0xc0
+[  128.083022]  pci_msi_probe+0x7d4/0xad0 [ly_p2s_driver]
+[  128.083023]  local_pci_probe+0x44/0xa8
+[  128.083024]  work_for_cpu_fn+0x20/0x30
+[  128.083026]  process_one_work+0x1f4/0x500
+[  128.083027]  worker_thread+0x23c/0x480
+[  128.083028]  kthread+0x134/0x138
+[  128.083030]  ret_from_fork+0x10/0x18
+[  128.083031] BUG: Bad page state in process kworker/0:0  pfn:80200b
+[  128.083034] page:ffff7fe0200802c0 count:2 mapcount:0 mapping:ffff820004f1dda0 index:0x0
+[  128.083038] flags: 0x1ffffc00000102c(referenced|uptodate|lru|private)
+[  128.083041] raw: 01ffffc00000102c ffff7fe020080288 ffff7fe020080308 ffff820004f1dda0
+[  128.083045] raw: 0000000000000000 ffff80800de6ef80 00000002ffffffff ffff82000391b080
+[  128.083047] page dumped because: page still charged to cgroup
+[  128.083050] page->mem_cgroup:ffff82000391b080
+[  128.083052] bad because of flags: 0x1020(lru|private)
+[  128.083055] Modules linked in: ly_p2s_driver(OE+) fuse xt_CHECKSUM xt_MASQUERADE tun bridge stp llc ip6t_rpfilter ip6t_REJECT nf_reject_ipv6 ipt_REJECT nf_reject_ipv4 xt_conntrack ebtable_nat ebtable_broute ip6table_nat ip6table_mangle ip6table_raw ip6table_security iptable_nat nf_nat iptable_mangle iptable_raw iptable_security nf_conntrack nf_defrag_ipv6 nf_defrag_ipv4 ip_set nfnetlink ebtable_filter ebtables ip6table_filter ip6_tables rfkill scsi_transport_iscsi iptable_filter sunrpc vfat fat joydev psmouse txgbe ngbe sch_fq_codel ip_tables phytium_uart i2c_phytium_pci i2c_phytium_core serio_raw 8250_pci i2c_smbus gpio_phytium_pci phytium_ps2 phytium_dc_drm rtc_ds1307 dm_mirror dm_region_hash dm_log ttm
+[  128.083079] CPU: 0 PID: 5 Comm: kworker/0:0 Kdump: loaded Tainted: G    B   W  OE     4.19.90-52.23.rt02.v2207.gfb08.ky10.aarch64 #1
+[  128.083080] Source Version: 06c16932f5321c5a7456ccad774ee1dc1525f3b1
+[  128.083081] Hardware name: Phytium FT-2000+/64/FT-2000+/64, BIOS V1006 May 16 2025
+[  128.083083] Workqueue: events work_for_cpu_fn
+[  128.083084] Call trace:
+[  128.083085]  dump_backtrace+0x0/0x178
+[  128.083086]  show_stack+0x24/0x30
+[  128.083087]  dump_stack+0xb8/0x110
+[  128.083089]  bad_page+0xf0/0x150
+[  128.083091]  free_pages_check_bad+0x84/0xa0
+[  128.083092]  __free_pages_ok+0x44c/0x498
+[  128.083094]  __free_pages+0x100/0x118
+[  128.083095]  free_pages.part.4+0x34/0x40
+[  128.083097]  free_pages+0x2c/0x38
+[  128.083098]  dma_direct_free_pages+0x78/0x88
+[  128.083099]  __dma_free+0xa8/0xc0
+[  128.083102]  pci_msi_probe+0x7d4/0xad0 [ly_p2s_driver]
+[  128.083104]  local_pci_probe+0x44/0xa8
+[  128.083105]  work_for_cpu_fn+0x20/0x30
+[  128.083106]  process_one_work+0x1f4/0x500
+[  128.083108]  worker_thread+0x23c/0x480
+[  128.083109]  kthread+0x134/0x138
+[  128.083111]  ret_from_fork+0x10/0x18
+[  128.083112] BUG: Bad page state in process kworker/0:0  pfn:80200c
+[  128.083115] page:ffff7fe020080300 count:2 mapcount:0 mapping:ffff820004f1dda0 index:0x1
+[  128.083119] flags: 0x1ffffc000021028(uptodate|lru|private|reclaim)
+[  128.083122] raw: 01ffffc000021028 ffff7fe0200802c8 ffff7fe020080348 ffff820004f1dda0
+[  128.083125] raw: 0000000000000001 ffff80800de63e80 00000002ffffffff ffff82000391b080
+[  128.083128] page dumped because: page still charged to cgroup
+[  128.083130] page->mem_cgroup:ffff82000391b080
+[  128.083133] bad because of flags: 0x1020(lru|private)
+[  128.083135] Modules linked in: ly_p2s_driver(OE+) fuse xt_CHECKSUM xt_MASQUERADE tun bridge stp llc ip6t_rpfilter ip6t_REJECT nf_reject_ipv6 ipt_REJECT nf_reject_ipv4 xt_conntrack ebtable_nat ebtable_broute ip6table_nat ip6table_mangle ip6table_raw ip6table_security iptable_nat nf_nat iptable_mangle iptable_raw iptable_security nf_conntrack nf_defrag_ipv6 nf_defrag_ipv4 ip_set nfnetlink ebtable_filter ebtables ip6table_filter ip6_tables rfkill scsi_transport_iscsi iptable_filter sunrpc vfat fat joydev psmouse txgbe ngbe sch_fq_codel ip_tables phytium_uart i2c_phytium_pci i2c_phytium_core serio_raw 8250_pci i2c_smbus gpio_phytium_pci phytium_ps2 phytium_dc_drm rtc_ds1307 dm_mirror dm_region_hash dm_log ttm
+[  128.083160] CPU: 0 PID: 5 Comm: kworker/0:0 Kdump: loaded Tainted: G    B   W  OE     4.19.90-52.23.rt02.v2207.gfb08.ky10.aarch64 #1
+[  128.083160] Source Version: 06c16932f5321c5a7456ccad774ee1dc1525f3b1
+[  128.083161] Hardware name: Phytium FT-2000+/64/FT-2000+/64, BIOS V1006 May 16 2025
+[  128.083164] Workqueue: events work_for_cpu_fn
+[  128.083165] Call trace:
+[  128.083166]  dump_backtrace+0x0/0x178
+[  128.083167]  show_stack+0x24/0x30
+[  128.083168]  dump_stack+0xb8/0x110
+[  128.083169]  bad_page+0xf0/0x150
+[  128.083171]  free_pages_check_bad+0x84/0xa0
+[  128.083173]  __free_pages_ok+0x44c/0x498
+[  128.083174]  __free_pages+0x100/0x118
+[  128.083176]  free_pages.part.4+0x34/0x40
+[  128.083177]  free_pages+0x2c/0x38
+[  128.083179]  dma_direct_free_pages+0x78/0x88
+[  128.083180]  __dma_free+0xa8/0xc0
+[  128.083183]  pci_msi_probe+0x7d4/0xad0 [ly_p2s_driver]
+[  128.083184]  local_pci_probe+0x44/0xa8
+[  128.083185]  work_for_cpu_fn+0x20/0x30
+[  128.083187]  process_one_work+0x1f4/0x500
+[  128.083188]  worker_thread+0x23c/0x480
+[  128.083190]  kthread+0x134/0x138
+[  128.083191]  ret_from_fork+0x10/0x18
+[  128.083192] BUG: Bad page state in process kworker/0:0  pfn:80200d
+[  128.083195] page:ffff7fe020080340 count:2 mapcount:0 mapping:ffff8200033f2460 index:0x0
+[  128.083199] flags: 0x1ffffc00000102c(referenced|uptodate|lru|private)
+[  128.083202] raw: 01ffffc00000102c ffff7fe020080308 ffff7fe020080388 ffff8200033f2460
+[  128.083206] raw: 0000000000000000 ffff80800de68500 00000002ffffffff ffff82000391b080
+[  128.083208] page dumped because: page still charged to cgroup
+[  128.083211] page->mem_cgroup:ffff82000391b080
+[  128.083213] bad because of flags: 0x1020(lru|private)
+[  128.083216] Modules linked in: ly_p2s_driver(OE+) fuse xt_CHECKSUM xt_MASQUERADE tun bridge stp llc ip6t_rpfilter ip6t_REJECT nf_reject_ipv6 ipt_REJECT nf_reject_ipv4 xt_conntrack ebtable_nat ebtable_broute ip6table_nat ip6table_mangle ip6table_raw ip6table_security iptable_nat nf_nat iptable_mangle iptable_raw iptable_security nf_conntrack nf_defrag_ipv6 nf_defrag_ipv4 ip_set nfnetlink ebtable_filter ebtables ip6table_filter ip6_tables rfkill scsi_transport_iscsi iptable_filter sunrpc vfat fat joydev psmouse txgbe ngbe sch_fq_codel ip_tables phytium_uart i2c_phytium_pci i2c_phytium_core serio_raw 8250_pci i2c_smbus gpio_phytium_pci phytium_ps2 phytium_dc_drm rtc_ds1307 dm_mirror dm_region_hash dm_log ttm
+[  128.083240] CPU: 0 PID: 5 Comm: kworker/0:0 Kdump: loaded Tainted: G    B   W  OE     4.19.90-52.23.rt02.v2207.gfb08.ky10.aarch64 #1
+[  128.083241] Source Version: 06c16932f5321c5a7456ccad774ee1dc1525f3b1
+[  128.083241] Hardware name: Phytium FT-2000+/64/FT-2000+/64, BIOS V1006 May 16 2025
+[  128.083244] Workqueue: events work_for_cpu_fn
+[  128.083245] Call trace:
+[  128.083246]  dump_backtrace+0x0/0x178
+[  128.083247]  show_stack+0x24/0x30
+[  128.083248]  dump_stack+0xb8/0x110
+[  128.083250]  bad_page+0xf0/0x150
+[  128.083251]  free_pages_check_bad+0x84/0xa0
+[  128.083253]  __free_pages_ok+0x44c/0x498
+[  128.083254]  __free_pages+0x100/0x118
+[  128.083256]  free_pages.part.4+0x34/0x40
+[  128.083258]  free_pages+0x2c/0x38
+[  128.083259]  dma_direct_free_pages+0x78/0x88
+[  128.083260]  __dma_free+0xa8/0xc0
+[  128.083263]  pci_msi_probe+0x7d4/0xad0 [ly_p2s_driver]
+[  128.083264]  local_pci_probe+0x44/0xa8
+[  128.083265]  work_for_cpu_fn+0x20/0x30
+[  128.083267]  process_one_work+0x1f4/0x500
+[  128.083268]  worker_thread+0x23c/0x480
+[  128.083270]  kthread+0x134/0x138
+[  128.083271]  ret_from_fork+0x10/0x18
+[  128.083272] BUG: Bad page state in process kworker/0:0  pfn:80200e
+[  128.083276] page:ffff7fe020080380 count:2 mapcount:0 mapping:ffff8200033f2460 index:0x1
+[  128.083279] flags: 0x1ffffc000021028(uptodate|lru|private|reclaim)
+[  128.083283] raw: 01ffffc000021028 ffff7fe020080348 ffff7fe0200803c8 ffff8200033f2460
+[  128.083286] raw: 0000000000000001 ffff80800de69580 00000002ffffffff ffff82000391b080
+[  128.083289] page dumped because: page still charged to cgroup
+[  128.083291] page->mem_cgroup:ffff82000391b080
+[  128.083294] bad because of flags: 0x1020(lru|private)
+[  128.083296] Modules linked in: ly_p2s_driver(OE+) fuse xt_CHECKSUM xt_MASQUERADE tun bridge stp llc ip6t_rpfilter ip6t_REJECT nf_reject_ipv6 ipt_REJECT nf_reject_ipv4 xt_conntrack ebtable_nat ebtable_broute ip6table_nat ip6table_mangle ip6table_raw ip6table_security iptable_nat nf_nat iptable_mangle iptable_raw iptable_security nf_conntrack nf_defrag_ipv6 nf_defrag_ipv4 ip_set nfnetlink ebtable_filter ebtables ip6table_filter ip6_tables rfkill scsi_transport_iscsi iptable_filter sunrpc vfat fat joydev psmouse txgbe ngbe sch_fq_codel ip_tables phytium_uart i2c_phytium_pci i2c_phytium_core serio_raw 8250_pci i2c_smbus gpio_phytium_pci phytium_ps2 phytium_dc_drm rtc_ds1307 dm_mirror dm_region_hash dm_log ttm
+[  128.083321] CPU: 0 PID: 5 Comm: kworker/0:0 Kdump: loaded Tainted: G    B   W  OE     4.19.90-52.23.rt02.v2207.gfb08.ky10.aarch64 #1
+[  128.083321] Source Version: 06c16932f5321c5a7456ccad774ee1dc1525f3b1
+[  128.083322] Hardware name: Phytium FT-2000+/64/FT-2000+/64, BIOS V1006 May 16 2025
+[  128.083325] Workqueue: events work_for_cpu_fn
+[  128.083325] Call trace:
+[  128.083327]  dump_backtrace+0x0/0x178
+[  128.083328]  show_stack+0x24/0x30
+[  128.083329]  dump_stack+0xb8/0x110
+[  128.083330]  bad_page+0xf0/0x150
+[  128.083332]  free_pages_check_bad+0x84/0xa0
+[  128.083333]  __free_pages_ok+0x44c/0x498
+[  128.083335]  __free_pages+0x100/0x118
+[  128.083336]  free_pages.part.4+0x34/0x40
+[  128.083338]  free_pages+0x2c/0x38
+[  128.083340]  dma_direct_free_pages+0x78/0x88
+[  128.083341]  __dma_free+0xa8/0xc0
+[  128.083343]  pci_msi_probe+0x7d4/0xad0 [ly_p2s_driver]
+[  128.083345]  local_pci_probe+0x44/0xa8
+[  128.083346]  work_for_cpu_fn+0x20/0x30
+[  128.083348]  process_one_work+0x1f4/0x500
+[  128.083349]  worker_thread+0x23c/0x480
+[  128.083350]  kthread+0x134/0x138
+[  128.083352]  ret_from_fork+0x10/0x18
+[  128.083353] BUG: Bad page state in process kworker/0:0  pfn:80200f
+[  128.083356] page:ffff7fe0200803c0 count:2 mapcount:0 mapping:ffff820004f11ae0 index:0x0
+[  128.083360] flags: 0x1ffffc00000102c(referenced|uptodate|lru|private)
+[  128.083363] raw: 01ffffc00000102c ffff7fe020080388 ffff7fe020080408 ffff820004f11ae0
+[  128.083367] raw: 0000000000000000 ffff80800de69d80 00000002ffffffff ffff82000391b080
+[  128.083369] page dumped because: page still charged to cgroup
+[  128.083372] page->mem_cgroup:ffff82000391b080
+[  128.083374] bad because of flags: 0x1020(lru|private)
+[  128.083377] Modules linked in: ly_p2s_driver(OE+) fuse xt_CHECKSUM xt_MASQUERADE tun bridge stp llc ip6t_rpfilter ip6t_REJECT nf_reject_ipv6 ipt_REJECT nf_reject_ipv4 xt_conntrack ebtable_nat ebtable_broute ip6table_nat ip6table_mangle ip6table_raw ip6table_security iptable_nat nf_nat iptable_mangle iptable_raw iptable_security nf_conntrack nf_defrag_ipv6 nf_defrag_ipv4 ip_set nfnetlink ebtable_filter ebtables ip6table_filter ip6_tables rfkill scsi_transport_iscsi iptable_filter sunrpc vfat fat joydev psmouse txgbe ngbe sch_fq_codel ip_tables phytium_uart i2c_phytium_pci i2c_phytium_core serio_raw 8250_pci i2c_smbus gpio_phytium_pci phytium_ps2 phytium_dc_drm rtc_ds1307 dm_mirror dm_region_hash dm_log ttm
+[  128.083401] CPU: 0 PID: 5 Comm: kworker/0:0 Kdump: loaded Tainted: G    B   W  OE     4.19.90-52.23.rt02.v2207.gfb08.ky10.aarch64 #1
+[  128.083401] Source Version: 06c16932f5321c5a7456ccad774ee1dc1525f3b1
+[  128.083402] Hardware name: Phytium FT-2000+/64/FT-2000+/64, BIOS V1006 May 16 2025
+[  128.083405] Workqueue: events work_for_cpu_fn
+[  128.083405] Call trace:
+[  128.083407]  dump_backtrace+0x0/0x178
+[  128.083408]  show_stack+0x24/0x30
+[  128.083409]  dump_stack+0xb8/0x110
+[  128.083410]  bad_page+0xf0/0x150
+[  128.083412]  free_pages_check_bad+0x84/0xa0
+[  128.083413]  __free_pages_ok+0x44c/0x498
+[  128.083415]  __free_pages+0x100/0x118
+[  128.083416]  free_pages.part.4+0x34/0x40
+[  128.083418]  free_pages+0x2c/0x38
+[  128.083419]  dma_direct_free_pages+0x78/0x88
+[  128.083421]  __dma_free+0xa8/0xc0
+[  128.083423]  pci_msi_probe+0x7d4/0xad0 [ly_p2s_driver]
+[  128.083424]  local_pci_probe+0x44/0xa8
+[  128.083426]  work_for_cpu_fn+0x20/0x30
+[  128.083427]  process_one_work+0x1f4/0x500
+[  128.083429]  worker_thread+0x23c/0x480
+[  128.083430]  kthread+0x134/0x138
+[  128.083431]  ret_from_fork+0x10/0x18
+[  128.083432] BUG: Bad page state in process kworker/0:0  pfn:802010
+[  128.083436] page:ffff7fe020080400 count:2 mapcount:0 mapping:ffff820004f11ae0 index:0x1
+[  128.083439] flags: 0x1ffffc000021028(uptodate|lru|private|reclaim)
+[  128.083443] raw: 01ffffc000021028 ffff7fe0200803c8 ffff7fe020080448 ffff820004f11ae0
+[  128.083446] raw: 0000000000000001 ffff80800de67f80 00000002ffffffff ffff82000391b080
+[  128.083449] page dumped because: page still charged to cgroup
+[  128.083451] page->mem_cgroup:ffff82000391b080
+[  128.083454] bad because of flags: 0x1020(lru|private)
+[  128.083456] Modules linked in: ly_p2s_driver(OE+) fuse xt_CHECKSUM xt_MASQUERADE tun bridge stp llc ip6t_rpfilter ip6t_REJECT nf_reject_ipv6 ipt_REJECT nf_reject_ipv4 xt_conntrack ebtable_nat ebtable_broute ip6table_nat ip6table_mangle ip6table_raw ip6table_security iptable_nat nf_nat iptable_mangle iptable_raw iptable_security nf_conntrack nf_defrag_ipv6 nf_defrag_ipv4 ip_set nfnetlink ebtable_filter ebtables ip6table_filter ip6_tables rfkill scsi_transport_iscsi iptable_filter sunrpc vfat fat joydev psmouse txgbe ngbe sch_fq_codel ip_tables phytium_uart i2c_phytium_pci i2c_phytium_core serio_raw 8250_pci i2c_smbus gpio_phytium_pci phytium_ps2 phytium_dc_drm rtc_ds1307 dm_mirror dm_region_hash dm_log ttm
+[  128.083480] CPU: 0 PID: 5 Comm: kworker/0:0 Kdump: loaded Tainted: G    B   W  OE     4.19.90-52.23.rt02.v2207.gfb08.ky10.aarch64 #1
+[  128.083481] Source Version: 06c16932f5321c5a7456ccad774ee1dc1525f3b1
+[  128.083482] Hardware name: Phytium FT-2000+/64/FT-2000+/64, BIOS V1006 May 16 2025
+[  128.083484] Workqueue: events work_for_cpu_fn
+[  128.083485] Call trace:
+[  128.083486]  dump_backtrace+0x0/0x178
+[  128.083487]  show_stack+0x24/0x30
+[  128.083488]  dump_stack+0xb8/0x110
+[  128.083490]  bad_page+0xf0/0x150
+[  128.083491]  free_pages_check_bad+0x84/0xa0
+[  128.083493]  __free_pages_ok+0x44c/0x498
+[  128.083495]  __free_pages+0x100/0x118
+[  128.083496]  free_pages.part.4+0x34/0x40
+[  128.083498]  free_pages+0x2c/0x38
+[  128.083499]  dma_direct_free_pages+0x78/0x88
+[  128.083500]  __dma_free+0xa8/0xc0
+[  128.083503]  pci_msi_probe+0x7d4/0xad0 [ly_p2s_driver]
+[  128.083504]  local_pci_probe+0x44/0xa8
+[  128.083506]  work_for_cpu_fn+0x20/0x30
+[  128.083507]  process_one_work+0x1f4/0x500
+[  128.083509]  worker_thread+0x23c/0x480
+[  128.083510]  kthread+0x134/0x138
+[  128.083511]  ret_from_fork+0x10/0x18
+[  128.083512] BUG: Bad page state in process kworker/0:0  pfn:802011
+[  128.083515] page:ffff7fe020080440 count:2 mapcount:0 mapping:ffff820004b6e720 index:0x0
+[  128.083519] flags: 0x1ffffc00000102c(referenced|uptodate|lru|private)
+[  128.083522] raw: 01ffffc00000102c ffff7fe020080408 ffff7fe020080488 ffff820004b6e720
+[  128.083526] raw: 0000000000000000 ffff80800de61880 00000002ffffffff ffff82000391b080
+[  128.083528] page dumped because: page still charged to cgroup
+[  128.083531] page->mem_cgroup:ffff82000391b080
+[  128.083534] bad because of flags: 0x1020(lru|private)
+[  128.083536] Modules linked in: ly_p2s_driver(OE+) fuse xt_CHECKSUM xt_MASQUERADE tun bridge stp llc ip6t_rpfilter ip6t_REJECT nf_reject_ipv6 ipt_REJECT nf_reject_ipv4 xt_conntrack ebtable_nat ebtable_broute ip6table_nat ip6table_mangle ip6table_raw ip6table_security iptable_nat nf_nat iptable_mangle iptable_raw iptable_security nf_conntrack nf_defrag_ipv6 nf_defrag_ipv4 ip_set nfnetlink ebtable_filter ebtables ip6table_filter ip6_tables rfkill scsi_transport_iscsi iptable_filter sunrpc vfat fat joydev psmouse txgbe ngbe sch_fq_codel ip_tables phytium_uart i2c_phytium_pci i2c_phytium_core serio_raw 8250_pci i2c_smbus gpio_phytium_pci phytium_ps2 phytium_dc_drm rtc_ds1307 dm_mirror dm_region_hash dm_log ttm
+[  128.083560] CPU: 0 PID: 5 Comm: kworker/0:0 Kdump: loaded Tainted: G    B   W  OE     4.19.90-52.23.rt02.v2207.gfb08.ky10.aarch64 #1
+[  128.083561] Source Version: 06c16932f5321c5a7456ccad774ee1dc1525f3b1
+[  128.083561] Hardware name: Phytium FT-2000+/64/FT-2000+/64, BIOS V1006 May 16 2025
+[  128.083564] Workqueue: events work_for_cpu_fn
+[  128.083565] Call trace:
+[  128.083566]  dump_backtrace+0x0/0x178
+[  128.083567]  show_stack+0x24/0x30
+[  128.083568]  dump_stack+0xb8/0x110
+[  128.083570]  bad_page+0xf0/0x150
+[  128.083571]  free_pages_check_bad+0x84/0xa0
+[  128.083573]  __free_pages_ok+0x44c/0x498
+[  128.083574]  __free_pages+0x100/0x118
+[  128.083576]  free_pages.part.4+0x34/0x40
+[  128.083577]  free_pages+0x2c/0x38
+[  128.083579]  dma_direct_free_pages+0x78/0x88
+[  128.083580]  __dma_free+0xa8/0xc0
+[  128.083582]  pci_msi_probe+0x7d4/0xad0 [ly_p2s_driver]
+[  128.083584]  local_pci_probe+0x44/0xa8
+[  128.083585]  work_for_cpu_fn+0x20/0x30
+[  128.083587]  process_one_work+0x1f4/0x500
+[  128.083588]  worker_thread+0x23c/0x480
+[  128.083589]  kthread+0x134/0x138
+[  128.083591]  ret_from_fork+0x10/0x18
+[  128.083592] BUG: Bad page state in process kworker/0:0  pfn:802012
+[  128.083595] page:ffff7fe020080480 count:2 mapcount:0 mapping:ffff820004b6e720 index:0x1
+[  128.083599] flags: 0x1ffffc000021028(uptodate|lru|private|reclaim)
+[  128.083602] raw: 01ffffc000021028 ffff7fe020080448 ffff7fe0200804c8 ffff820004b6e720
+[  128.083605] raw: 0000000000000001 ffff80800de6e100 00000002ffffffff ffff82000391b080
+[  128.083608] page dumped because: page still charged to cgroup
+[  128.083610] page->mem_cgroup:ffff82000391b080
+[  128.083613] bad because of flags: 0x1020(lru|private)
+[  128.083615] Modules linked in: ly_p2s_driver(OE+) fuse xt_CHECKSUM xt_MASQUERADE tun bridge stp llc ip6t_rpfilter ip6t_REJECT nf_reject_ipv6 ipt_REJECT nf_reject_ipv4 xt_conntrack ebtable_nat ebtable_broute ip6table_nat ip6table_mangle ip6table_raw ip6table_security iptable_nat nf_nat iptable_mangle iptable_raw iptable_security nf_conntrack nf_defrag_ipv6 nf_defrag_ipv4 ip_set nfnetlink ebtable_filter ebtables ip6table_filter ip6_tables rfkill scsi_transport_iscsi iptable_filter sunrpc vfat fat joydev psmouse txgbe ngbe sch_fq_codel ip_tables phytium_uart i2c_phytium_pci i2c_phytium_core serio_raw 8250_pci i2c_smbus gpio_phytium_pci phytium_ps2 phytium_dc_drm rtc_ds1307 dm_mirror dm_region_hash dm_log ttm
+[  128.083639] CPU: 0 PID: 5 Comm: kworker/0:0 Kdump: loaded Tainted: G    B   W  OE     4.19.90-52.23.rt02.v2207.gfb08.ky10.aarch64 #1
+[  128.083640] Source Version: 06c16932f5321c5a7456ccad774ee1dc1525f3b1
+[  128.083641] Hardware name: Phytium FT-2000+/64/FT-2000+/64, BIOS V1006 May 16 2025
+[  128.083643] Workqueue: events work_for_cpu_fn
+[  128.083644] Call trace:
+[  128.083645]  dump_backtrace+0x0/0x178
+[  128.083646]  show_stack+0x24/0x30
+[  128.083647]  dump_stack+0xb8/0x110
+[  128.083649]  bad_page+0xf0/0x150
+[  128.083650]  free_pages_check_bad+0x84/0xa0
+[  128.083652]  __free_pages_ok+0x44c/0x498
+[  128.083654]  __free_pages+0x100/0x118
+[  128.083655]  free_pages.part.4+0x34/0x40
+[  128.083657]  free_pages+0x2c/0x38
+[  128.083658]  dma_direct_free_pages+0x78/0x88
+[  128.083659]  __dma_free+0xa8/0xc0
+[  128.083662]  pci_msi_probe+0x7d4/0xad0 [ly_p2s_driver]
+[  128.083663]  local_pci_probe+0x44/0xa8
+[  128.083665]  work_for_cpu_fn+0x20/0x30
+[  128.083666]  process_one_work+0x1f4/0x500
+[  128.083668]  worker_thread+0x23c/0x480
+[  128.083669]  kthread+0x134/0x138
+[  128.083670]  ret_from_fork+0x10/0x18
+[  128.083671] BUG: Bad page state in process kworker/0:0  pfn:802013
+[  128.083674] page:ffff7fe0200804c0 count:2 mapcount:0 mapping:ffff820004f1cf60 index:0x0
+[  128.083678] flags: 0x1ffffc00000102c(referenced|uptodate|lru|private)
+[  128.083682] raw: 01ffffc00000102c ffff7fe020080488 ffff7fe020080508 ffff820004f1cf60
+[  128.083685] raw: 0000000000000000 ffff80800de60880 00000002ffffffff ffff82000391b080
+[  128.083688] page dumped because: page still charged to cgroup
+[  128.083690] page->mem_cgroup:ffff82000391b080
+[  128.083693] bad because of flags: 0x1020(lru|private)
+[  128.083695] Modules linked in: ly_p2s_driver(OE+) fuse xt_CHECKSUM xt_MASQUERADE tun bridge stp llc ip6t_rpfilter ip6t_REJECT nf_reject_ipv6 ipt_REJECT nf_reject_ipv4 xt_conntrack ebtable_nat ebtable_broute ip6table_nat ip6table_mangle ip6table_raw ip6table_security iptable_nat nf_nat iptable_mangle iptable_raw iptable_security nf_conntrack nf_defrag_ipv6 nf_defrag_ipv4 ip_set nfnetlink ebtable_filter ebtables ip6table_filter ip6_tables rfkill scsi_transport_iscsi iptable_filter sunrpc vfat fat joydev psmouse txgbe ngbe sch_fq_codel ip_tables phytium_uart i2c_phytium_pci i2c_phytium_core serio_raw 8250_pci i2c_smbus gpio_phytium_pci phytium_ps2 phytium_dc_drm rtc_ds1307 dm_mirror dm_region_hash dm_log ttm
+[  128.083719] CPU: 0 PID: 5 Comm: kworker/0:0 Kdump: loaded Tainted: G    B   W  OE     4.19.90-52.23.rt02.v2207.gfb08.ky10.aarch64 #1
+[  128.083720] Source Version: 06c16932f5321c5a7456ccad774ee1dc1525f3b1
+[  128.083720] Hardware name: Phytium FT-2000+/64/FT-2000+/64, BIOS V1006 May 16 2025
+[  128.083723] Workqueue: events work_for_cpu_fn
+[  128.083724] Call trace:
+[  128.083725]  dump_backtrace+0x0/0x178
+[  128.083726]  show_stack+0x24/0x30
+[  128.083727]  dump_stack+0xb8/0x110
+[  128.083729]  bad_page+0xf0/0x150
+[  128.083730]  free_pages_check_bad+0x84/0xa0
+[  128.083732]  __free_pages_ok+0x44c/0x498
+[  128.083733]  __free_pages+0x100/0x118
+[  128.083735]  free_pages.part.4+0x34/0x40
+[  128.083736]  free_pages+0x2c/0x38
+[  128.083738]  dma_direct_free_pages+0x78/0x88
+[  128.083739]  __dma_free+0xa8/0xc0
+[  128.083742]  pci_msi_probe+0x7d4/0xad0 [ly_p2s_driver]
+[  128.083743]  local_pci_probe+0x44/0xa8
+[  128.083744]  work_for_cpu_fn+0x20/0x30
+[  128.083746]  process_one_work+0x1f4/0x500
+[  128.083747]  worker_thread+0x23c/0x480
+[  128.083748]  kthread+0x134/0x138
+[  128.083750]  ret_from_fork+0x10/0x18
+[  128.083751] BUG: Bad page state in process kworker/0:0  pfn:802014
+[  128.083754] page:ffff7fe020080500 count:2 mapcount:0 mapping:ffff820004f1cf60 index:0x1
+[  128.083758] flags: 0x1ffffc000021028(uptodate|lru|private|reclaim)
+[  128.083761] raw: 01ffffc000021028 ffff7fe0200804c8 ffff7fe020080548 ffff820004f1cf60
+[  128.083765] raw: 0000000000000001 ffff80800de63b80 00000002ffffffff ffff82000391b080
+[  128.083767] page dumped because: page still charged to cgroup
+[  128.083770] page->mem_cgroup:ffff82000391b080
+[  128.083772] bad because of flags: 0x1020(lru|private)
+[  128.083775] Modules linked in: ly_p2s_driver(OE+) fuse xt_CHECKSUM xt_MASQUERADE tun bridge stp llc ip6t_rpfilter ip6t_REJECT nf_reject_ipv6 ipt_REJECT nf_reject_ipv4 xt_conntrack ebtable_nat ebtable_broute ip6table_nat ip6table_mangle ip6table_raw ip6table_security iptable_nat nf_nat iptable_mangle iptable_raw iptable_security nf_conntrack nf_defrag_ipv6 nf_defrag_ipv4 ip_set nfnetlink ebtable_filter ebtables ip6table_filter ip6_tables rfkill scsi_transport_iscsi iptable_filter sunrpc vfat fat joydev psmouse txgbe ngbe sch_fq_codel ip_tables phytium_uart i2c_phytium_pci i2c_phytium_core serio_raw 8250_pci i2c_smbus gpio_phytium_pci phytium_ps2 phytium_dc_drm rtc_ds1307 dm_mirror dm_region_hash dm_log ttm
+[  128.083799] CPU: 0 PID: 5 Comm: kworker/0:0 Kdump: loaded Tainted: G    B   W  OE     4.19.90-52.23.rt02.v2207.gfb08.ky10.aarch64 #1
+[  128.083799] Source Version: 06c16932f5321c5a7456ccad774ee1dc1525f3b1
+[  128.083800] Hardware name: Phytium FT-2000+/64/FT-2000+/64, BIOS V1006 May 16 2025
+[  128.083803] Workqueue: events work_for_cpu_fn
+[  128.083803] Call trace:
+[  128.083805]  dump_backtrace+0x0/0x178
+[  128.083806]  show_stack+0x24/0x30
+[  128.083807]  dump_stack+0xb8/0x110
+[  128.083808]  bad_page+0xf0/0x150
+[  128.083810]  free_pages_check_bad+0x84/0xa0
+[  128.083811]  __free_pages_ok+0x44c/0x498
+[  128.083813]  __free_pages+0x100/0x118
+[  128.083814]  free_pages.part.4+0x34/0x40
+[  128.083816]  free_pages+0x2c/0x38
+[  128.083817]  dma_direct_free_pages+0x78/0x88
+[  128.083819]  __dma_free+0xa8/0xc0
+[  128.083821]  pci_msi_probe+0x7d4/0xad0 [ly_p2s_driver]
+[  128.083823]  local_pci_probe+0x44/0xa8
+[  128.083824]  work_for_cpu_fn+0x20/0x30
+[  128.083825]  process_one_work+0x1f4/0x500
+[  128.083827]  worker_thread+0x23c/0x480
+[  128.083828]  kthread+0x134/0x138
+[  128.083829]  ret_from_fork+0x10/0x18
+[  128.083830] BUG: Bad page state in process kworker/0:0  pfn:802015
+[  128.083834] page:ffff7fe020080540 count:2 mapcount:0 mapping:ffff82000416d8e0 index:0x0
+[  128.083837] flags: 0x1ffffc00000102c(referenced|uptodate|lru|private)
+[  128.083841] raw: 01ffffc00000102c ffff7fe020080508 ffff7fe020080588 ffff82000416d8e0
+[  128.083844] raw: 0000000000000000 ffff80800de62b00 00000002ffffffff ffff82000391b080
+[  128.083847] page dumped because: page still charged to cgroup
+[  128.083849] page->mem_cgroup:ffff82000391b080
+[  128.083852] bad because of flags: 0x1020(lru|private)
+[  128.083854] Modules linked in: ly_p2s_driver(OE+) fuse xt_CHECKSUM xt_MASQUERADE tun bridge stp llc ip6t_rpfilter ip6t_REJECT nf_reject_ipv6 ipt_REJECT nf_reject_ipv4 xt_conntrack ebtable_nat ebtable_broute ip6table_nat ip6table_mangle ip6table_raw ip6table_security iptable_nat nf_nat iptable_mangle iptable_raw iptable_security nf_conntrack nf_defrag_ipv6 nf_defrag_ipv4 ip_set nfnetlink ebtable_filter ebtables ip6table_filter ip6_tables rfkill scsi_transport_iscsi iptable_filter sunrpc vfat fat joydev psmouse txgbe ngbe sch_fq_codel ip_tables phytium_uart i2c_phytium_pci i2c_phytium_core serio_raw 8250_pci i2c_smbus gpio_phytium_pci phytium_ps2 phytium_dc_drm rtc_ds1307 dm_mirror dm_region_hash dm_log ttm
+[  128.083878] CPU: 0 PID: 5 Comm: kworker/0:0 Kdump: loaded Tainted: G    B   W  OE     4.19.90-52.23.rt02.v2207.gfb08.ky10.aarch64 #1
+[  128.083879] Source Version: 06c16932f5321c5a7456ccad774ee1dc1525f3b1
+[  128.083880] Hardware name: Phytium FT-2000+/64/FT-2000+/64, BIOS V1006 May 16 2025
+[  128.083882] Workqueue: events work_for_cpu_fn
+[  128.083883] Call trace:
+[  128.083884]  dump_backtrace+0x0/0x178
+[  128.083886]  show_stack+0x24/0x30
+[  128.083887]  dump_stack+0xb8/0x110
+[  128.083888]  bad_page+0xf0/0x150
+[  128.083890]  free_pages_check_bad+0x84/0xa0
+[  128.083891]  __free_pages_ok+0x44c/0x498
+[  128.083893]  __free_pages+0x100/0x118
+[  128.083894]  free_pages.part.4+0x34/0x40
+[  128.083896]  free_pages+0x2c/0x38
+[  128.083897]  dma_direct_free_pages+0x78/0x88
+[  128.083899]  __dma_free+0xa8/0xc0
+[  128.083901]  pci_msi_probe+0x7d4/0xad0 [ly_p2s_driver]
+[  128.083903]  local_pci_probe+0x44/0xa8
+[  128.083904]  work_for_cpu_fn+0x20/0x30
+[  128.083905]  process_one_work+0x1f4/0x500
+[  128.083907]  worker_thread+0x23c/0x480
+[  128.083908]  kthread+0x134/0x138
+[  128.083909]  ret_from_fork+0x10/0x18
+[  128.083910] BUG: Bad page state in process kworker/0:0  pfn:802016
+[  128.083914] page:ffff7fe020080580 count:2 mapcount:0 mapping:ffff82000416d8e0 index:0x1
+[  128.083917] flags: 0x1ffffc000021028(uptodate|lru|private|reclaim)
+[  128.083920] raw: 01ffffc000021028 ffff7fe020080548 ffff7fe0200805c8 ffff82000416d8e0
+[  128.083924] raw: 0000000000000001 ffff80800de6fc80 00000002ffffffff ffff82000391b080
+[  128.083927] page dumped because: page still charged to cgroup
+[  128.083929] page->mem_cgroup:ffff82000391b080
+[  128.083932] bad because of flags: 0x1020(lru|private)
+[  128.083934] Modules linked in: ly_p2s_driver(OE+) fuse xt_CHECKSUM xt_MASQUERADE tun bridge stp llc ip6t_rpfilter ip6t_REJECT nf_reject_ipv6 ipt_REJECT nf_reject_ipv4 xt_conntrack ebtable_nat ebtable_broute ip6table_nat ip6table_mangle ip6table_raw ip6table_security iptable_nat nf_nat iptable_mangle iptable_raw iptable_security nf_conntrack nf_defrag_ipv6 nf_defrag_ipv4 ip_set nfnetlink ebtable_filter ebtables ip6table_filter ip6_tables rfkill scsi_transport_iscsi iptable_filter sunrpc vfat fat joydev psmouse txgbe ngbe sch_fq_codel ip_tables phytium_uart i2c_phytium_pci i2c_phytium_core serio_raw 8250_pci i2c_smbus gpio_phytium_pci phytium_ps2 phytium_dc_drm rtc_ds1307 dm_mirror dm_region_hash dm_log ttm
+[  128.083958] CPU: 0 PID: 5 Comm: kworker/0:0 Kdump: loaded Tainted: G    B   W  OE     4.19.90-52.23.rt02.v2207.gfb08.ky10.aarch64 #1
+[  128.083959] Source Version: 06c16932f5321c5a7456ccad774ee1dc1525f3b1
+[  128.083959] Hardware name: Phytium FT-2000+/64/FT-2000+/64, BIOS V1006 May 16 2025
+[  128.083962] Workqueue: events work_for_cpu_fn
+[  128.083963] Call trace:
+[  128.083964]  dump_backtrace+0x0/0x178
+[  128.083965]  show_stack+0x24/0x30
+[  128.083966]  dump_stack+0xb8/0x110
+[  128.083968]  bad_page+0xf0/0x150
+[  128.083969]  free_pages_check_bad+0x84/0xa0
+[  128.083971]  __free_pages_ok+0x44c/0x498
+[  128.083972]  __free_pages+0x100/0x118
+[  128.083974]  free_pages.part.4+0x34/0x40
+[  128.083976]  free_pages+0x2c/0x38
+[  128.083977]  dma_direct_free_pages+0x78/0x88
+[  128.083978]  __dma_free+0xa8/0xc0
+[  128.083981]  pci_msi_probe+0x7d4/0xad0 [ly_p2s_driver]
+[  128.083982]  local_pci_probe+0x44/0xa8
+[  128.083983]  work_for_cpu_fn+0x20/0x30
+[  128.083985]  process_one_work+0x1f4/0x500
+[  128.083986]  worker_thread+0x23c/0x480
+[  128.083988]  kthread+0x134/0x138
+[  128.083989]  ret_from_fork+0x10/0x18
+[  128.083990] BUG: Bad page state in process kworker/0:0  pfn:802017
+[  128.083993] page:ffff7fe0200805c0 count:2 mapcount:0 mapping:ffff820004f18360 index:0x0
+[  128.083997] flags: 0x1ffffc00000102c(referenced|uptodate|lru|private)
+[  128.084000] raw: 01ffffc00000102c ffff7fe020080588 ffff7fe020080608 ffff820004f18360
+[  128.084004] raw: 0000000000000000 ffff80800de6b500 00000002ffffffff ffff82000391b080
+[  128.084006] page dumped because: page still charged to cgroup
+[  128.084009] page->mem_cgroup:ffff82000391b080
+[  128.084012] bad because of flags: 0x1020(lru|private)
+[  128.084014] Modules linked in: ly_p2s_driver(OE+) fuse xt_CHECKSUM xt_MASQUERADE tun bridge stp llc ip6t_rpfilter ip6t_REJECT nf_reject_ipv6 ipt_REJECT nf_reject_ipv4 xt_conntrack ebtable_nat ebtable_broute ip6table_nat ip6table_mangle ip6table_raw ip6table_security iptable_nat nf_nat iptable_mangle iptable_raw iptable_security nf_conntrack nf_defrag_ipv6 nf_defrag_ipv4 ip_set nfnetlink ebtable_filter ebtables ip6table_filter ip6_tables rfkill scsi_transport_iscsi iptable_filter sunrpc vfat fat joydev psmouse txgbe ngbe sch_fq_codel ip_tables phytium_uart i2c_phytium_pci i2c_phytium_core serio_raw 8250_pci i2c_smbus gpio_phytium_pci phytium_ps2 phytium_dc_drm rtc_ds1307 dm_mirror dm_region_hash dm_log ttm
+[  128.084038] CPU: 0 PID: 5 Comm: kworker/0:0 Kdump: loaded Tainted: G    B   W  OE     4.19.90-52.23.rt02.v2207.gfb08.ky10.aarch64 #1
+[  128.084038] Source Version: 06c16932f5321c5a7456ccad774ee1dc1525f3b1
+[  128.084039] Hardware name: Phytium FT-2000+/64/FT-2000+/64, BIOS V1006 May 16 2025
+[  128.084042] Workqueue: events work_for_cpu_fn
+[  128.084043] Call trace:
+[  128.084044]  dump_backtrace+0x0/0x178
+[  128.084045]  show_stack+0x24/0x30
+[  128.084046]  dump_stack+0xb8/0x110
+[  128.084047]  bad_page+0xf0/0x150
+[  128.084049]  free_pages_check_bad+0x84/0xa0
+[  128.084050]  __free_pages_ok+0x44c/0x498
+[  128.084052]  __free_pages+0x100/0x118
+[  128.084054]  free_pages.part.4+0x34/0x40
+[  128.084055]  free_pages+0x2c/0x38
+[  128.084057]  dma_direct_free_pages+0x78/0x88
+[  128.084058]  __dma_free+0xa8/0xc0
+[  128.084060]  pci_msi_probe+0x7d4/0xad0 [ly_p2s_driver]
+[  128.084062]  local_pci_probe+0x44/0xa8
+[  128.084063]  work_for_cpu_fn+0x20/0x30
+[  128.084065]  process_one_work+0x1f4/0x500
+[  128.084066]  worker_thread+0x23c/0x480
+[  128.084067]  kthread+0x134/0x138
+[  128.084069]  ret_from_fork+0x10/0x18
+[  128.084070] BUG: Bad page state in process kworker/0:0  pfn:802018
+[  128.084073] page:ffff7fe020080600 count:2 mapcount:0 mapping:ffff820004f18360 index:0x1
+[  128.084077] flags: 0x1ffffc000021028(uptodate|lru|private|reclaim)
+[  128.084080] raw: 01ffffc000021028 ffff7fe0200805c8 ffff7fe020080648 ffff820004f18360
+[  128.084083] raw: 0000000000000001 ffff80800de6da00 00000002ffffffff ffff82000391b080
+[  128.084086] page dumped because: page still charged to cgroup
+[  128.084088] page->mem_cgroup:ffff82000391b080
+[  128.084091] bad because of flags: 0x1020(lru|private)
+[  128.084093] Modules linked in: ly_p2s_driver(OE+) fuse xt_CHECKSUM xt_MASQUERADE tun bridge stp llc ip6t_rpfilter ip6t_REJECT nf_reject_ipv6 ipt_REJECT nf_reject_ipv4 xt_conntrack ebtable_nat ebtable_broute ip6table_nat ip6table_mangle ip6table_raw ip6table_security iptable_nat nf_nat iptable_mangle iptable_raw iptable_security nf_conntrack nf_defrag_ipv6 nf_defrag_ipv4 ip_set nfnetlink ebtable_filter ebtables ip6table_filter ip6_tables rfkill scsi_transport_iscsi iptable_filter sunrpc vfat fat joydev psmouse txgbe ngbe sch_fq_codel ip_tables phytium_uart i2c_phytium_pci i2c_phytium_core serio_raw 8250_pci i2c_smbus gpio_phytium_pci phytium_ps2 phytium_dc_drm rtc_ds1307 dm_mirror dm_region_hash dm_log ttm
+[  128.084118] CPU: 0 PID: 5 Comm: kworker/0:0 Kdump: loaded Tainted: G    B   W  OE     4.19.90-52.23.rt02.v2207.gfb08.ky10.aarch64 #1
+[  128.084118] Source Version: 06c16932f5321c5a7456ccad774ee1dc1525f3b1
+[  128.084119] Hardware name: Phytium FT-2000+/64/FT-2000+/64, BIOS V1006 May 16 2025
+[  128.084121] Workqueue: events work_for_cpu_fn
+[  128.084122] Call trace:
+[  128.084123]  dump_backtrace+0x0/0x178
+[  128.084125]  show_stack+0x24/0x30
+[  128.084126]  dump_stack+0xb8/0x110
+[  128.084127]  bad_page+0xf0/0x150
+[  128.084129]  free_pages_check_bad+0x84/0xa0
+[  128.084130]  __free_pages_ok+0x44c/0x498
+[  128.084132]  __free_pages+0x100/0x118
+[  128.084133]  free_pages.part.4+0x34/0x40
+[  128.084135]  free_pages+0x2c/0x38
+[  128.084136]  dma_direct_free_pages+0x78/0x88
+[  128.084137]  __dma_free+0xa8/0xc0
+[  128.084140]  pci_msi_probe+0x7d4/0xad0 [ly_p2s_driver]
+[  128.084142]  local_pci_probe+0x44/0xa8
+[  128.084143]  work_for_cpu_fn+0x20/0x30
+[  128.084144]  process_one_work+0x1f4/0x500
+[  128.084146]  worker_thread+0x23c/0x480
+[  128.084147]  kthread+0x134/0x138
+[  128.084148]  ret_from_fork+0x10/0x18
+[  128.084149] BUG: Bad page state in process kworker/0:0  pfn:802019
+[  128.084153] page:ffff7fe020080640 count:2 mapcount:0 mapping:ffff8200040ea4a0 index:0x0
+[  128.084156] flags: 0x1ffffc00000102c(referenced|uptodate|lru|private)
+[  128.084160] raw: 01ffffc00000102c ffff7fe020080608 ffff7fe020080688 ffff8200040ea4a0
+[  128.084163] raw: 0000000000000000 ffff80800de61f00 00000002ffffffff ffff82000391b080
+[  128.084166] page dumped because: page still charged to cgroup
+[  128.084168] page->mem_cgroup:ffff82000391b080
+[  128.084171] bad because of flags: 0x1020(lru|private)
+[  128.084173] Modules linked in: ly_p2s_driver(OE+) fuse xt_CHECKSUM xt_MASQUERADE tun bridge stp llc ip6t_rpfilter ip6t_REJECT nf_reject_ipv6 ipt_REJECT nf_reject_ipv4 xt_conntrack ebtable_nat ebtable_broute ip6table_nat ip6table_mangle ip6table_raw ip6table_security iptable_nat nf_nat iptable_mangle iptable_raw iptable_security nf_conntrack nf_defrag_ipv6 nf_defrag_ipv4 ip_set nfnetlink ebtable_filter ebtables ip6table_filter ip6_tables rfkill scsi_transport_iscsi iptable_filter sunrpc vfat fat joydev psmouse txgbe ngbe sch_fq_codel ip_tables phytium_uart i2c_phytium_pci i2c_phytium_core serio_raw 8250_pci i2c_smbus gpio_phytium_pci phytium_ps2 phytium_dc_drm rtc_ds1307 dm_mirror dm_region_hash dm_log ttm
+[  128.084197] CPU: 0 PID: 5 Comm: kworker/0:0 Kdump: loaded Tainted: G    B   W  OE     4.19.90-52.23.rt02.v2207.gfb08.ky10.aarch64 #1
+[  128.084198] Source Version: 06c16932f5321c5a7456ccad774ee1dc1525f3b1
+[  128.084198] Hardware name: Phytium FT-2000+/64/FT-2000+/64, BIOS V1006 May 16 2025
+[  128.084201] Workqueue: events work_for_cpu_fn
+[  128.084202] Call trace:
+[  128.084203]  dump_backtrace+0x0/0x178
+[  128.084204]  show_stack+0x24/0x30
+[  128.084205]  dump_stack+0xb8/0x110
+[  128.084207]  bad_page+0xf0/0x150
+[  128.084208]  free_pages_check_bad+0x84/0xa0
+[  128.084210]  __free_pages_ok+0x44c/0x498
+[  128.084211]  __free_pages+0x100/0x118
+[  128.084213]  free_pages.part.4+0x34/0x40
+[  128.084214]  free_pages+0x2c/0x38
+[  128.084216]  dma_direct_free_pages+0x78/0x88
+[  128.084217]  __dma_free+0xa8/0xc0
+[  128.084220]  pci_msi_probe+0x7d4/0xad0 [ly_p2s_driver]
+[  128.084221]  local_pci_probe+0x44/0xa8
+[  128.084222]  work_for_cpu_fn+0x20/0x30
+[  128.084224]  process_one_work+0x1f4/0x500
+[  128.084225]  worker_thread+0x23c/0x480
+[  128.084226]  kthread+0x134/0x138
+[  128.084228]  ret_from_fork+0x10/0x18
+[  128.084229] BUG: Bad page state in process kworker/0:0  pfn:80201a
+[  128.084232] page:ffff7fe020080680 count:2 mapcount:0 mapping:ffff8200040ea4a0 index:0x1
+[  128.084235] flags: 0x1ffffc000021028(uptodate|lru|private|reclaim)
+[  128.084239] raw: 01ffffc000021028 ffff7fe020080648 ffff7fe0200806c8 ffff8200040ea4a0
+[  128.084242] raw: 0000000000000001 ffff80800de6c300 00000002ffffffff ffff82000391b080
+[  128.084245] page dumped because: page still charged to cgroup
+[  128.084248] page->mem_cgroup:ffff82000391b080
+[  128.084250] bad because of flags: 0x1020(lru|private)
+[  128.084252] Modules linked in: ly_p2s_driver(OE+) fuse xt_CHECKSUM xt_MASQUERADE tun bridge stp llc ip6t_rpfilter ip6t_REJECT nf_reject_ipv6 ipt_REJECT nf_reject_ipv4 xt_conntrack ebtable_nat ebtable_broute ip6table_nat ip6table_mangle ip6table_raw ip6table_security iptable_nat nf_nat iptable_mangle iptable_raw iptable_security nf_conntrack nf_defrag_ipv6 nf_defrag_ipv4 ip_set nfnetlink ebtable_filter ebtables ip6table_filter ip6_tables rfkill scsi_transport_iscsi iptable_filter sunrpc vfat fat joydev psmouse txgbe ngbe sch_fq_codel ip_tables phytium_uart i2c_phytium_pci i2c_phytium_core serio_raw 8250_pci i2c_smbus gpio_phytium_pci phytium_ps2 phytium_dc_drm rtc_ds1307 dm_mirror dm_region_hash dm_log ttm
+[  128.084277] CPU: 0 PID: 5 Comm: kworker/0:0 Kdump: loaded Tainted: G    B   W  OE     4.19.90-52.23.rt02.v2207.gfb08.ky10.aarch64 #1
+[  128.084277] Source Version: 06c16932f5321c5a7456ccad774ee1dc1525f3b1
+[  128.084278] Hardware name: Phytium FT-2000+/64/FT-2000+/64, BIOS V1006 May 16 2025
+[  128.084281] Workqueue: events work_for_cpu_fn
+[  128.084281] Call trace:
+[  128.084283]  dump_backtrace+0x0/0x178
+[  128.084284]  show_stack+0x24/0x30
+[  128.084285]  dump_stack+0xb8/0x110
+[  128.084286]  bad_page+0xf0/0x150
+[  128.084288]  free_pages_check_bad+0x84/0xa0
+[  128.084289]  __free_pages_ok+0x44c/0x498
+[  128.084291]  __free_pages+0x100/0x118
+[  128.084292]  free_pages.part.4+0x34/0x40
+[  128.084294]  free_pages+0x2c/0x38
+[  128.084295]  dma_direct_free_pages+0x78/0x88
+[  128.084297]  __dma_free+0xa8/0xc0
+[  128.084299]  pci_msi_probe+0x7d4/0xad0 [ly_p2s_driver]
+[  128.084301]  local_pci_probe+0x44/0xa8
+[  128.084302]  work_for_cpu_fn+0x20/0x30
+[  128.084303]  process_one_work+0x1f4/0x500
+[  128.084305]  worker_thread+0x23c/0x480
+[  128.084306]  kthread+0x134/0x138
+[  128.084307]  ret_from_fork+0x10/0x18
+[  128.084308] BUG: Bad page state in process kworker/0:0  pfn:80201b
+[  128.084312] page:ffff7fe0200806c0 count:2 mapcount:0 mapping:ffff820004f1a960 index:0x0
+[  128.084315] flags: 0x1ffffc00000102c(referenced|uptodate|lru|private)
+[  128.084318] raw: 01ffffc00000102c ffff7fe020080688 ffff7fe020080708 ffff820004f1a960
+[  128.084322] raw: 0000000000000000 ffff80800de6c000 00000002ffffffff ffff82000391b080
+[  128.084324] page dumped because: page still charged to cgroup
+[  128.084327] page->mem_cgroup:ffff82000391b080
+[  128.084330] bad because of flags: 0x1020(lru|private)
+[  128.084332] Modules linked in: ly_p2s_driver(OE+) fuse xt_CHECKSUM xt_MASQUERADE tun bridge stp llc ip6t_rpfilter ip6t_REJECT nf_reject_ipv6 ipt_REJECT nf_reject_ipv4 xt_conntrack ebtable_nat ebtable_broute ip6table_nat ip6table_mangle ip6table_raw ip6table_security iptable_nat nf_nat iptable_mangle iptable_raw iptable_security nf_conntrack nf_defrag_ipv6 nf_defrag_ipv4 ip_set nfnetlink ebtable_filter ebtables ip6table_filter ip6_tables rfkill scsi_transport_iscsi iptable_filter sunrpc vfat fat joydev psmouse txgbe ngbe sch_fq_codel ip_tables phytium_uart i2c_phytium_pci i2c_phytium_core serio_raw 8250_pci i2c_smbus gpio_phytium_pci phytium_ps2 phytium_dc_drm rtc_ds1307 dm_mirror dm_region_hash dm_log ttm
+[  128.084356] CPU: 0 PID: 5 Comm: kworker/0:0 Kdump: loaded Tainted: G    B   W  OE     4.19.90-52.23.rt02.v2207.gfb08.ky10.aarch64 #1
+[  128.084357] Source Version: 06c16932f5321c5a7456ccad774ee1dc1525f3b1
+[  128.084358] Hardware name: Phytium FT-2000+/64/FT-2000+/64, BIOS V1006 May 16 2025
+[  128.084360] Workqueue: events work_for_cpu_fn
+[  128.084361] Call trace:
+[  128.084362]  dump_backtrace+0x0/0x178
+[  128.084363]  show_stack+0x24/0x30
+[  128.084364]  dump_stack+0xb8/0x110
+[  128.084366]  bad_page+0xf0/0x150
+[  128.084368]  free_pages_check_bad+0x84/0xa0
+[  128.084369]  __free_pages_ok+0x44c/0x498
+[  128.084371]  __free_pages+0x100/0x118
+[  128.084372]  free_pages.part.4+0x34/0x40
+[  128.084374]  free_pages+0x2c/0x38
+[  128.084375]  dma_direct_free_pages+0x78/0x88
+[  128.084376]  __dma_free+0xa8/0xc0
+[  128.084379]  pci_msi_probe+0x7d4/0xad0 [ly_p2s_driver]
+[  128.084380]  local_pci_probe+0x44/0xa8
+[  128.084382]  work_for_cpu_fn+0x20/0x30
+[  128.084383]  process_one_work+0x1f4/0x500
+[  128.084385]  worker_thread+0x23c/0x480
+[  128.084386]  kthread+0x134/0x138
+[  128.084387]  ret_from_fork+0x10/0x18
+[  128.084388] BUG: Bad page state in process kworker/0:0  pfn:80201c
+[  128.084392] page:ffff7fe020080700 count:2 mapcount:0 mapping:ffff820004f1a960 index:0x1
+[  128.084395] flags: 0x1ffffc000021028(uptodate|lru|private|reclaim)
+[  128.084399] raw: 01ffffc000021028 ffff7fe0200806c8 ffff7fe020080748 ffff820004f1a960
+[  128.084402] raw: 0000000000000001 ffff80800de66600 00000002ffffffff ffff82000391b080
+[  128.084405] page dumped because: page still charged to cgroup
+[  128.084407] page->mem_cgroup:ffff82000391b080
+[  128.084410] bad because of flags: 0x1020(lru|private)
+[  128.084412] Modules linked in: ly_p2s_driver(OE+) fuse xt_CHECKSUM xt_MASQUERADE tun bridge stp llc ip6t_rpfilter ip6t_REJECT nf_reject_ipv6 ipt_REJECT nf_reject_ipv4 xt_conntrack ebtable_nat ebtable_broute ip6table_nat ip6table_mangle ip6table_raw ip6table_security iptable_nat nf_nat iptable_mangle iptable_raw iptable_security nf_conntrack nf_defrag_ipv6 nf_defrag_ipv4 ip_set nfnetlink ebtable_filter ebtables ip6table_filter ip6_tables rfkill scsi_transport_iscsi iptable_filter sunrpc vfat fat joydev psmouse txgbe ngbe sch_fq_codel ip_tables phytium_uart i2c_phytium_pci i2c_phytium_core serio_raw 8250_pci i2c_smbus gpio_phytium_pci phytium_ps2 phytium_dc_drm rtc_ds1307 dm_mirror dm_region_hash dm_log ttm
+[  128.084436] CPU: 0 PID: 5 Comm: kworker/0:0 Kdump: loaded Tainted: G    B   W  OE     4.19.90-52.23.rt02.v2207.gfb08.ky10.aarch64 #1
+[  128.084437] Source Version: 06c16932f5321c5a7456ccad774ee1dc1525f3b1
+[  128.084438] Hardware name: Phytium FT-2000+/64/FT-2000+/64, BIOS V1006 May 16 2025
+[  128.084440] Workqueue: events work_for_cpu_fn
+[  128.084441] Call trace:
+[  128.084442]  dump_backtrace+0x0/0x178
+[  128.084443]  show_stack+0x24/0x30
+[  128.084444]  dump_stack+0xb8/0x110
+[  128.084446]  bad_page+0xf0/0x150
+[  128.084448]  free_pages_check_bad+0x84/0xa0
+[  128.084449]  __free_pages_ok+0x44c/0x498
+[  128.084451]  __free_pages+0x100/0x118
+[  128.084452]  free_pages.part.4+0x34/0x40
+[  128.084454]  free_pages+0x2c/0x38
+[  128.084455]  dma_direct_free_pages+0x78/0x88
+[  128.084456]  __dma_free+0xa8/0xc0
+[  128.084459]  pci_msi_probe+0x7d4/0xad0 [ly_p2s_driver]
+[  128.084460]  local_pci_probe+0x44/0xa8
+[  128.084462]  work_for_cpu_fn+0x20/0x30
+[  128.084463]  process_one_work+0x1f4/0x500
+[  128.084465]  worker_thread+0x23c/0x480
+[  128.084466]  kthread+0x134/0x138
+[  128.084467]  ret_from_fork+0x10/0x18
+[  128.084468] BUG: Bad page state in process kworker/0:0  pfn:80201d
+[  128.084471] page:ffff7fe020080740 count:2 mapcount:0 mapping:ffff820004169660 index:0x0
+[  128.084475] flags: 0x1ffffc00000102c(referenced|uptodate|lru|private)
+[  128.084478] raw: 01ffffc00000102c ffff7fe020080708 ffff7fe020080788 ffff820004169660
+[  128.084482] raw: 0000000000000000 ffff80800de62300 00000002ffffffff ffff82000391b080
+[  128.084484] page dumped because: page still charged to cgroup
+[  128.084487] page->mem_cgroup:ffff82000391b080
+[  128.084489] bad because of flags: 0x1020(lru|private)
+[  128.084492] Modules linked in: ly_p2s_driver(OE+) fuse xt_CHECKSUM xt_MASQUERADE tun bridge stp llc ip6t_rpfilter ip6t_REJECT nf_reject_ipv6 ipt_REJECT nf_reject_ipv4 xt_conntrack ebtable_nat ebtable_broute ip6table_nat ip6table_mangle ip6table_raw ip6table_security iptable_nat nf_nat iptable_mangle iptable_raw iptable_security nf_conntrack nf_defrag_ipv6 nf_defrag_ipv4 ip_set nfnetlink ebtable_filter ebtables ip6table_filter ip6_tables rfkill scsi_transport_iscsi iptable_filter sunrpc vfat fat joydev psmouse txgbe ngbe sch_fq_codel ip_tables phytium_uart i2c_phytium_pci i2c_phytium_core serio_raw 8250_pci i2c_smbus gpio_phytium_pci phytium_ps2 phytium_dc_drm rtc_ds1307 dm_mirror dm_region_hash dm_log ttm
+[  128.084516] CPU: 0 PID: 5 Comm: kworker/0:0 Kdump: loaded Tainted: G    B   W  OE     4.19.90-52.23.rt02.v2207.gfb08.ky10.aarch64 #1
+[  128.084516] Source Version: 06c16932f5321c5a7456ccad774ee1dc1525f3b1
+[  128.084517] Hardware name: Phytium FT-2000+/64/FT-2000+/64, BIOS V1006 May 16 2025
+[  128.084519] Workqueue: events work_for_cpu_fn
+[  128.084520] Call trace:
+[  128.084521]  dump_backtrace+0x0/0x178
+[  128.084523]  show_stack+0x24/0x30
+[  128.084524]  dump_stack+0xb8/0x110
+[  128.084525]  bad_page+0xf0/0x150
+[  128.084527]  free_pages_check_bad+0x84/0xa0
+[  128.084528]  __free_pages_ok+0x44c/0x498
+[  128.084530]  __free_pages+0x100/0x118
+[  128.084531]  free_pages.part.4+0x34/0x40
+[  128.084533]  free_pages+0x2c/0x38
+[  128.084534]  dma_direct_free_pages+0x78/0x88
+[  128.084536]  __dma_free+0xa8/0xc0
+[  128.084538]  pci_msi_probe+0x7d4/0xad0 [ly_p2s_driver]
+[  128.084540]  local_pci_probe+0x44/0xa8
+[  128.084541]  work_for_cpu_fn+0x20/0x30
+[  128.084542]  process_one_work+0x1f4/0x500
+[  128.084544]  worker_thread+0x23c/0x480
+[  128.084545]  kthread+0x134/0x138
+[  128.084546]  ret_from_fork+0x10/0x18
+[  128.084547] BUG: Bad page state in process kworker/0:0  pfn:80201e
+[  128.084550] page:ffff7fe020080780 count:2 mapcount:0 mapping:ffff820004169660 index:0x1
+[  128.084554] flags: 0x1ffffc000021028(uptodate|lru|private|reclaim)
+[  128.084557] raw: 01ffffc000021028 ffff7fe020080748 ffff7fe0200807c8 ffff820004169660
+[  128.084561] raw: 0000000000000001 ffff80800de6e780 00000002ffffffff ffff82000391b080
+[  128.084563] page dumped because: page still charged to cgroup
+[  128.084566] page->mem_cgroup:ffff82000391b080
+[  128.084568] bad because of flags: 0x1020(lru|private)
+[  128.084571] Modules linked in: ly_p2s_driver(OE+) fuse xt_CHECKSUM xt_MASQUERADE tun bridge stp llc ip6t_rpfilter ip6t_REJECT nf_reject_ipv6 ipt_REJECT nf_reject_ipv4 xt_conntrack ebtable_nat ebtable_broute ip6table_nat ip6table_mangle ip6table_raw ip6table_security iptable_nat nf_nat iptable_mangle iptable_raw iptable_security nf_conntrack nf_defrag_ipv6 nf_defrag_ipv4 ip_set nfnetlink ebtable_filter ebtables ip6table_filter ip6_tables rfkill scsi_transport_iscsi iptable_filter sunrpc vfat fat joydev psmouse txgbe ngbe sch_fq_codel ip_tables phytium_uart i2c_phytium_pci i2c_phytium_core serio_raw 8250_pci i2c_smbus gpio_phytium_pci phytium_ps2 phytium_dc_drm rtc_ds1307 dm_mirror dm_region_hash dm_log ttm
+[  128.084595] CPU: 0 PID: 5 Comm: kworker/0:0 Kdump: loaded Tainted: G    B   W  OE     4.19.90-52.23.rt02.v2207.gfb08.ky10.aarch64 #1
+[  128.084595] Source Version: 06c16932f5321c5a7456ccad774ee1dc1525f3b1
+[  128.084596] Hardware name: Phytium FT-2000+/64/FT-2000+/64, BIOS V1006 May 16 2025
+[  128.084599] Workqueue: events work_for_cpu_fn
+[  128.084599] Call trace:
+[  128.084601]  dump_backtrace+0x0/0x178
+[  128.084602]  show_stack+0x24/0x30
+[  128.084603]  dump_stack+0xb8/0x110
+[  128.084604]  bad_page+0xf0/0x150
+[  128.084606]  free_pages_check_bad+0x84/0xa0
+[  128.084607]  __free_pages_ok+0x44c/0x498
+[  128.084609]  __free_pages+0x100/0x118
+[  128.084610]  free_pages.part.4+0x34/0x40
+[  128.084612]  free_pages+0x2c/0x38
+[  128.084613]  dma_direct_free_pages+0x78/0x88
+[  128.084615]  __dma_free+0xa8/0xc0
+[  128.084617]  pci_msi_probe+0x7d4/0xad0 [ly_p2s_driver]
+[  128.084619]  local_pci_probe+0x44/0xa8
+[  128.084620]  work_for_cpu_fn+0x20/0x30
+[  128.084621]  process_one_work+0x1f4/0x500
+[  128.084623]  worker_thread+0x23c/0x480
+[  128.084624]  kthread+0x134/0x138
+[  128.084625]  ret_from_fork+0x10/0x18
+[  128.084626] BUG: Bad page state in process kworker/0:0  pfn:80201f
+[  128.084630] page:ffff7fe0200807c0 count:2 mapcount:0 mapping:ffff820004332920 index:0x0
+[  128.084633] flags: 0x1ffffc00000102c(referenced|uptodate|lru|private)
+[  128.084637] raw: 01ffffc00000102c ffff7fe020080788 ffff7fe020080808 ffff820004332920
+[  128.084640] raw: 0000000000000000 ffff80800de6bf00 00000002ffffffff ffff82000391b080
+[  128.084643] page dumped because: page still charged to cgroup
+[  128.084645] page->mem_cgroup:ffff82000391b080
+[  128.084648] bad because of flags: 0x1020(lru|private)
+[  128.084650] Modules linked in: ly_p2s_driver(OE+) fuse xt_CHECKSUM xt_MASQUERADE tun bridge stp llc ip6t_rpfilter ip6t_REJECT nf_reject_ipv6 ipt_REJECT nf_reject_ipv4 xt_conntrack ebtable_nat ebtable_broute ip6table_nat ip6table_mangle ip6table_raw ip6table_security iptable_nat nf_nat iptable_mangle iptable_raw iptable_security nf_conntrack nf_defrag_ipv6 nf_defrag_ipv4 ip_set nfnetlink ebtable_filter ebtables ip6table_filter ip6_tables rfkill scsi_transport_iscsi iptable_filter sunrpc vfat fat joydev psmouse txgbe ngbe sch_fq_codel ip_tables phytium_uart i2c_phytium_pci i2c_phytium_core serio_raw 8250_pci i2c_smbus gpio_phytium_pci phytium_ps2 phytium_dc_drm rtc_ds1307 dm_mirror dm_region_hash dm_log ttm
+[  128.084674] CPU: 0 PID: 5 Comm: kworker/0:0 Kdump: loaded Tainted: G    B   W  OE     4.19.90-52.23.rt02.v2207.gfb08.ky10.aarch64 #1
+[  128.084675] Source Version: 06c16932f5321c5a7456ccad774ee1dc1525f3b1
+[  128.084675] Hardware name: Phytium FT-2000+/64/FT-2000+/64, BIOS V1006 May 16 2025
+[  128.084678] Workqueue: events work_for_cpu_fn
+[  128.084679] Call trace:
+[  128.084680]  dump_backtrace+0x0/0x178
+[  128.084681]  show_stack+0x24/0x30
+[  128.084682]  dump_stack+0xb8/0x110
+[  128.084684]  bad_page+0xf0/0x150
+[  128.084685]  free_pages_check_bad+0x84/0xa0
+[  128.084687]  __free_pages_ok+0x44c/0x498
+[  128.084688]  __free_pages+0x100/0x118
+[  128.084690]  free_pages.part.4+0x34/0x40
+[  128.084691]  free_pages+0x2c/0x38
+[  128.084693]  dma_direct_free_pages+0x78/0x88
+[  128.084694]  __dma_free+0xa8/0xc0
+[  128.084696]  pci_msi_probe+0x7d4/0xad0 [ly_p2s_driver]
+[  128.084698]  local_pci_probe+0x44/0xa8
+[  128.084699]  work_for_cpu_fn+0x20/0x30
+[  128.084701]  process_one_work+0x1f4/0x500
+[  128.084702]  worker_thread+0x23c/0x480
+[  128.084703]  kthread+0x134/0x138
+[  128.084705]  ret_from_fork+0x10/0x18
+[  128.084706] BUG: Bad page state in process kworker/0:0  pfn:802020
+[  128.084709] page:ffff7fe020080800 count:2 mapcount:0 mapping:ffff820004332920 index:0x1
+[  128.084713] flags: 0x1ffffc000021028(uptodate|lru|private|reclaim)
+[  128.084716] raw: 01ffffc000021028 ffff7fe0200807c8 ffff7fe020080848 ffff820004332920
+[  128.084720] raw: 0000000000000001 ffff80800de67d80 00000002ffffffff ffff82000391b080
+[  128.084722] page dumped because: page still charged to cgroup
+[  128.084725] page->mem_cgroup:ffff82000391b080
+[  128.084728] bad because of flags: 0x1020(lru|private)
+[  128.084730] Modules linked in: ly_p2s_driver(OE+) fuse xt_CHECKSUM xt_MASQUERADE tun bridge stp llc ip6t_rpfilter ip6t_REJECT nf_reject_ipv6 ipt_REJECT nf_reject_ipv4 xt_conntrack ebtable_nat ebtable_broute ip6table_nat ip6table_mangle ip6table_raw ip6table_security iptable_nat nf_nat iptable_mangle iptable_raw iptable_security nf_conntrack nf_defrag_ipv6 nf_defrag_ipv4 ip_set nfnetlink ebtable_filter ebtables ip6table_filter ip6_tables rfkill scsi_transport_iscsi iptable_filter sunrpc vfat fat joydev psmouse txgbe ngbe sch_fq_codel ip_tables phytium_uart i2c_phytium_pci i2c_phytium_core serio_raw 8250_pci i2c_smbus gpio_phytium_pci phytium_ps2 phytium_dc_drm rtc_ds1307 dm_mirror dm_region_hash dm_log ttm
+[  128.084754] CPU: 0 PID: 5 Comm: kworker/0:0 Kdump: loaded Tainted: G    B   W  OE     4.19.90-52.23.rt02.v2207.gfb08.ky10.aarch64 #1
+[  128.084755] Source Version: 06c16932f5321c5a7456ccad774ee1dc1525f3b1
+[  128.084755] Hardware name: Phytium FT-2000+/64/FT-2000+/64, BIOS V1006 May 16 2025
+[  128.084758] Workqueue: events work_for_cpu_fn
+[  128.084759] Call trace:
+[  128.084760]  dump_backtrace+0x0/0x178
+[  128.084761]  show_stack+0x24/0x30
+[  128.084762]  dump_stack+0xb8/0x110
+[  128.084764]  bad_page+0xf0/0x150
+[  128.084765]  free_pages_check_bad+0x84/0xa0
+[  128.084767]  __free_pages_ok+0x44c/0x498
+[  128.084768]  __free_pages+0x100/0x118
+[  128.084770]  free_pages.part.4+0x34/0x40
+[  128.084771]  free_pages+0x2c/0x38
+[  128.084773]  dma_direct_free_pages+0x78/0x88
+[  128.084774]  __dma_free+0xa8/0xc0
+[  128.084777]  pci_msi_probe+0x7d4/0xad0 [ly_p2s_driver]
+[  128.084778]  local_pci_probe+0x44/0xa8
+[  128.084779]  work_for_cpu_fn+0x20/0x30
+[  128.084781]  process_one_work+0x1f4/0x500
+[  128.084782]  worker_thread+0x23c/0x480
+[  128.084783]  kthread+0x134/0x138
+[  128.084785]  ret_from_fork+0x10/0x18
+[  128.084786] BUG: Bad page state in process kworker/0:0  pfn:802021
+[  128.084789] page:ffff7fe020080840 count:2 mapcount:0 mapping:ffff82000416e720 index:0x0
+[  128.084793] flags: 0x1ffffc00000102c(referenced|uptodate|lru|private)
+[  128.084796] raw: 01ffffc00000102c ffff7fe020080808 ffff7fe020080888 ffff82000416e720
+[  128.084800] raw: 0000000000000000 ffff80800de67880 00000002ffffffff ffff82000391b080
+[  128.084802] page dumped because: page still charged to cgroup
+[  128.084805] page->mem_cgroup:ffff82000391b080
+[  128.084808] bad because of flags: 0x1020(lru|private)
+[  128.084810] Modules linked in: ly_p2s_driver(OE+) fuse xt_CHECKSUM xt_MASQUERADE tun bridge stp llc ip6t_rpfilter ip6t_REJECT nf_reject_ipv6 ipt_REJECT nf_reject_ipv4 xt_conntrack ebtable_nat ebtable_broute ip6table_nat ip6table_mangle ip6table_raw ip6table_security iptable_nat nf_nat iptable_mangle iptable_raw iptable_security nf_conntrack nf_defrag_ipv6 nf_defrag_ipv4 ip_set nfnetlink ebtable_filter ebtables ip6table_filter ip6_tables rfkill scsi_transport_iscsi iptable_filter sunrpc vfat fat joydev psmouse txgbe ngbe sch_fq_codel ip_tables phytium_uart i2c_phytium_pci i2c_phytium_core serio_raw 8250_pci i2c_smbus gpio_phytium_pci phytium_ps2 phytium_dc_drm rtc_ds1307 dm_mirror dm_region_hash dm_log ttm
+[  128.084834] CPU: 0 PID: 5 Comm: kworker/0:0 Kdump: loaded Tainted: G    B   W  OE     4.19.90-52.23.rt02.v2207.gfb08.ky10.aarch64 #1
+[  128.084835] Source Version: 06c16932f5321c5a7456ccad774ee1dc1525f3b1
+[  128.084836] Hardware name: Phytium FT-2000+/64/FT-2000+/64, BIOS V1006 May 16 2025
+[  128.084838] Workqueue: events work_for_cpu_fn
+[  128.084839] Call trace:
+[  128.084840]  dump_backtrace+0x0/0x178
+[  128.084841]  show_stack+0x24/0x30
+[  128.084842]  dump_stack+0xb8/0x110
+[  128.084844]  bad_page+0xf0/0x150
+[  128.084845]  free_pages_check_bad+0x84/0xa0
+[  128.084847]  __free_pages_ok+0x44c/0x498
+[  128.084848]  __free_pages+0x100/0x118
+[  128.084850]  free_pages.part.4+0x34/0x40
+[  128.084852]  free_pages+0x2c/0x38
+[  128.084853]  dma_direct_free_pages+0x78/0x88
+[  128.084854]  __dma_free+0xa8/0xc0
+[  128.084857]  pci_msi_probe+0x7d4/0xad0 [ly_p2s_driver]
+[  128.084858]  local_pci_probe+0x44/0xa8
+[  128.084859]  work_for_cpu_fn+0x20/0x30
+[  128.084861]  process_one_work+0x1f4/0x500
+[  128.084862]  worker_thread+0x23c/0x480
+[  128.084864]  kthread+0x134/0x138
+[  128.084865]  ret_from_fork+0x10/0x18
+[  128.084866] BUG: Bad page state in process kworker/0:0  pfn:802022
+[  128.084869] page:ffff7fe020080880 count:2 mapcount:0 mapping:ffff82000416e720 index:0x1
+[  128.084873] flags: 0x1ffffc000021028(uptodate|lru|private|reclaim)
+[  128.084876] raw: 01ffffc000021028 ffff7fe020080848 ffff7fe0200808c8 ffff82000416e720
+[  128.084880] raw: 0000000000000001 ffff80800de67280 00000002ffffffff ffff82000391b080
+[  128.084882] page dumped because: page still charged to cgroup
+[  128.084885] page->mem_cgroup:ffff82000391b080
+[  128.084888] bad because of flags: 0x1020(lru|private)
+[  128.084890] Modules linked in: ly_p2s_driver(OE+) fuse xt_CHECKSUM xt_MASQUERADE tun bridge stp llc ip6t_rpfilter ip6t_REJECT nf_reject_ipv6 ipt_REJECT nf_reject_ipv4 xt_conntrack ebtable_nat ebtable_broute ip6table_nat ip6table_mangle ip6table_raw ip6table_security iptable_nat nf_nat iptable_mangle iptable_raw iptable_security nf_conntrack nf_defrag_ipv6 nf_defrag_ipv4 ip_set nfnetlink ebtable_filter ebtables ip6table_filter ip6_tables rfkill scsi_transport_iscsi iptable_filter sunrpc vfat fat joydev psmouse txgbe ngbe sch_fq_codel ip_tables phytium_uart i2c_phytium_pci i2c_phytium_core serio_raw 8250_pci i2c_smbus gpio_phytium_pci phytium_ps2 phytium_dc_drm rtc_ds1307 dm_mirror dm_region_hash dm_log ttm
+[  128.084914] CPU: 0 PID: 5 Comm: kworker/0:0 Kdump: loaded Tainted: G    B   W  OE     4.19.90-52.23.rt02.v2207.gfb08.ky10.aarch64 #1
+[  128.084915] Source Version: 06c16932f5321c5a7456ccad774ee1dc1525f3b1
+[  128.084915] Hardware name: Phytium FT-2000+/64/FT-2000+/64, BIOS V1006 May 16 2025
+[  128.084918] Workqueue: events work_for_cpu_fn
+[  128.084919] Call trace:
+[  128.084920]  dump_backtrace+0x0/0x178
+[  128.084921]  show_stack+0x24/0x30
+[  128.084922]  dump_stack+0xb8/0x110
+[  128.084923]  bad_page+0xf0/0x150
+[  128.084925]  free_pages_check_bad+0x84/0xa0
+[  128.084927]  __free_pages_ok+0x44c/0x498
+[  128.084928]  __free_pages+0x100/0x118
+[  128.084930]  free_pages.part.4+0x34/0x40
+[  128.084931]  free_pages+0x2c/0x38
+[  128.084933]  dma_direct_free_pages+0x78/0x88
+[  128.084934]  __dma_free+0xa8/0xc0
+[  128.084936]  pci_msi_probe+0x7d4/0xad0 [ly_p2s_driver]
+[  128.084938]  local_pci_probe+0x44/0xa8
+[  128.084939]  work_for_cpu_fn+0x20/0x30
+[  128.084941]  process_one_work+0x1f4/0x500
+[  128.084942]  worker_thread+0x23c/0x480
+[  128.084943]  kthread+0x134/0x138
+[  128.084945]  ret_from_fork+0x10/0x18
+[  128.084946] BUG: Bad page state in process kworker/0:0  pfn:802023
+[  128.084949] page:ffff7fe0200808c0 count:2 mapcount:0 mapping:ffff8200040e3c20 index:0x0
+[  128.084953] flags: 0x1ffffc00000102c(referenced|uptodate|lru|private)
+[  128.084956] raw: 01ffffc00000102c ffff7fe020080888 ffff7fe020080908 ffff8200040e3c20
+[  128.084960] raw: 0000000000000000 ffff80800de68d00 00000002ffffffff ffff82000391b080
+[  128.084962] page dumped because: page still charged to cgroup
+[  128.084965] page->mem_cgroup:ffff82000391b080
+[  128.084967] bad because of flags: 0x1020(lru|private)
+[  128.084970] Modules linked in: ly_p2s_driver(OE+) fuse xt_CHECKSUM xt_MASQUERADE tun bridge stp llc ip6t_rpfilter ip6t_REJECT nf_reject_ipv6 ipt_REJECT nf_reject_ipv4 xt_conntrack ebtable_nat ebtable_broute ip6table_nat ip6table_mangle ip6table_raw ip6table_security iptable_nat nf_nat iptable_mangle iptable_raw iptable_security nf_conntrack nf_defrag_ipv6 nf_defrag_ipv4 ip_set nfnetlink ebtable_filter ebtables ip6table_filter ip6_tables rfkill scsi_transport_iscsi iptable_filter sunrpc vfat fat joydev psmouse txgbe ngbe sch_fq_codel ip_tables phytium_uart i2c_phytium_pci i2c_phytium_core serio_raw 8250_pci i2c_smbus gpio_phytium_pci phytium_ps2 phytium_dc_drm rtc_ds1307 dm_mirror dm_region_hash dm_log ttm
+[  128.084994] CPU: 0 PID: 5 Comm: kworker/0:0 Kdump: loaded Tainted: G    B   W  OE     4.19.90-52.23.rt02.v2207.gfb08.ky10.aarch64 #1
+[  128.084995] Source Version: 06c16932f5321c5a7456ccad774ee1dc1525f3b1
+[  128.084995] Hardware name: Phytium FT-2000+/64/FT-2000+/64, BIOS V1006 May 16 2025
+[  128.084998] Workqueue: events work_for_cpu_fn
+[  128.084999] Call trace:
+[  128.085000]  dump_backtrace+0x0/0x178
+[  128.085001]  show_stack+0x24/0x30
+[  128.085002]  dump_stack+0xb8/0x110
+[  128.085004]  bad_page+0xf0/0x150
+[  128.085005]  free_pages_check_bad+0x84/0xa0
+[  128.085007]  __free_pages_ok+0x44c/0x498
+[  128.085008]  __free_pages+0x100/0x118
+[  128.085010]  free_pages.part.4+0x34/0x40
+[  128.085011]  free_pages+0x2c/0x38
+[  128.085013]  dma_direct_free_pages+0x78/0x88
+[  128.085014]  __dma_free+0xa8/0xc0
+[  128.085016]  pci_msi_probe+0x7d4/0xad0 [ly_p2s_driver]
+[  128.085018]  local_pci_probe+0x44/0xa8
+[  128.085019]  work_for_cpu_fn+0x20/0x30
+[  128.085021]  process_one_work+0x1f4/0x500
+[  128.085022]  worker_thread+0x23c/0x480
+[  128.085023]  kthread+0x134/0x138
+[  128.085025]  ret_from_fork+0x10/0x18
+[  128.085026] BUG: Bad page state in process kworker/0:0  pfn:802024
+[  128.085029] page:ffff7fe020080900 count:2 mapcount:0 mapping:ffff8200040e3c20 index:0x1
+[  128.085033] flags: 0x1ffffc000021028(uptodate|lru|private|reclaim)
+[  128.085036] raw: 01ffffc000021028 ffff7fe0200808c8 ffff7fe020080948 ffff8200040e3c20
+[  128.085039] raw: 0000000000000001 ffff80800de63680 00000002ffffffff ffff82000391b080
+[  128.085042] page dumped because: page still charged to cgroup
+[  128.085045] page->mem_cgroup:ffff82000391b080
+[  128.085047] bad because of flags: 0x1020(lru|private)
+[  128.085049] Modules linked in: ly_p2s_driver(OE+) fuse xt_CHECKSUM xt_MASQUERADE tun bridge stp llc ip6t_rpfilter ip6t_REJECT nf_reject_ipv6 ipt_REJECT nf_reject_ipv4 xt_conntrack ebtable_nat ebtable_broute ip6table_nat ip6table_mangle ip6table_raw ip6table_security iptable_nat nf_nat iptable_mangle iptable_raw iptable_security nf_conntrack nf_defrag_ipv6 nf_defrag_ipv4 ip_set nfnetlink ebtable_filter ebtables ip6table_filter ip6_tables rfkill scsi_transport_iscsi iptable_filter sunrpc vfat fat joydev psmouse txgbe ngbe sch_fq_codel ip_tables phytium_uart i2c_phytium_pci i2c_phytium_core serio_raw 8250_pci i2c_smbus gpio_phytium_pci phytium_ps2 phytium_dc_drm rtc_ds1307 dm_mirror dm_region_hash dm_log ttm
+[  128.085074] CPU: 0 PID: 5 Comm: kworker/0:0 Kdump: loaded Tainted: G    B   W  OE     4.19.90-52.23.rt02.v2207.gfb08.ky10.aarch64 #1
+[  128.085074] Source Version: 06c16932f5321c5a7456ccad774ee1dc1525f3b1
+[  128.085075] Hardware name: Phytium FT-2000+/64/FT-2000+/64, BIOS V1006 May 16 2025
+[  128.085077] Workqueue: events work_for_cpu_fn
+[  128.085078] Call trace:
+[  128.085080]  dump_backtrace+0x0/0x178
+[  128.085081]  show_stack+0x24/0x30
+[  128.085082]  dump_stack+0xb8/0x110
+[  128.085083]  bad_page+0xf0/0x150
+[  128.085085]  free_pages_check_bad+0x84/0xa0
+[  128.085086]  __free_pages_ok+0x44c/0x498
+[  128.085088]  __free_pages+0x100/0x118
+[  128.085089]  free_pages.part.4+0x34/0x40
+[  128.085091]  free_pages+0x2c/0x38
+[  128.085092]  dma_direct_free_pages+0x78/0x88
+[  128.085094]  __dma_free+0xa8/0xc0
+[  128.085096]  pci_msi_probe+0x7d4/0xad0 [ly_p2s_driver]
+[  128.085098]  local_pci_probe+0x44/0xa8
+[  128.085099]  work_for_cpu_fn+0x20/0x30
+[  128.085100]  process_one_work+0x1f4/0x500
+[  128.085102]  worker_thread+0x23c/0x480
+[  128.085103]  kthread+0x134/0x138
+[  128.085105]  ret_from_fork+0x10/0x18
+[  128.085105] BUG: Bad page state in process kworker/0:0  pfn:802025
+[  128.085109] page:ffff7fe020080940 count:2 mapcount:0 mapping:ffff82000416bc60 index:0x0
+[  128.085112] flags: 0x1ffffc00000102c(referenced|uptodate|lru|private)
+[  128.085116] raw: 01ffffc00000102c ffff7fe020080908 ffff7fe020080988 ffff82000416bc60
+[  128.085119] raw: 0000000000000000 ffff80800de69f00 00000002ffffffff ffff82000391b080
+[  128.085122] page dumped because: page still charged to cgroup
+[  128.085124] page->mem_cgroup:ffff82000391b080
+[  128.085127] bad because of flags: 0x1020(lru|private)
+[  128.085129] Modules linked in: ly_p2s_driver(OE+) fuse xt_CHECKSUM xt_MASQUERADE tun bridge stp llc ip6t_rpfilter ip6t_REJECT nf_reject_ipv6 ipt_REJECT nf_reject_ipv4 xt_conntrack ebtable_nat ebtable_broute ip6table_nat ip6table_mangle ip6table_raw ip6table_security iptable_nat nf_nat iptable_mangle iptable_raw iptable_security nf_conntrack nf_defrag_ipv6 nf_defrag_ipv4 ip_set nfnetlink ebtable_filter ebtables ip6table_filter ip6_tables rfkill scsi_transport_iscsi iptable_filter sunrpc vfat fat joydev psmouse txgbe ngbe sch_fq_codel ip_tables phytium_uart i2c_phytium_pci i2c_phytium_core serio_raw 8250_pci i2c_smbus gpio_phytium_pci phytium_ps2 phytium_dc_drm rtc_ds1307 dm_mirror dm_region_hash dm_log ttm
+[  128.085153] CPU: 0 PID: 5 Comm: kworker/0:0 Kdump: loaded Tainted: G    B   W  OE     4.19.90-52.23.rt02.v2207.gfb08.ky10.aarch64 #1
+[  128.085154] Source Version: 06c16932f5321c5a7456ccad774ee1dc1525f3b1
+[  128.085155] Hardware name: Phytium FT-2000+/64/FT-2000+/64, BIOS V1006 May 16 2025
+[  128.085157] Workqueue: events work_for_cpu_fn
+[  128.085158] Call trace:
+[  128.085160]  dump_backtrace+0x0/0x178
+[  128.085161]  show_stack+0x24/0x30
+[  128.085162]  dump_stack+0xb8/0x110
+[  128.085163]  bad_page+0xf0/0x150
+[  128.085165]  free_pages_check_bad+0x84/0xa0
+[  128.085167]  __free_pages_ok+0x44c/0x498
+[  128.085168]  __free_pages+0x100/0x118
+[  128.085170]  free_pages.part.4+0x34/0x40
+[  128.085171]  free_pages+0x2c/0x38
+[  128.085173]  dma_direct_free_pages+0x78/0x88
+[  128.085174]  __dma_free+0xa8/0xc0
+[  128.085176]  pci_msi_probe+0x7d4/0xad0 [ly_p2s_driver]
+[  128.085178]  local_pci_probe+0x44/0xa8
+[  128.085179]  work_for_cpu_fn+0x20/0x30
+[  128.085181]  process_one_work+0x1f4/0x500
+[  128.085182]  worker_thread+0x23c/0x480
+[  128.085183]  kthread+0x134/0x138
+[  128.085185]  ret_from_fork+0x10/0x18
+[  128.085186] BUG: Bad page state in process kworker/0:0  pfn:802026
+[  128.085189] page:ffff7fe020080980 count:2 mapcount:0 mapping:ffff82000416bc60 index:0x1
+[  128.085193] flags: 0x1ffffc000021028(uptodate|lru|private|reclaim)
+[  128.085196] raw: 01ffffc000021028 ffff7fe020080948 ffff7fe0200809c8 ffff82000416bc60
+[  128.085200] raw: 0000000000000001 ffff80800de6b580 00000002ffffffff ffff82000391b080
+[  128.085202] page dumped because: page still charged to cgroup
+[  128.085205] page->mem_cgroup:ffff82000391b080
+[  128.085208] bad because of flags: 0x1020(lru|private)
+[  128.085210] Modules linked in: ly_p2s_driver(OE+) fuse xt_CHECKSUM xt_MASQUERADE tun bridge stp llc ip6t_rpfilter ip6t_REJECT nf_reject_ipv6 ipt_REJECT nf_reject_ipv4 xt_conntrack ebtable_nat ebtable_broute ip6table_nat ip6table_mangle ip6table_raw ip6table_security iptable_nat nf_nat iptable_mangle iptable_raw iptable_security nf_conntrack nf_defrag_ipv6 nf_defrag_ipv4 ip_set nfnetlink ebtable_filter ebtables ip6table_filter ip6_tables rfkill scsi_transport_iscsi iptable_filter sunrpc vfat fat joydev psmouse txgbe ngbe sch_fq_codel ip_tables phytium_uart i2c_phytium_pci i2c_phytium_core serio_raw 8250_pci i2c_smbus gpio_phytium_pci phytium_ps2 phytium_dc_drm rtc_ds1307 dm_mirror dm_region_hash dm_log ttm
+[  128.085234] CPU: 0 PID: 5 Comm: kworker/0:0 Kdump: loaded Tainted: G    B   W  OE     4.19.90-52.23.rt02.v2207.gfb08.ky10.aarch64 #1
+[  128.085235] Source Version: 06c16932f5321c5a7456ccad774ee1dc1525f3b1
+[  128.085235] Hardware name: Phytium FT-2000+/64/FT-2000+/64, BIOS V1006 May 16 2025
+[  128.085238] Workqueue: events work_for_cpu_fn
+[  128.085239] Call trace:
+[  128.085240]  dump_backtrace+0x0/0x178
+[  128.085241]  show_stack+0x24/0x30
+[  128.085242]  dump_stack+0xb8/0x110
+[  128.085244]  bad_page+0xf0/0x150
+[  128.085245]  free_pages_check_bad+0x84/0xa0
+[  128.085247]  __free_pages_ok+0x44c/0x498
+[  128.085248]  __free_pages+0x100/0x118
+[  128.085250]  free_pages.part.4+0x34/0x40
+[  128.085251]  free_pages+0x2c/0x38
+[  128.085253]  dma_direct_free_pages+0x78/0x88
+[  128.085254]  __dma_free+0xa8/0xc0
+[  128.085257]  pci_msi_probe+0x7d4/0xad0 [ly_p2s_driver]
+[  128.085258]  local_pci_probe+0x44/0xa8
+[  128.085259]  work_for_cpu_fn+0x20/0x30
+[  128.085261]  process_one_work+0x1f4/0x500
+[  128.085262]  worker_thread+0x23c/0x480
+[  128.085264]  kthread+0x134/0x138
+[  128.085265]  ret_from_fork+0x10/0x18
+[  128.085266] BUG: Bad page state in process kworker/0:0  pfn:802027
+[  128.085269] page:ffff7fe0200809c0 count:2 mapcount:0 mapping:ffff8200040edda0 index:0x0
+[  128.085273] flags: 0x1ffffc00000102c(referenced|uptodate|lru|private)
+[  128.085276] raw: 01ffffc00000102c ffff7fe020080988 ffff7fe020080a08 ffff8200040edda0
+[  128.085280] raw: 0000000000000000 ffff80800de6ee00 00000002ffffffff ffff82000391b080
+[  128.085282] page dumped because: page still charged to cgroup
+[  128.085285] page->mem_cgroup:ffff82000391b080
+[  128.085288] bad because of flags: 0x1020(lru|private)
+[  128.085290] Modules linked in: ly_p2s_driver(OE+) fuse xt_CHECKSUM xt_MASQUERADE tun bridge stp llc ip6t_rpfilter ip6t_REJECT nf_reject_ipv6 ipt_REJECT nf_reject_ipv4 xt_conntrack ebtable_nat ebtable_broute ip6table_nat ip6table_mangle ip6table_raw ip6table_security iptable_nat nf_nat iptable_mangle iptable_raw iptable_security nf_conntrack nf_defrag_ipv6 nf_defrag_ipv4 ip_set nfnetlink ebtable_filter ebtables ip6table_filter ip6_tables rfkill scsi_transport_iscsi iptable_filter sunrpc vfat fat joydev psmouse txgbe ngbe sch_fq_codel ip_tables phytium_uart i2c_phytium_pci i2c_phytium_core serio_raw 8250_pci i2c_smbus gpio_phytium_pci phytium_ps2 phytium_dc_drm rtc_ds1307 dm_mirror dm_region_hash dm_log ttm
+[  128.085314] CPU: 0 PID: 5 Comm: kworker/0:0 Kdump: loaded Tainted: G    B   W  OE     4.19.90-52.23.rt02.v2207.gfb08.ky10.aarch64 #1
+[  128.085315] Source Version: 06c16932f5321c5a7456ccad774ee1dc1525f3b1
+[  128.085315] Hardware name: Phytium FT-2000+/64/FT-2000+/64, BIOS V1006 May 16 2025
+[  128.085318] Workqueue: events work_for_cpu_fn
+[  128.085319] Call trace:
+[  128.085320]  dump_backtrace+0x0/0x178
+[  128.085321]  show_stack+0x24/0x30
+[  128.085322]  dump_stack+0xb8/0x110
+[  128.085324]  bad_page+0xf0/0x150
+[  128.085325]  free_pages_check_bad+0x84/0xa0
+[  128.085327]  __free_pages_ok+0x44c/0x498
+[  128.085328]  __free_pages+0x100/0x118
+[  128.085330]  free_pages.part.4+0x34/0x40
+[  128.085331]  free_pages+0x2c/0x38
+[  128.085333]  dma_direct_free_pages+0x78/0x88
+[  128.085334]  __dma_free+0xa8/0xc0
+[  128.085337]  pci_msi_probe+0x7d4/0xad0 [ly_p2s_driver]
+[  128.085338]  local_pci_probe+0x44/0xa8
+[  128.085339]  work_for_cpu_fn+0x20/0x30
+[  128.085341]  process_one_work+0x1f4/0x500
+[  128.085342]  worker_thread+0x23c/0x480
+[  128.085343]  kthread+0x134/0x138
+[  128.085345]  ret_from_fork+0x10/0x18
+[  128.085346] BUG: Bad page state in process kworker/0:0  pfn:802028
+[  128.085349] page:ffff7fe020080a00 count:2 mapcount:0 mapping:ffff8200040edda0 index:0x1
+[  128.085352] flags: 0x1ffffc000021028(uptodate|lru|private|reclaim)
+[  128.085356] raw: 01ffffc000021028 ffff7fe0200809c8 ffff7fe020080a48 ffff8200040edda0
+[  128.085359] raw: 0000000000000001 ffff80800de69e00 00000002ffffffff ffff82000391b080
+[  128.085362] page dumped because: page still charged to cgroup
+[  128.085364] page->mem_cgroup:ffff82000391b080
+[  128.085367] bad because of flags: 0x1020(lru|private)
+[  128.085369] Modules linked in: ly_p2s_driver(OE+) fuse xt_CHECKSUM xt_MASQUERADE tun bridge stp llc ip6t_rpfilter ip6t_REJECT nf_reject_ipv6 ipt_REJECT nf_reject_ipv4 xt_conntrack ebtable_nat ebtable_broute ip6table_nat ip6table_mangle ip6table_raw ip6table_security iptable_nat nf_nat iptable_mangle iptable_raw iptable_security nf_conntrack nf_defrag_ipv6 nf_defrag_ipv4 ip_set nfnetlink ebtable_filter ebtables ip6table_filter ip6_tables rfkill scsi_transport_iscsi iptable_filter sunrpc vfat fat joydev psmouse txgbe ngbe sch_fq_codel ip_tables phytium_uart i2c_phytium_pci i2c_phytium_core serio_raw 8250_pci i2c_smbus gpio_phytium_pci phytium_ps2 phytium_dc_drm rtc_ds1307 dm_mirror dm_region_hash dm_log ttm
+[  128.085393] CPU: 0 PID: 5 Comm: kworker/0:0 Kdump: loaded Tainted: G    B   W  OE     4.19.90-52.23.rt02.v2207.gfb08.ky10.aarch64 #1
+[  128.085394] Source Version: 06c16932f5321c5a7456ccad774ee1dc1525f3b1
+[  128.085395] Hardware name: Phytium FT-2000+/64/FT-2000+/64, BIOS V1006 May 16 2025
+[  128.085397] Workqueue: events work_for_cpu_fn
+[  128.085398] Call trace:
+[  128.085399]  dump_backtrace+0x0/0x178
+[  128.085400]  show_stack+0x24/0x30
+[  128.085401]  dump_stack+0xb8/0x110
+[  128.085403]  bad_page+0xf0/0x150
+[  128.085404]  free_pages_check_bad+0x84/0xa0
+[  128.085406]  __free_pages_ok+0x44c/0x498
+[  128.085408]  __free_pages+0x100/0x118
+[  128.085409]  free_pages.part.4+0x34/0x40
+[  128.085411]  free_pages+0x2c/0x38
+[  128.085412]  dma_direct_free_pages+0x78/0x88
+[  128.085413]  __dma_free+0xa8/0xc0
+[  128.085416]  pci_msi_probe+0x7d4/0xad0 [ly_p2s_driver]
+[  128.085417]  local_pci_probe+0x44/0xa8
+[  128.085419]  work_for_cpu_fn+0x20/0x30
+[  128.085420]  process_one_work+0x1f4/0x500
+[  128.085422]  worker_thread+0x23c/0x480
+[  128.085423]  kthread+0x134/0x138
+[  128.085424]  ret_from_fork+0x10/0x18
+[  128.085425] BUG: Bad page state in process kworker/0:0  pfn:802029
+[  128.085428] page:ffff7fe020080a40 count:2 mapcount:0 mapping:ffff8200041632a0 index:0x0
+[  128.085432] flags: 0x1ffffc00000102c(referenced|uptodate|lru|private)
+[  128.085435] raw: 01ffffc00000102c ffff7fe020080a08 ffff7fe020080a88 ffff8200041632a0
+[  128.085439] raw: 0000000000000000 ffff80800de64780 00000002ffffffff ffff82000391b080
+[  128.085442] page dumped because: page still charged to cgroup
+[  128.085444] page->mem_cgroup:ffff82000391b080
+[  128.085447] bad because of flags: 0x1020(lru|private)
+[  128.085449] Modules linked in: ly_p2s_driver(OE+) fuse xt_CHECKSUM xt_MASQUERADE tun bridge stp llc ip6t_rpfilter ip6t_REJECT nf_reject_ipv6 ipt_REJECT nf_reject_ipv4 xt_conntrack ebtable_nat ebtable_broute ip6table_nat ip6table_mangle ip6table_raw ip6table_security iptable_nat nf_nat iptable_mangle iptable_raw iptable_security nf_conntrack nf_defrag_ipv6 nf_defrag_ipv4 ip_set nfnetlink ebtable_filter ebtables ip6table_filter ip6_tables rfkill scsi_transport_iscsi iptable_filter sunrpc vfat fat joydev psmouse txgbe ngbe sch_fq_codel ip_tables phytium_uart i2c_phytium_pci i2c_phytium_core serio_raw 8250_pci i2c_smbus gpio_phytium_pci phytium_ps2 phytium_dc_drm rtc_ds1307 dm_mirror dm_region_hash dm_log ttm
+[  128.085473] CPU: 0 PID: 5 Comm: kworker/0:0 Kdump: loaded Tainted: G    B   W  OE     4.19.90-52.23.rt02.v2207.gfb08.ky10.aarch64 #1
+[  128.085474] Source Version: 06c16932f5321c5a7456ccad774ee1dc1525f3b1
+[  128.085475] Hardware name: Phytium FT-2000+/64/FT-2000+/64, BIOS V1006 May 16 2025
+[  128.085477] Workqueue: events work_for_cpu_fn
+[  128.085478] Call trace:
+[  128.085479]  dump_backtrace+0x0/0x178
+[  128.085480]  show_stack+0x24/0x30
+[  128.085481]  dump_stack+0xb8/0x110
+[  128.085483]  bad_page+0xf0/0x150
+[  128.085484]  free_pages_check_bad+0x84/0xa0
+[  128.085486]  __free_pages_ok+0x44c/0x498
+[  128.085488]  __free_pages+0x100/0x118
+[  128.085489]  free_pages.part.4+0x34/0x40
+[  128.085491]  free_pages+0x2c/0x38
+[  128.085492]  dma_direct_free_pages+0x78/0x88
+[  128.085493]  __dma_free+0xa8/0xc0
+[  128.085496]  pci_msi_probe+0x7d4/0xad0 [ly_p2s_driver]
+[  128.085497]  local_pci_probe+0x44/0xa8
+[  128.085499]  work_for_cpu_fn+0x20/0x30
+[  128.085500]  process_one_work+0x1f4/0x500
+[  128.085501]  worker_thread+0x23c/0x480
+[  128.085503]  kthread+0x134/0x138
+[  128.085504]  ret_from_fork+0x10/0x18
+[  128.085505] BUG: Bad page state in process kworker/0:0  pfn:80202a
+[  128.085508] page:ffff7fe020080a80 count:2 mapcount:0 mapping:ffff8200041632a0 index:0x1
+[  128.085512] flags: 0x1ffffc000021028(uptodate|lru|private|reclaim)
+[  128.085515] raw: 01ffffc000021028 ffff7fe020080a48 ffff7fe020080ac8 ffff8200041632a0
+[  128.085519] raw: 0000000000000001 ffff80800de66180 00000002ffffffff ffff82000391b080
+[  128.085522] page dumped because: page still charged to cgroup
+[  128.085524] page->mem_cgroup:ffff82000391b080
+[  128.085527] bad because of flags: 0x1020(lru|private)
+[  128.085529] Modules linked in: ly_p2s_driver(OE+) fuse xt_CHECKSUM xt_MASQUERADE tun bridge stp llc ip6t_rpfilter ip6t_REJECT nf_reject_ipv6 ipt_REJECT nf_reject_ipv4 xt_conntrack ebtable_nat ebtable_broute ip6table_nat ip6table_mangle ip6table_raw ip6table_security iptable_nat nf_nat iptable_mangle iptable_raw iptable_security nf_conntrack nf_defrag_ipv6 nf_defrag_ipv4 ip_set nfnetlink ebtable_filter ebtables ip6table_filter ip6_tables rfkill scsi_transport_iscsi iptable_filter sunrpc vfat fat joydev psmouse txgbe ngbe sch_fq_codel ip_tables phytium_uart i2c_phytium_pci i2c_phytium_core serio_raw 8250_pci i2c_smbus gpio_phytium_pci phytium_ps2 phytium_dc_drm rtc_ds1307 dm_mirror dm_region_hash dm_log ttm
+[  128.085553] CPU: 0 PID: 5 Comm: kworker/0:0 Kdump: loaded Tainted: G    B   W  OE     4.19.90-52.23.rt02.v2207.gfb08.ky10.aarch64 #1
+[  128.085554] Source Version: 06c16932f5321c5a7456ccad774ee1dc1525f3b1
+[  128.085554] Hardware name: Phytium FT-2000+/64/FT-2000+/64, BIOS V1006 May 16 2025
+[  128.085557] Workqueue: events work_for_cpu_fn
+[  128.085558] Call trace:
+[  128.085559]  dump_backtrace+0x0/0x178
+[  128.085560]  show_stack+0x24/0x30
+[  128.085561]  dump_stack+0xb8/0x110
+[  128.085563]  bad_page+0xf0/0x150
+[  128.085564]  free_pages_check_bad+0x84/0xa0
+[  128.085566]  __free_pages_ok+0x44c/0x498
+[  128.085567]  __free_pages+0x100/0x118
+[  128.085569]  free_pages.part.4+0x34/0x40
+[  128.085571]  free_pages+0x2c/0x38
+[  128.085572]  dma_direct_free_pages+0x78/0x88
+[  128.085573]  __dma_free+0xa8/0xc0
+[  128.085576]  pci_msi_probe+0x7d4/0xad0 [ly_p2s_driver]
+[  128.085577]  local_pci_probe+0x44/0xa8
+[  128.085578]  work_for_cpu_fn+0x20/0x30
+[  128.085580]  process_one_work+0x1f4/0x500
+[  128.085582]  worker_thread+0x23c/0x480
+[  128.085583]  kthread+0x134/0x138
+[  128.085584]  ret_from_fork+0x10/0x18
+[  128.085585] BUG: Bad page state in process kworker/0:0  pfn:80202b
+[  128.085589] page:ffff7fe020080ac0 count:2 mapcount:0 mapping:ffff8200040e1ae0 index:0x0
+[  128.085592] flags: 0x1ffffc00000102c(referenced|uptodate|lru|private)
+[  128.085596] raw: 01ffffc00000102c ffff7fe020080a88 ffff7fe020080b08 ffff8200040e1ae0
+[  128.085599] raw: 0000000000000000 ffff80800de62800 00000002ffffffff ffff82000391b080
+[  128.085602] page dumped because: page still charged to cgroup
+[  128.085604] page->mem_cgroup:ffff82000391b080
+[  128.085607] bad because of flags: 0x1020(lru|private)
+[  128.085609] Modules linked in: ly_p2s_driver(OE+) fuse xt_CHECKSUM xt_MASQUERADE tun bridge stp llc ip6t_rpfilter ip6t_REJECT nf_reject_ipv6 ipt_REJECT nf_reject_ipv4 xt_conntrack ebtable_nat ebtable_broute ip6table_nat ip6table_mangle ip6table_raw ip6table_security iptable_nat nf_nat iptable_mangle iptable_raw iptable_security nf_conntrack nf_defrag_ipv6 nf_defrag_ipv4 ip_set nfnetlink ebtable_filter ebtables ip6table_filter ip6_tables rfkill scsi_transport_iscsi iptable_filter sunrpc vfat fat joydev psmouse txgbe ngbe sch_fq_codel ip_tables phytium_uart i2c_phytium_pci i2c_phytium_core serio_raw 8250_pci i2c_smbus gpio_phytium_pci phytium_ps2 phytium_dc_drm rtc_ds1307 dm_mirror dm_region_hash dm_log ttm
+[  128.085633] CPU: 0 PID: 5 Comm: kworker/0:0 Kdump: loaded Tainted: G    B   W  OE     4.19.90-52.23.rt02.v2207.gfb08.ky10.aarch64 #1
+[  128.085634] Source Version: 06c16932f5321c5a7456ccad774ee1dc1525f3b1
+[  128.085635] Hardware name: Phytium FT-2000+/64/FT-2000+/64, BIOS V1006 May 16 2025
+[  128.085637] Workqueue: events work_for_cpu_fn
+[  128.085638] Call trace:
+[  128.085639]  dump_backtrace+0x0/0x178
+[  128.085640]  show_stack+0x24/0x30
+[  128.085641]  dump_stack+0xb8/0x110
+[  128.085643]  bad_page+0xf0/0x150
+[  128.085644]  free_pages_check_bad+0x84/0xa0
+[  128.085646]  __free_pages_ok+0x44c/0x498
+[  128.085648]  __free_pages+0x100/0x118
+[  128.085649]  free_pages.part.4+0x34/0x40
+[  128.085651]  free_pages+0x2c/0x38
+[  128.085652]  dma_direct_free_pages+0x78/0x88
+[  128.085653]  __dma_free+0xa8/0xc0
+[  128.085656]  pci_msi_probe+0x7d4/0xad0 [ly_p2s_driver]
+[  128.085657]  local_pci_probe+0x44/0xa8
+[  128.085659]  work_for_cpu_fn+0x20/0x30
+[  128.085660]  process_one_work+0x1f4/0x500
+[  128.085661]  worker_thread+0x23c/0x480
+[  128.085663]  kthread+0x134/0x138
+[  128.085664]  ret_from_fork+0x10/0x18
+[  128.085665] BUG: Bad page state in process kworker/0:0  pfn:80202c
+[  128.085668] page:ffff7fe020080b00 count:2 mapcount:0 mapping:ffff8200040e1ae0 index:0x1
+[  128.085672] flags: 0x1ffffc000021028(uptodate|lru|private|reclaim)
+[  128.085675] raw: 01ffffc000021028 ffff7fe020080ac8 ffff7fe020080b48 ffff8200040e1ae0
+[  128.085679] raw: 0000000000000001 ffff80800de67400 00000002ffffffff ffff82000391b080
+[  128.085681] page dumped because: page still charged to cgroup
+[  128.085684] page->mem_cgroup:ffff82000391b080
+[  128.085686] bad because of flags: 0x1020(lru|private)
+[  128.085689] Modules linked in: ly_p2s_driver(OE+) fuse xt_CHECKSUM xt_MASQUERADE tun bridge stp llc ip6t_rpfilter ip6t_REJECT nf_reject_ipv6 ipt_REJECT nf_reject_ipv4 xt_conntrack ebtable_nat ebtable_broute ip6table_nat ip6table_mangle ip6table_raw ip6table_security iptable_nat nf_nat iptable_mangle iptable_raw iptable_security nf_conntrack nf_defrag_ipv6 nf_defrag_ipv4 ip_set nfnetlink ebtable_filter ebtables ip6table_filter ip6_tables rfkill scsi_transport_iscsi iptable_filter sunrpc vfat fat joydev psmouse txgbe ngbe sch_fq_codel ip_tables phytium_uart i2c_phytium_pci i2c_phytium_core serio_raw 8250_pci i2c_smbus gpio_phytium_pci phytium_ps2 phytium_dc_drm rtc_ds1307 dm_mirror dm_region_hash dm_log ttm
+[  128.085713] CPU: 0 PID: 5 Comm: kworker/0:0 Kdump: loaded Tainted: G    B   W  OE     4.19.90-52.23.rt02.v2207.gfb08.ky10.aarch64 #1
+[  128.085714] Source Version: 06c16932f5321c5a7456ccad774ee1dc1525f3b1
+[  128.085714] Hardware name: Phytium FT-2000+/64/FT-2000+/64, BIOS V1006 May 16 2025
+[  128.085717] Workqueue: events work_for_cpu_fn
+[  128.085718] Call trace:
+[  128.085719]  dump_backtrace+0x0/0x178
+[  128.085720]  show_stack+0x24/0x30
+[  128.085721]  dump_stack+0xb8/0x110
+[  128.085723]  bad_page+0xf0/0x150
+[  128.085724]  free_pages_check_bad+0x84/0xa0
+[  128.085726]  __free_pages_ok+0x44c/0x498
+[  128.085727]  __free_pages+0x100/0x118
+[  128.085729]  free_pages.part.4+0x34/0x40
+[  128.085730]  free_pages+0x2c/0x38
+[  128.085732]  dma_direct_free_pages+0x78/0x88
+[  128.085733]  __dma_free+0xa8/0xc0
+[  128.085735]  pci_msi_probe+0x7d4/0xad0 [ly_p2s_driver]
+[  128.085737]  local_pci_probe+0x44/0xa8
+[  128.085738]  work_for_cpu_fn+0x20/0x30
+[  128.085740]  process_one_work+0x1f4/0x500
+[  128.085741]  worker_thread+0x23c/0x480
+[  128.085742]  kthread+0x134/0x138
+[  128.085744]  ret_from_fork+0x10/0x18
+[  128.085745] BUG: Bad page state in process kworker/0:0  pfn:80202d
+[  128.085748] page:ffff7fe020080b40 count:2 mapcount:0 mapping:ffff82000433d8e0 index:0x0
+[  128.085751] flags: 0x1ffffc00000102c(referenced|uptodate|lru|private)
+[  128.085755] raw: 01ffffc00000102c ffff7fe020080b08 ffff7fe020080b88 ffff82000433d8e0
+[  128.085758] raw: 0000000000000000 ffff80800de62600 00000002ffffffff ffff82000391b080
+[  128.085761] page dumped because: page still charged to cgroup
+[  128.085763] page->mem_cgroup:ffff82000391b080
+[  128.085766] bad because of flags: 0x1020(lru|private)
+[  128.085769] Modules linked in: ly_p2s_driver(OE+) fuse xt_CHECKSUM xt_MASQUERADE tun bridge stp llc ip6t_rpfilter ip6t_REJECT nf_reject_ipv6 ipt_REJECT nf_reject_ipv4 xt_conntrack ebtable_nat ebtable_broute ip6table_nat ip6table_mangle ip6table_raw ip6table_security iptable_nat nf_nat iptable_mangle iptable_raw iptable_security nf_conntrack nf_defrag_ipv6 nf_defrag_ipv4 ip_set nfnetlink ebtable_filter ebtables ip6table_filter ip6_tables rfkill scsi_transport_iscsi iptable_filter sunrpc vfat fat joydev psmouse txgbe ngbe sch_fq_codel ip_tables phytium_uart i2c_phytium_pci i2c_phytium_core serio_raw 8250_pci i2c_smbus gpio_phytium_pci phytium_ps2 phytium_dc_drm rtc_ds1307 dm_mirror dm_region_hash dm_log ttm
+[  128.085793] CPU: 0 PID: 5 Comm: kworker/0:0 Kdump: loaded Tainted: G    B   W  OE     4.19.90-52.23.rt02.v2207.gfb08.ky10.aarch64 #1
+[  128.085793] Source Version: 06c16932f5321c5a7456ccad774ee1dc1525f3b1
+[  128.085794] Hardware name: Phytium FT-2000+/64/FT-2000+/64, BIOS V1006 May 16 2025
+[  128.085797] Workqueue: events work_for_cpu_fn
+[  128.085798] Call trace:
+[  128.085799]  dump_backtrace+0x0/0x178
+[  128.085800]  show_stack+0x24/0x30
+[  128.085801]  dump_stack+0xb8/0x110
+[  128.085802]  bad_page+0xf0/0x150
+[  128.085804]  free_pages_check_bad+0x84/0xa0
+[  128.085805]  __free_pages_ok+0x44c/0x498
+[  128.085807]  __free_pages+0x100/0x118
+[  128.085809]  free_pages.part.4+0x34/0x40
+[  128.085810]  free_pages+0x2c/0x38
+[  128.085811]  dma_direct_free_pages+0x78/0x88
+[  128.085813]  __dma_free+0xa8/0xc0
+[  128.085815]  pci_msi_probe+0x7d4/0xad0 [ly_p2s_driver]
+[  128.085817]  local_pci_probe+0x44/0xa8
+[  128.085818]  work_for_cpu_fn+0x20/0x30
+[  128.085820]  process_one_work+0x1f4/0x500
+[  128.085821]  worker_thread+0x23c/0x480
+[  128.085822]  kthread+0x134/0x138
+[  128.085824]  ret_from_fork+0x10/0x18
+[  128.085825] BUG: Bad page state in process kworker/0:0  pfn:80202e
+[  128.085828] page:ffff7fe020080b80 count:2 mapcount:0 mapping:ffff82000433d8e0 index:0x1
+[  128.085832] flags: 0x1ffffc000021028(uptodate|lru|private|reclaim)
+[  128.085835] raw: 01ffffc000021028 ffff7fe020080b48 ffff7fe020080bc8 ffff82000433d8e0
+[  128.085838] raw: 0000000000000001 ffff80800de69300 00000002ffffffff ffff82000391b080
+[  128.085841] page dumped because: page still charged to cgroup
+[  128.085843] page->mem_cgroup:ffff82000391b080
+[  128.085846] bad because of flags: 0x1020(lru|private)
+[  128.085848] Modules linked in: ly_p2s_driver(OE+) fuse xt_CHECKSUM xt_MASQUERADE tun bridge stp llc ip6t_rpfilter ip6t_REJECT nf_reject_ipv6 ipt_REJECT nf_reject_ipv4 xt_conntrack ebtable_nat ebtable_broute ip6table_nat ip6table_mangle ip6table_raw ip6table_security iptable_nat nf_nat iptable_mangle iptable_raw iptable_security nf_conntrack nf_defrag_ipv6 nf_defrag_ipv4 ip_set nfnetlink ebtable_filter ebtables ip6table_filter ip6_tables rfkill scsi_transport_iscsi iptable_filter sunrpc vfat fat joydev psmouse txgbe ngbe sch_fq_codel ip_tables phytium_uart i2c_phytium_pci i2c_phytium_core serio_raw 8250_pci i2c_smbus gpio_phytium_pci phytium_ps2 phytium_dc_drm rtc_ds1307 dm_mirror dm_region_hash dm_log ttm
+[  128.085872] CPU: 0 PID: 5 Comm: kworker/0:0 Kdump: loaded Tainted: G    B   W  OE     4.19.90-52.23.rt02.v2207.gfb08.ky10.aarch64 #1
+[  128.085873] Source Version: 06c16932f5321c5a7456ccad774ee1dc1525f3b1
+[  128.085874] Hardware name: Phytium FT-2000+/64/FT-2000+/64, BIOS V1006 May 16 2025
+[  128.085876] Workqueue: events work_for_cpu_fn
+[  128.085877] Call trace:
+[  128.085878]  dump_backtrace+0x0/0x178
+[  128.085880]  show_stack+0x24/0x30
+[  128.085881]  dump_stack+0xb8/0x110
+[  128.085882]  bad_page+0xf0/0x150
+[  128.085884]  free_pages_check_bad+0x84/0xa0
+[  128.085885]  __free_pages_ok+0x44c/0x498
+[  128.085887]  __free_pages+0x100/0x118
+[  128.085888]  free_pages.part.4+0x34/0x40
+[  128.085890]  free_pages+0x2c/0x38
+[  128.085891]  dma_direct_free_pages+0x78/0x88
+[  128.085892]  __dma_free+0xa8/0xc0
+[  128.085895]  pci_msi_probe+0x7d4/0xad0 [ly_p2s_driver]
+[  128.085897]  local_pci_probe+0x44/0xa8
+[  128.085898]  work_for_cpu_fn+0x20/0x30
+[  128.085899]  process_one_work+0x1f4/0x500
+[  128.085901]  worker_thread+0x23c/0x480
+[  128.085902]  kthread+0x134/0x138
+[  128.085903]  ret_from_fork+0x10/0x18
+[  128.085904] BUG: Bad page state in process kworker/0:0  pfn:80202f
+[  128.085908] page:ffff7fe020080bc0 count:2 mapcount:0 mapping:ffff820004b69660 index:0x0
+[  128.085911] flags: 0x1ffffc00000102c(referenced|uptodate|lru|private)
+[  128.085915] raw: 01ffffc00000102c ffff7fe020080b88 ffff7fe020080c08 ffff820004b69660
+[  128.085918] raw: 0000000000000000 ffff80800de6f680 00000002ffffffff ffff82000391b080
+[  128.085921] page dumped because: page still charged to cgroup
+[  128.085924] page->mem_cgroup:ffff82000391b080
+[  128.085927] bad because of flags: 0x1020(lru|private)
+[  128.085929] Modules linked in: ly_p2s_driver(OE+) fuse xt_CHECKSUM xt_MASQUERADE tun bridge stp llc ip6t_rpfilter ip6t_REJECT nf_reject_ipv6 ipt_REJECT nf_reject_ipv4 xt_conntrack ebtable_nat ebtable_broute ip6table_nat ip6table_mangle ip6table_raw ip6table_security iptable_nat nf_nat iptable_mangle iptable_raw iptable_security nf_conntrack nf_defrag_ipv6 nf_defrag_ipv4 ip_set nfnetlink ebtable_filter ebtables ip6table_filter ip6_tables rfkill scsi_transport_iscsi iptable_filter sunrpc vfat fat joydev psmouse txgbe ngbe sch_fq_codel ip_tables phytium_uart i2c_phytium_pci i2c_phytium_core serio_raw 8250_pci i2c_smbus gpio_phytium_pci phytium_ps2 phytium_dc_drm rtc_ds1307 dm_mirror dm_region_hash dm_log ttm
+[  128.085953] CPU: 0 PID: 5 Comm: kworker/0:0 Kdump: loaded Tainted: G    B   W  OE     4.19.90-52.23.rt02.v2207.gfb08.ky10.aarch64 #1
+[  128.085954] Source Version: 06c16932f5321c5a7456ccad774ee1dc1525f3b1
+[  128.085954] Hardware name: Phytium FT-2000+/64/FT-2000+/64, BIOS V1006 May 16 2025
+[  128.085957] Workqueue: events work_for_cpu_fn
+[  128.085958] Call trace:
+[  128.085959]  dump_backtrace+0x0/0x178
+[  128.085960]  show_stack+0x24/0x30
+[  128.085961]  dump_stack+0xb8/0x110
+[  128.085963]  bad_page+0xf0/0x150
+[  128.085965]  free_pages_check_bad+0x84/0xa0
+[  128.085966]  __free_pages_ok+0x44c/0x498
+[  128.085968]  __free_pages+0x100/0x118
+[  128.085969]  free_pages.part.4+0x34/0x40
+[  128.085971]  free_pages+0x2c/0x38
+[  128.085972]  dma_direct_free_pages+0x78/0x88
+[  128.085973]  __dma_free+0xa8/0xc0
+[  128.085976]  pci_msi_probe+0x7d4/0xad0 [ly_p2s_driver]
+[  128.085978]  local_pci_probe+0x44/0xa8
+[  128.085979]  work_for_cpu_fn+0x20/0x30
+[  128.085980]  process_one_work+0x1f4/0x500
+[  128.085982]  worker_thread+0x23c/0x480
+[  128.085983]  kthread+0x134/0x138
+[  128.085984]  ret_from_fork+0x10/0x18
+[  128.085985] BUG: Bad page state in process kworker/0:0  pfn:802030
+[  128.085989] page:ffff7fe020080c00 count:2 mapcount:0 mapping:ffff820004b69660 index:0x1
+[  128.085992] flags: 0x1ffffc000021028(uptodate|lru|private|reclaim)
+[  128.085996] raw: 01ffffc000021028 ffff7fe020080bc8 ffff7fe020080c48 ffff820004b69660
+[  128.085999] raw: 0000000000000001 ffff80800de61600 00000002ffffffff ffff82000391b080
+[  128.086002] page dumped because: page still charged to cgroup
+[  128.086004] page->mem_cgroup:ffff82000391b080
+[  128.086007] bad because of flags: 0x1020(lru|private)
+[  128.086009] Modules linked in: ly_p2s_driver(OE+) fuse xt_CHECKSUM xt_MASQUERADE tun bridge stp llc ip6t_rpfilter ip6t_REJECT nf_reject_ipv6 ipt_REJECT nf_reject_ipv4 xt_conntrack ebtable_nat ebtable_broute ip6table_nat ip6table_mangle ip6table_raw ip6table_security iptable_nat nf_nat iptable_mangle iptable_raw iptable_security nf_conntrack nf_defrag_ipv6 nf_defrag_ipv4 ip_set nfnetlink ebtable_filter ebtables ip6table_filter ip6_tables rfkill scsi_transport_iscsi iptable_filter sunrpc vfat fat joydev psmouse txgbe ngbe sch_fq_codel ip_tables phytium_uart i2c_phytium_pci i2c_phytium_core serio_raw 8250_pci i2c_smbus gpio_phytium_pci phytium_ps2 phytium_dc_drm rtc_ds1307 dm_mirror dm_region_hash dm_log ttm
+[  128.086034] CPU: 0 PID: 5 Comm: kworker/0:0 Kdump: loaded Tainted: G    B   W  OE     4.19.90-52.23.rt02.v2207.gfb08.ky10.aarch64 #1
+[  128.086034] Source Version: 06c16932f5321c5a7456ccad774ee1dc1525f3b1
+[  128.086035] Hardware name: Phytium FT-2000+/64/FT-2000+/64, BIOS V1006 May 16 2025
+[  128.086037] Workqueue: events work_for_cpu_fn
+[  128.086038] Call trace:
+[  128.086039]  dump_backtrace+0x0/0x178
+[  128.086041]  show_stack+0x24/0x30
+[  128.086042]  dump_stack+0xb8/0x110
+[  128.086043]  bad_page+0xf0/0x150
+[  128.086045]  free_pages_check_bad+0x84/0xa0
+[  128.086046]  __free_pages_ok+0x44c/0x498
+[  128.086048]  __free_pages+0x100/0x118
+[  128.086050]  free_pages.part.4+0x34/0x40
+[  128.086051]  free_pages+0x2c/0x38
+[  128.086052]  dma_direct_free_pages+0x78/0x88
+[  128.086054]  __dma_free+0xa8/0xc0
+[  128.086056]  pci_msi_probe+0x7d4/0xad0 [ly_p2s_driver]
+[  128.086058]  local_pci_probe+0x44/0xa8
+[  128.086059]  work_for_cpu_fn+0x20/0x30
+[  128.086061]  process_one_work+0x1f4/0x500
+[  128.086062]  worker_thread+0x23c/0x480
+[  128.086063]  kthread+0x134/0x138
+[  128.086065]  ret_from_fork+0x10/0x18
+[  128.086066] BUG: Bad page state in process kworker/0:0  pfn:802031
+[  128.086069] page:ffff7fe020080c40 count:2 mapcount:0 mapping:ffff820004b69660 index:0x2
+[  128.086072] flags: 0x1ffffc000001028(uptodate|lru|private)
+[  128.086076] raw: 01ffffc000001028 ffff7fe020080c08 ffff7fe020080c88 ffff820004b69660
+[  128.086079] raw: 0000000000000002 ffff80800de61800 00000002ffffffff ffff82000391b080
+[  128.086082] page dumped because: page still charged to cgroup
+[  128.086084] page->mem_cgroup:ffff82000391b080
+[  128.086087] bad because of flags: 0x1020(lru|private)
+[  128.086089] Modules linked in: ly_p2s_driver(OE+) fuse xt_CHECKSUM xt_MASQUERADE tun bridge stp llc ip6t_rpfilter ip6t_REJECT nf_reject_ipv6 ipt_REJECT nf_reject_ipv4 xt_conntrack ebtable_nat ebtable_broute ip6table_nat ip6table_mangle ip6table_raw ip6table_security iptable_nat nf_nat iptable_mangle iptable_raw iptable_security nf_conntrack nf_defrag_ipv6 nf_defrag_ipv4 ip_set nfnetlink ebtable_filter ebtables ip6table_filter ip6_tables rfkill scsi_transport_iscsi iptable_filter sunrpc vfat fat joydev psmouse txgbe ngbe sch_fq_codel ip_tables phytium_uart i2c_phytium_pci i2c_phytium_core serio_raw 8250_pci i2c_smbus gpio_phytium_pci phytium_ps2 phytium_dc_drm rtc_ds1307 dm_mirror dm_region_hash dm_log ttm
+[  128.086114] CPU: 0 PID: 5 Comm: kworker/0:0 Kdump: loaded Tainted: G    B   W  OE     4.19.90-52.23.rt02.v2207.gfb08.ky10.aarch64 #1
+[  128.086114] Source Version: 06c16932f5321c5a7456ccad774ee1dc1525f3b1
+[  128.086115] Hardware name: Phytium FT-2000+/64/FT-2000+/64, BIOS V1006 May 16 2025
+[  128.086117] Workqueue: events work_for_cpu_fn
+[  128.086118] Call trace:
+[  128.086119]  dump_backtrace+0x0/0x178
+[  128.086121]  show_stack+0x24/0x30
+[  128.086122]  dump_stack+0xb8/0x110
+[  128.086123]  bad_page+0xf0/0x150
+[  128.086125]  free_pages_check_bad+0x84/0xa0
+[  128.086126]  __free_pages_ok+0x44c/0x498
+[  128.086128]  __free_pages+0x100/0x118
+[  128.086129]  free_pages.part.4+0x34/0x40
+[  128.086131]  free_pages+0x2c/0x38
+[  128.086132]  dma_direct_free_pages+0x78/0x88
+[  128.086134]  __dma_free+0xa8/0xc0
+[  128.086136]  pci_msi_probe+0x7d4/0xad0 [ly_p2s_driver]
+[  128.086138]  local_pci_probe+0x44/0xa8
+[  128.086139]  work_for_cpu_fn+0x20/0x30
+[  128.086140]  process_one_work+0x1f4/0x500
+[  128.086142]  worker_thread+0x23c/0x480
+[  128.086143]  kthread+0x134/0x138
+[  128.086144]  ret_from_fork+0x10/0x18
+[  128.086145] BUG: Bad page state in process kworker/0:0  pfn:802032
+[  128.086149] page:ffff7fe020080c80 count:2 mapcount:0 mapping:ffff820004f1b7a0 index:0x0
+[  128.086152] flags: 0x1ffffc00000102c(referenced|uptodate|lru|private)
+[  128.086156] raw: 01ffffc00000102c ffff7fe020080c48 ffff7fe020080cc8 ffff820004f1b7a0
+[  128.086159] raw: 0000000000000000 ffff80800de6ab80 00000002ffffffff ffff82000391b080
+[  128.086162] page dumped because: page still charged to cgroup
+[  128.086164] page->mem_cgroup:ffff82000391b080
+[  128.086167] bad because of flags: 0x1020(lru|private)
+[  128.086169] Modules linked in: ly_p2s_driver(OE+) fuse xt_CHECKSUM xt_MASQUERADE tun bridge stp llc ip6t_rpfilter ip6t_REJECT nf_reject_ipv6 ipt_REJECT nf_reject_ipv4 xt_conntrack ebtable_nat ebtable_broute ip6table_nat ip6table_mangle ip6table_raw ip6table_security iptable_nat nf_nat iptable_mangle iptable_raw iptable_security nf_conntrack nf_defrag_ipv6 nf_defrag_ipv4 ip_set nfnetlink ebtable_filter ebtables ip6table_filter ip6_tables rfkill scsi_transport_iscsi iptable_filter sunrpc vfat fat joydev psmouse txgbe ngbe sch_fq_codel ip_tables phytium_uart i2c_phytium_pci i2c_phytium_core serio_raw 8250_pci i2c_smbus gpio_phytium_pci phytium_ps2 phytium_dc_drm rtc_ds1307 dm_mirror dm_region_hash dm_log ttm
+[  128.086193] CPU: 0 PID: 5 Comm: kworker/0:0 Kdump: loaded Tainted: G    B   W  OE     4.19.90-52.23.rt02.v2207.gfb08.ky10.aarch64 #1
+[  128.086194] Source Version: 06c16932f5321c5a7456ccad774ee1dc1525f3b1
+[  128.086194] Hardware name: Phytium FT-2000+/64/FT-2000+/64, BIOS V1006 May 16 2025
+[  128.086197] Workqueue: events work_for_cpu_fn
+[  128.086198] Call trace:
+[  128.086199]  dump_backtrace+0x0/0x178
+[  128.086200]  show_stack+0x24/0x30
+[  128.086201]  dump_stack+0xb8/0x110
+[  128.086203]  bad_page+0xf0/0x150
+[  128.086204]  free_pages_check_bad+0x84/0xa0
+[  128.086206]  __free_pages_ok+0x44c/0x498
+[  128.086208]  __free_pages+0x100/0x118
+[  128.086209]  free_pages.part.4+0x34/0x40
+[  128.086211]  free_pages+0x2c/0x38
+[  128.086212]  dma_direct_free_pages+0x78/0x88
+[  128.086213]  __dma_free+0xa8/0xc0
+[  128.086216]  pci_msi_probe+0x7d4/0xad0 [ly_p2s_driver]
+[  128.086217]  local_pci_probe+0x44/0xa8
+[  128.086219]  work_for_cpu_fn+0x20/0x30
+[  128.086220]  process_one_work+0x1f4/0x500
+[  128.086222]  worker_thread+0x23c/0x480
+[  128.086223]  kthread+0x134/0x138
+[  128.086224]  ret_from_fork+0x10/0x18
+[  128.086225] BUG: Bad page state in process kworker/0:0  pfn:802033
+[  128.086229] page:ffff7fe020080cc0 count:2 mapcount:0 mapping:ffff820004f1b7a0 index:0x1
+[  128.086232] flags: 0x1ffffc000021028(uptodate|lru|private|reclaim)
+[  128.086236] raw: 01ffffc000021028 ffff7fe020080c88 ffff7fe020080d08 ffff820004f1b7a0
+[  128.086239] raw: 0000000000000001 ffff80800de66280 00000002ffffffff ffff82000391b080
+[  128.086242] page dumped because: page still charged to cgroup
+[  128.086244] page->mem_cgroup:ffff82000391b080
+[  128.086247] bad because of flags: 0x1020(lru|private)
+[  128.086249] Modules linked in: ly_p2s_driver(OE+) fuse xt_CHECKSUM xt_MASQUERADE tun bridge stp llc ip6t_rpfilter ip6t_REJECT nf_reject_ipv6 ipt_REJECT nf_reject_ipv4 xt_conntrack ebtable_nat ebtable_broute ip6table_nat ip6table_mangle ip6table_raw ip6table_security iptable_nat nf_nat iptable_mangle iptable_raw iptable_security nf_conntrack nf_defrag_ipv6 nf_defrag_ipv4 ip_set nfnetlink ebtable_filter ebtables ip6table_filter ip6_tables rfkill scsi_transport_iscsi iptable_filter sunrpc vfat fat joydev psmouse txgbe ngbe sch_fq_codel ip_tables phytium_uart i2c_phytium_pci i2c_phytium_core serio_raw 8250_pci i2c_smbus gpio_phytium_pci phytium_ps2 phytium_dc_drm rtc_ds1307 dm_mirror dm_region_hash dm_log ttm
+[  128.086273] CPU: 0 PID: 5 Comm: kworker/0:0 Kdump: loaded Tainted: G    B   W  OE     4.19.90-52.23.rt02.v2207.gfb08.ky10.aarch64 #1
+[  128.086274] Source Version: 06c16932f5321c5a7456ccad774ee1dc1525f3b1
+[  128.086275] Hardware name: Phytium FT-2000+/64/FT-2000+/64, BIOS V1006 May 16 2025
+[  128.086277] Workqueue: events work_for_cpu_fn
+[  128.086278] Call trace:
+[  128.086280]  dump_backtrace+0x0/0x178
+[  128.086281]  show_stack+0x24/0x30
+[  128.086282]  dump_stack+0xb8/0x110
+[  128.086283]  bad_page+0xf0/0x150
+[  128.086285]  free_pages_check_bad+0x84/0xa0
+[  128.086286]  __free_pages_ok+0x44c/0x498
+[  128.086288]  __free_pages+0x100/0x118
+[  128.086289]  free_pages.part.4+0x34/0x40
+[  128.086291]  free_pages+0x2c/0x38
+[  128.086292]  dma_direct_free_pages+0x78/0x88
+[  128.086293]  __dma_free+0xa8/0xc0
+[  128.086296]  pci_msi_probe+0x7d4/0xad0 [ly_p2s_driver]
+[  128.086297]  local_pci_probe+0x44/0xa8
+[  128.086299]  work_for_cpu_fn+0x20/0x30
+[  128.086300]  process_one_work+0x1f4/0x500
+[  128.086302]  worker_thread+0x23c/0x480
+[  128.086303]  kthread+0x134/0x138
+[  128.086304]  ret_from_fork+0x10/0x18
+[  128.086305] BUG: Bad page state in process kworker/0:0  pfn:802034
+[  128.086308] page:ffff7fe020080d00 count:2 mapcount:0 mapping:ffff80800ad9f560 index:0x0
+[  128.086312] flags: 0x1ffffc00000102c(referenced|uptodate|lru|private)
+[  128.086315] raw: 01ffffc00000102c ffff7fe020080cc8 ffff7fe020080d48 ffff80800ad9f560
+[  128.086319] raw: 0000000000000000 ffff80800de66980 00000002ffffffff ffff82000391b080
+[  128.086321] page dumped because: page still charged to cgroup
+[  128.086324] page->mem_cgroup:ffff82000391b080
+[  128.086327] bad because of flags: 0x1020(lru|private)
+[  128.086329] Modules linked in: ly_p2s_driver(OE+) fuse xt_CHECKSUM xt_MASQUERADE tun bridge stp llc ip6t_rpfilter ip6t_REJECT nf_reject_ipv6 ipt_REJECT nf_reject_ipv4 xt_conntrack ebtable_nat ebtable_broute ip6table_nat ip6table_mangle ip6table_raw ip6table_security iptable_nat nf_nat iptable_mangle iptable_raw iptable_security nf_conntrack nf_defrag_ipv6 nf_defrag_ipv4 ip_set nfnetlink ebtable_filter ebtables ip6table_filter ip6_tables rfkill scsi_transport_iscsi iptable_filter sunrpc vfat fat joydev psmouse txgbe ngbe sch_fq_codel ip_tables phytium_uart i2c_phytium_pci i2c_phytium_core serio_raw 8250_pci i2c_smbus gpio_phytium_pci phytium_ps2 phytium_dc_drm rtc_ds1307 dm_mirror dm_region_hash dm_log ttm
+[  128.086353] CPU: 0 PID: 5 Comm: kworker/0:0 Kdump: loaded Tainted: G    B   W  OE     4.19.90-52.23.rt02.v2207.gfb08.ky10.aarch64 #1
+[  128.086354] Source Version: 06c16932f5321c5a7456ccad774ee1dc1525f3b1
+[  128.086354] Hardware name: Phytium FT-2000+/64/FT-2000+/64, BIOS V1006 May 16 2025
+[  128.086357] Workqueue: events work_for_cpu_fn
+[  128.086358] Call trace:
+[  128.086359]  dump_backtrace+0x0/0x178
+[  128.086360]  show_stack+0x24/0x30
+[  128.086361]  dump_stack+0xb8/0x110
+[  128.086363]  bad_page+0xf0/0x150
+[  128.086364]  free_pages_check_bad+0x84/0xa0
+[  128.086366]  __free_pages_ok+0x44c/0x498
+[  128.086367]  __free_pages+0x100/0x118
+[  128.086369]  free_pages.part.4+0x34/0x40
+[  128.086371]  free_pages+0x2c/0x38
+[  128.086372]  dma_direct_free_pages+0x78/0x88
+[  128.086373]  __dma_free+0xa8/0xc0
+[  128.086376]  pci_msi_probe+0x7d4/0xad0 [ly_p2s_driver]
+[  128.086377]  local_pci_probe+0x44/0xa8
+[  128.086379]  work_for_cpu_fn+0x20/0x30
+[  128.086380]  process_one_work+0x1f4/0x500
+[  128.086382]  worker_thread+0x23c/0x480
+[  128.086383]  kthread+0x134/0x138
+[  128.086384]  ret_from_fork+0x10/0x18
+[  128.086385] BUG: Bad page state in process kworker/0:0  pfn:802035
+[  128.086388] page:ffff7fe020080d40 count:2 mapcount:0 mapping:ffff80800ad9f560 index:0x1
+[  128.086392] flags: 0x1ffffc000021028(uptodate|lru|private|reclaim)
+[  128.086395] raw: 01ffffc000021028 ffff7fe020080d08 ffff7fe020080d88 ffff80800ad9f560
+[  128.086399] raw: 0000000000000001 ffff80800de6ab00 00000002ffffffff ffff82000391b080
+[  128.086401] page dumped because: page still charged to cgroup
+[  128.086404] page->mem_cgroup:ffff82000391b080
+[  128.086406] bad because of flags: 0x1020(lru|private)
+[  128.086409] Modules linked in: ly_p2s_driver(OE+) fuse xt_CHECKSUM xt_MASQUERADE tun bridge stp llc ip6t_rpfilter ip6t_REJECT nf_reject_ipv6 ipt_REJECT nf_reject_ipv4 xt_conntrack ebtable_nat ebtable_broute ip6table_nat ip6table_mangle ip6table_raw ip6table_security iptable_nat nf_nat iptable_mangle iptable_raw iptable_security nf_conntrack nf_defrag_ipv6 nf_defrag_ipv4 ip_set nfnetlink ebtable_filter ebtables ip6table_filter ip6_tables rfkill scsi_transport_iscsi iptable_filter sunrpc vfat fat joydev psmouse txgbe ngbe sch_fq_codel ip_tables phytium_uart i2c_phytium_pci i2c_phytium_core serio_raw 8250_pci i2c_smbus gpio_phytium_pci phytium_ps2 phytium_dc_drm rtc_ds1307 dm_mirror dm_region_hash dm_log ttm
+[  128.086433] CPU: 0 PID: 5 Comm: kworker/0:0 Kdump: loaded Tainted: G    B   W  OE     4.19.90-52.23.rt02.v2207.gfb08.ky10.aarch64 #1
+[  128.086433] Source Version: 06c16932f5321c5a7456ccad774ee1dc1525f3b1
+[  128.086434] Hardware name: Phytium FT-2000+/64/FT-2000+/64, BIOS V1006 May 16 2025
+[  128.086437] Workqueue: events work_for_cpu_fn
+[  128.086437] Call trace:
+[  128.086439]  dump_backtrace+0x0/0x178
+[  128.086440]  show_stack+0x24/0x30
+[  128.086441]  dump_stack+0xb8/0x110
+[  128.086442]  bad_page+0xf0/0x150
+[  128.086444]  free_pages_check_bad+0x84/0xa0
+[  128.086445]  __free_pages_ok+0x44c/0x498
+[  128.086447]  __free_pages+0x100/0x118
+[  128.086448]  free_pages.part.4+0x34/0x40
+[  128.086450]  free_pages+0x2c/0x38
+[  128.086451]  dma_direct_free_pages+0x78/0x88
+[  128.086453]  __dma_free+0xa8/0xc0
+[  128.086455]  pci_msi_probe+0x7d4/0xad0 [ly_p2s_driver]
+[  128.086457]  local_pci_probe+0x44/0xa8
+[  128.086458]  work_for_cpu_fn+0x20/0x30
+[  128.086460]  process_one_work+0x1f4/0x500
+[  128.086461]  worker_thread+0x23c/0x480
+[  128.086462]  kthread+0x134/0x138
+[  128.086464]  ret_from_fork+0x10/0x18
+[  128.086464] BUG: Bad page state in process kworker/0:0  pfn:802036
+[  128.086468] page:ffff7fe020080d80 count:2 mapcount:0 mapping:ffff82000416a4a0 index:0x0
+[  128.086472] flags: 0x1ffffc00000102c(referenced|uptodate|lru|private)
+[  128.086475] raw: 01ffffc00000102c ffff7fe020080d48 ffff7fe020080dc8 ffff82000416a4a0
+[  128.086479] raw: 0000000000000000 ffff80800de65a80 00000002ffffffff ffff82000391b080
+[  128.086481] page dumped because: page still charged to cgroup
+[  128.086484] page->mem_cgroup:ffff82000391b080
+[  128.086487] bad because of flags: 0x1020(lru|private)
+[  128.086489] Modules linked in: ly_p2s_driver(OE+) fuse xt_CHECKSUM xt_MASQUERADE tun bridge stp llc ip6t_rpfilter ip6t_REJECT nf_reject_ipv6 ipt_REJECT nf_reject_ipv4 xt_conntrack ebtable_nat ebtable_broute ip6table_nat ip6table_mangle ip6table_raw ip6table_security iptable_nat nf_nat iptable_mangle iptable_raw iptable_security nf_conntrack nf_defrag_ipv6 nf_defrag_ipv4 ip_set nfnetlink ebtable_filter ebtables ip6table_filter ip6_tables rfkill scsi_transport_iscsi iptable_filter sunrpc vfat fat joydev psmouse txgbe ngbe sch_fq_codel ip_tables phytium_uart i2c_phytium_pci i2c_phytium_core serio_raw 8250_pci i2c_smbus gpio_phytium_pci phytium_ps2 phytium_dc_drm rtc_ds1307 dm_mirror dm_region_hash dm_log ttm
+[  128.086513] CPU: 0 PID: 5 Comm: kworker/0:0 Kdump: loaded Tainted: G    B   W  OE     4.19.90-52.23.rt02.v2207.gfb08.ky10.aarch64 #1
+[  128.086514] Source Version: 06c16932f5321c5a7456ccad774ee1dc1525f3b1
+[  128.086515] Hardware name: Phytium FT-2000+/64/FT-2000+/64, BIOS V1006 May 16 2025
+[  128.086517] Workqueue: events work_for_cpu_fn
+[  128.086518] Call trace:
+[  128.086519]  dump_backtrace+0x0/0x178
+[  128.086520]  show_stack+0x24/0x30
+[  128.086522]  dump_stack+0xb8/0x110
+[  128.086523]  bad_page+0xf0/0x150
+[  128.086525]  free_pages_check_bad+0x84/0xa0
+[  128.086526]  __free_pages_ok+0x44c/0x498
+[  128.086528]  __free_pages+0x100/0x118
+[  128.086529]  free_pages.part.4+0x34/0x40
+[  128.086531]  free_pages+0x2c/0x38
+[  128.086532]  dma_direct_free_pages+0x78/0x88
+[  128.086533]  __dma_free+0xa8/0xc0
+[  128.086536]  pci_msi_probe+0x7d4/0xad0 [ly_p2s_driver]
+[  128.086537]  local_pci_probe+0x44/0xa8
+[  128.086539]  work_for_cpu_fn+0x20/0x30
+[  128.086540]  process_one_work+0x1f4/0x500
+[  128.086542]  worker_thread+0x23c/0x480
+[  128.086543]  kthread+0x134/0x138
+[  128.086544]  ret_from_fork+0x10/0x18
+[  128.086545] BUG: Bad page state in process kworker/0:0  pfn:802037
+[  128.086549] page:ffff7fe020080dc0 count:2 mapcount:0 mapping:ffff82000416a4a0 index:0x1
+[  128.086552] flags: 0x1ffffc000021028(uptodate|lru|private|reclaim)
+[  128.086556] raw: 01ffffc000021028 ffff7fe020080d88 ffff7fe020080e08 ffff82000416a4a0
+[  128.086559] raw: 0000000000000001 ffff80800de65180 00000002ffffffff ffff82000391b080
+[  128.086562] page dumped because: page still charged to cgroup
+[  128.086564] page->mem_cgroup:ffff82000391b080
+[  128.086567] bad because of flags: 0x1020(lru|private)
+[  128.086569] Modules linked in: ly_p2s_driver(OE+) fuse xt_CHECKSUM xt_MASQUERADE tun bridge stp llc ip6t_rpfilter ip6t_REJECT nf_reject_ipv6 ipt_REJECT nf_reject_ipv4 xt_conntrack ebtable_nat ebtable_broute ip6table_nat ip6table_mangle ip6table_raw ip6table_security iptable_nat nf_nat iptable_mangle iptable_raw iptable_security nf_conntrack nf_defrag_ipv6 nf_defrag_ipv4 ip_set nfnetlink ebtable_filter ebtables ip6table_filter ip6_tables rfkill scsi_transport_iscsi iptable_filter sunrpc vfat fat joydev psmouse txgbe ngbe sch_fq_codel ip_tables phytium_uart i2c_phytium_pci i2c_phytium_core serio_raw 8250_pci i2c_smbus gpio_phytium_pci phytium_ps2 phytium_dc_drm rtc_ds1307 dm_mirror dm_region_hash dm_log ttm
+[  128.086593] CPU: 0 PID: 5 Comm: kworker/0:0 Kdump: loaded Tainted: G    B   W  OE     4.19.90-52.23.rt02.v2207.gfb08.ky10.aarch64 #1
+[  128.086594] Source Version: 06c16932f5321c5a7456ccad774ee1dc1525f3b1
+[  128.086595] Hardware name: Phytium FT-2000+/64/FT-2000+/64, BIOS V1006 May 16 2025
+[  128.086597] Workqueue: events work_for_cpu_fn
+[  128.086598] Call trace:
+[  128.086599]  dump_backtrace+0x0/0x178
+[  128.086600]  show_stack+0x24/0x30
+[  128.086601]  dump_stack+0xb8/0x110
+[  128.086603]  bad_page+0xf0/0x150
+[  128.086605]  free_pages_check_bad+0x84/0xa0
+[  128.086606]  __free_pages_ok+0x44c/0x498
+[  128.086608]  __free_pages+0x100/0x118
+[  128.086609]  free_pages.part.4+0x34/0x40
+[  128.086611]  free_pages+0x2c/0x38
+[  128.086612]  dma_direct_free_pages+0x78/0x88
+[  128.086613]  __dma_free+0xa8/0xc0
+[  128.086616]  pci_msi_probe+0x7d4/0xad0 [ly_p2s_driver]
+[  128.086617]  local_pci_probe+0x44/0xa8
+[  128.086619]  work_for_cpu_fn+0x20/0x30
+[  128.086620]  process_one_work+0x1f4/0x500
+[  128.086622]  worker_thread+0x23c/0x480
+[  128.086623]  kthread+0x134/0x138
+[  128.086624]  ret_from_fork+0x10/0x18
+[  128.086625] BUG: Bad page state in process kworker/0:0  pfn:802038
+[  128.086629] page:ffff7fe020080e00 count:2 mapcount:0 mapping:ffff820004b6d8e0 index:0x0
+[  128.086632] flags: 0x1ffffc00000102c(referenced|uptodate|lru|private)
+[  128.086635] raw: 01ffffc00000102c ffff7fe020080dc8 ffff7fe020080e48 ffff820004b6d8e0
+[  128.086639] raw: 0000000000000000 ffff80800de67580 00000002ffffffff ffff82000391b080
+[  128.086641] page dumped because: page still charged to cgroup
+[  128.086644] page->mem_cgroup:ffff82000391b080
+[  128.086647] bad because of flags: 0x1020(lru|private)
+[  128.086649] Modules linked in: ly_p2s_driver(OE+) fuse xt_CHECKSUM xt_MASQUERADE tun bridge stp llc ip6t_rpfilter ip6t_REJECT nf_reject_ipv6 ipt_REJECT nf_reject_ipv4 xt_conntrack ebtable_nat ebtable_broute ip6table_nat ip6table_mangle ip6table_raw ip6table_security iptable_nat nf_nat iptable_mangle iptable_raw iptable_security nf_conntrack nf_defrag_ipv6 nf_defrag_ipv4 ip_set nfnetlink ebtable_filter ebtables ip6table_filter ip6_tables rfkill scsi_transport_iscsi iptable_filter sunrpc vfat fat joydev psmouse txgbe ngbe sch_fq_codel ip_tables phytium_uart i2c_phytium_pci i2c_phytium_core serio_raw 8250_pci i2c_smbus gpio_phytium_pci phytium_ps2 phytium_dc_drm rtc_ds1307 dm_mirror dm_region_hash dm_log ttm
+[  128.086673] CPU: 0 PID: 5 Comm: kworker/0:0 Kdump: loaded Tainted: G    B   W  OE     4.19.90-52.23.rt02.v2207.gfb08.ky10.aarch64 #1
+[  128.086674] Source Version: 06c16932f5321c5a7456ccad774ee1dc1525f3b1
+[  128.086674] Hardware name: Phytium FT-2000+/64/FT-2000+/64, BIOS V1006 May 16 2025
+[  128.086677] Workqueue: events work_for_cpu_fn
+[  128.086678] Call trace:
+[  128.086679]  dump_backtrace+0x0/0x178
+[  128.086680]  show_stack+0x24/0x30
+[  128.086681]  dump_stack+0xb8/0x110
+[  128.086683]  bad_page+0xf0/0x150
+[  128.086684]  free_pages_check_bad+0x84/0xa0
+[  128.086686]  __free_pages_ok+0x44c/0x498
+[  128.086687]  __free_pages+0x100/0x118
+[  128.086689]  free_pages.part.4+0x34/0x40
+[  128.086690]  free_pages+0x2c/0x38
+[  128.086692]  dma_direct_free_pages+0x78/0x88
+[  128.086693]  __dma_free+0xa8/0xc0
+[  128.086696]  pci_msi_probe+0x7d4/0xad0 [ly_p2s_driver]
+[  128.086697]  local_pci_probe+0x44/0xa8
+[  128.086698]  work_for_cpu_fn+0x20/0x30
+[  128.086700]  process_one_work+0x1f4/0x500
+[  128.086701]  worker_thread+0x23c/0x480
+[  128.086702]  kthread+0x134/0x138
+[  128.086704]  ret_from_fork+0x10/0x18
+[  128.086705] BUG: Bad page state in process kworker/0:0  pfn:802039
+[  128.086708] page:ffff7fe020080e40 count:2 mapcount:0 mapping:ffff820004b6d8e0 index:0x1
+[  128.086711] flags: 0x1ffffc000021028(uptodate|lru|private|reclaim)
+[  128.086715] raw: 01ffffc000021028 ffff7fe020080e08 ffff7fe020080e88 ffff820004b6d8e0
+[  128.086718] raw: 0000000000000001 ffff80800de62280 00000002ffffffff ffff82000391b080
+[  128.086721] page dumped because: page still charged to cgroup
+[  128.086723] page->mem_cgroup:ffff82000391b080
+[  128.086726] bad because of flags: 0x1020(lru|private)
+[  128.086728] Modules linked in: ly_p2s_driver(OE+) fuse xt_CHECKSUM xt_MASQUERADE tun bridge stp llc ip6t_rpfilter ip6t_REJECT nf_reject_ipv6 ipt_REJECT nf_reject_ipv4 xt_conntrack ebtable_nat ebtable_broute ip6table_nat ip6table_mangle ip6table_raw ip6table_security iptable_nat nf_nat iptable_mangle iptable_raw iptable_security nf_conntrack nf_defrag_ipv6 nf_defrag_ipv4 ip_set nfnetlink ebtable_filter ebtables ip6table_filter ip6_tables rfkill scsi_transport_iscsi iptable_filter sunrpc vfat fat joydev psmouse txgbe ngbe sch_fq_codel ip_tables phytium_uart i2c_phytium_pci i2c_phytium_core serio_raw 8250_pci i2c_smbus gpio_phytium_pci phytium_ps2 phytium_dc_drm rtc_ds1307 dm_mirror dm_region_hash dm_log ttm
+[  128.086753] CPU: 0 PID: 5 Comm: kworker/0:0 Kdump: loaded Tainted: G    B   W  OE     4.19.90-52.23.rt02.v2207.gfb08.ky10.aarch64 #1
+[  128.086753] Source Version: 06c16932f5321c5a7456ccad774ee1dc1525f3b1
+[  128.086754] Hardware name: Phytium FT-2000+/64/FT-2000+/64, BIOS V1006 May 16 2025
+[  128.086757] Workqueue: events work_for_cpu_fn
+[  128.086757] Call trace:
+[  128.086758]  dump_backtrace+0x0/0x178
+[  128.086760]  show_stack+0x24/0x30
+[  128.086761]  dump_stack+0xb8/0x110
+[  128.086762]  bad_page+0xf0/0x150
+[  128.086764]  free_pages_check_bad+0x84/0xa0
+[  128.086765]  __free_pages_ok+0x44c/0x498
+[  128.086767]  __free_pages+0x100/0x118
+[  128.086768]  free_pages.part.4+0x34/0x40
+[  128.086770]  free_pages+0x2c/0x38
+[  128.086771]  dma_direct_free_pages+0x78/0x88
+[  128.086772]  __dma_free+0xa8/0xc0
+[  128.086775]  pci_msi_probe+0x7d4/0xad0 [ly_p2s_driver]
+[  128.086776]  local_pci_probe+0x44/0xa8
+[  128.086778]  work_for_cpu_fn+0x20/0x30
+[  128.086779]  process_one_work+0x1f4/0x500
+[  128.086781]  worker_thread+0x23c/0x480
+[  128.086782]  kthread+0x134/0x138
+[  128.086783]  ret_from_fork+0x10/0x18
+[  128.086784] BUG: Bad page state in process kworker/0:0  pfn:80203a
+[  128.086788] page:ffff7fe020080e80 count:2 mapcount:0 mapping:ffff8200040ecf60 index:0x0
+[  128.086791] flags: 0x1ffffc00000102c(referenced|uptodate|lru|private)
+[  128.086795] raw: 01ffffc00000102c ffff7fe020080e48 ffff7fe020080ec8 ffff8200040ecf60
+[  128.086798] raw: 0000000000000000 ffff80800de69180 00000002ffffffff ffff82000391b080
+[  128.086801] page dumped because: page still charged to cgroup
+[  128.086803] page->mem_cgroup:ffff82000391b080
+[  128.086806] bad because of flags: 0x1020(lru|private)
+[  128.086808] Modules linked in: ly_p2s_driver(OE+) fuse xt_CHECKSUM xt_MASQUERADE tun bridge stp llc ip6t_rpfilter ip6t_REJECT nf_reject_ipv6 ipt_REJECT nf_reject_ipv4 xt_conntrack ebtable_nat ebtable_broute ip6table_nat ip6table_mangle ip6table_raw ip6table_security iptable_nat nf_nat iptable_mangle iptable_raw iptable_security nf_conntrack nf_defrag_ipv6 nf_defrag_ipv4 ip_set nfnetlink ebtable_filter ebtables ip6table_filter ip6_tables rfkill scsi_transport_iscsi iptable_filter sunrpc vfat fat joydev psmouse txgbe ngbe sch_fq_codel ip_tables phytium_uart i2c_phytium_pci i2c_phytium_core serio_raw 8250_pci i2c_smbus gpio_phytium_pci phytium_ps2 phytium_dc_drm rtc_ds1307 dm_mirror dm_region_hash dm_log ttm
+[  128.086832] CPU: 0 PID: 5 Comm: kworker/0:0 Kdump: loaded Tainted: G    B   W  OE     4.19.90-52.23.rt02.v2207.gfb08.ky10.aarch64 #1
+[  128.086833] Source Version: 06c16932f5321c5a7456ccad774ee1dc1525f3b1
+[  128.086834] Hardware name: Phytium FT-2000+/64/FT-2000+/64, BIOS V1006 May 16 2025
+[  128.086836] Workqueue: events work_for_cpu_fn
+[  128.086837] Call trace:
+[  128.086838]  dump_backtrace+0x0/0x178
+[  128.086840]  show_stack+0x24/0x30
+[  128.086841]  dump_stack+0xb8/0x110
+[  128.086842]  bad_page+0xf0/0x150
+[  128.086844]  free_pages_check_bad+0x84/0xa0
+[  128.086845]  __free_pages_ok+0x44c/0x498
+[  128.086847]  __free_pages+0x100/0x118
+[  128.086848]  free_pages.part.4+0x34/0x40
+[  128.086850]  free_pages+0x2c/0x38
+[  128.086851]  dma_direct_free_pages+0x78/0x88
+[  128.086853]  __dma_free+0xa8/0xc0
+[  128.086855]  pci_msi_probe+0x7d4/0xad0 [ly_p2s_driver]
+[  128.086857]  local_pci_probe+0x44/0xa8
+[  128.086858]  work_for_cpu_fn+0x20/0x30
+[  128.086859]  process_one_work+0x1f4/0x500
+[  128.086861]  worker_thread+0x23c/0x480
+[  128.086862]  kthread+0x134/0x138
+[  128.086863]  ret_from_fork+0x10/0x18
+[  128.087509] ------------[ cut here ]------------
+[  128.087513] Trying to vfree() nonexistent vm area (00000000652cfe36)
+[  128.087533] WARNING: CPU: 0 PID: 5 at mm/vmalloc.c:2391 __vunmap+0x54/0x1e0
+[  128.087533] Modules linked in: ly_p2s_driver(OE+) fuse xt_CHECKSUM xt_MASQUERADE tun bridge stp llc ip6t_rpfilter ip6t_REJECT nf_reject_ipv6 ipt_REJECT nf_reject_ipv4 xt_conntrack ebtable_nat ebtable_broute ip6table_nat ip6table_mangle ip6table_raw ip6table_security iptable_nat nf_nat iptable_mangle iptable_raw iptable_security nf_conntrack nf_defrag_ipv6 nf_defrag_ipv4 ip_set nfnetlink ebtable_filter ebtables ip6table_filter ip6_tables rfkill scsi_transport_iscsi iptable_filter sunrpc vfat fat joydev psmouse txgbe ngbe sch_fq_codel ip_tables phytium_uart i2c_phytium_pci i2c_phytium_core serio_raw 8250_pci i2c_smbus gpio_phytium_pci phytium_ps2 phytium_dc_drm rtc_ds1307 dm_mirror dm_region_hash dm_log ttm
+[  128.087561] CPU: 0 PID: 5 Comm: kworker/0:0 Kdump: loaded Tainted: G    B   W  OE     4.19.90-52.23.rt02.v2207.gfb08.ky10.aarch64 #1
+[  128.087562] Source Version: 06c16932f5321c5a7456ccad774ee1dc1525f3b1
+[  128.087562] Hardware name: Phytium FT-2000+/64/FT-2000+/64, BIOS V1006 May 16 2025
+[  128.087566] Workqueue: events work_for_cpu_fn
+[  128.087568] pstate: 40000005 (nZcv daif -PAN -UAO)
+[  128.087570] pc : __vunmap+0x54/0x1e0
+[  128.087571] lr : __vunmap+0x54/0x1e0
+[  128.087572] sp : ffff808005cdfc70
+[  128.087573] x29: ffff808005cdfc70 x28: ffff808006860000 
+[  128.087574] x27: 0000000000000000 x26: 0000000000000000 
+[  128.087576] x25: ffff840003623a20 x24: 0000000000000000 
+[  128.087577] x23: 0000000000000000 x22: 0000000000000000 
+[  128.087578] x21: 0000000000000000 x20: ffff000014000000 
+[  128.087580] x19: ffff000014000000 x18: 0000000000000001 
+[  128.087581] x17: 0000fffd3c33c100 x16: ffff000008375368 
+[  128.087582] x15: ffffffffffffffff x14: ffff000089efcd9f 
+[  128.087583] x13: ffff000009efcdb2 x12: ffff000009a42ae8 
+[  128.087585] x11: 0000000005f5e0ff x10: ffff808005cdf910 
+[  128.087586] x9 : ffff000009a1abb0 x8 : 3630303030303030 
+[  128.087587] x7 : 3028206165726120 x6 : ffff80807fac1880 
+[  128.087589] x5 : 0000000000000001 x4 : 0000000000000006 
+[  128.087590] x3 : ffff80807fac1880 x2 : 0000000000000007 
+[  128.087591] x1 : ffff808005c23000 x0 : 0000000000000038 
+[  128.087592] Call trace:
+[  128.087594]  __vunmap+0x54/0x1e0
+[  128.087596]  vunmap+0x38/0x50
+[  128.087598]  __iounmap+0x3c/0x48
+[  128.087603]  pci_msi_probe+0x324/0xad0 [ly_p2s_driver]
+[  128.087605]  local_pci_probe+0x44/0xa8
+[  128.087606]  work_for_cpu_fn+0x20/0x30
+[  128.087608]  process_one_work+0x1f4/0x500
+[  128.087610]  worker_thread+0x23c/0x480
+[  128.087611]  kthread+0x134/0x138
+[  128.087613]  ret_from_fork+0x10/0x18
+[  128.087614] ---[ end trace 0000000000000003 ]---
+[  128.087615] ------------[ cut here ]------------
+[  128.087617] pcie2srio_driver 0000:03:00.0: disabling already-disabled device
+[  128.087636] WARNING: CPU: 0 PID: 5 at drivers/pci/pci.c:1978 pci_disable_device+0xf0/0x108
+[  128.087637] Modules linked in: ly_p2s_driver(OE+) fuse xt_CHECKSUM xt_MASQUERADE tun bridge stp llc ip6t_rpfilter ip6t_REJECT nf_reject_ipv6 ipt_REJECT nf_reject_ipv4 xt_conntrack ebtable_nat ebtable_broute ip6table_nat ip6table_mangle ip6table_raw ip6table_security iptable_nat nf_nat iptable_mangle iptable_raw iptable_security nf_conntrack nf_defrag_ipv6 nf_defrag_ipv4 ip_set nfnetlink ebtable_filter ebtables ip6table_filter ip6_tables rfkill scsi_transport_iscsi iptable_filter sunrpc vfat fat joydev psmouse txgbe ngbe sch_fq_codel ip_tables phytium_uart i2c_phytium_pci i2c_phytium_core serio_raw 8250_pci i2c_smbus gpio_phytium_pci phytium_ps2 phytium_dc_drm rtc_ds1307 dm_mirror dm_region_hash dm_log ttm
+[  128.087659] CPU: 0 PID: 5 Comm: kworker/0:0 Kdump: loaded Tainted: G    B   W  OE     4.19.90-52.23.rt02.v2207.gfb08.ky10.aarch64 #1
+[  128.087660] Source Version: 06c16932f5321c5a7456ccad774ee1dc1525f3b1
+[  128.087660] Hardware name: Phytium FT-2000+/64/FT-2000+/64, BIOS V1006 May 16 2025
+[  128.087663] Workqueue: events work_for_cpu_fn
+[  128.087665] pstate: 60000005 (nZCv daif -PAN -UAO)
+[  128.087666] pc : pci_disable_device+0xf0/0x108
+[  128.087667] lr : pci_disable_device+0xf0/0x108
+[  128.087668] sp : ffff808005cdfcc0
+[  128.087668] x29: ffff808005cdfcc0 x28: ffff808006860000 
+[  128.087670] x27: 0000000000000000 x26: 0000000000000000 
+[  128.087671] x25: ffff840003623a20 x24: 0000000000000000 
+[  128.087672] x23: 0000000000000000 x22: ffff8400013cd0a8 
+[  128.087674] x21: ffff808014000000 x20: ffff8400013cd0a8 
+[  128.087675] x19: ffff8400013cd000 x18: 0000000000000001 
+[  128.087676] x17: 0000fffd3c33c100 x16: ffff000008375368 
+[  128.087677] x15: ffffffffffffffff x14: 6563697665642064 
+[  128.087679] x13: 656c62617369642d x12: 79646165726c6120 
+[  128.087680] x11: 676e696c62617369 x10: 64203a302e30303a 
+[  128.087681] x9 : 33303a3030303020 x8 : 7265766972645f6f 
+[  128.087682] x7 : 6972733265696370 x6 : ffff000009efc8b8 
+[  128.087684] x5 : 0000000000000000 x4 : 0000000000000000 
+[  128.087685] x3 : 00000000ffffffff x2 : 0000808076610000 
+[  128.087686] x1 : ffff808005c23000 x0 : 0000000000000040 
+[  128.087687] Call trace:
+[  128.087689]  pci_disable_device+0xf0/0x108
+[  128.087691]  pci_msi_probe+0x32c/0xad0 [ly_p2s_driver]
+[  128.087693]  local_pci_probe+0x44/0xa8
+[  128.087694]  work_for_cpu_fn+0x20/0x30
+[  128.087696]  process_one_work+0x1f4/0x500
+[  128.087697]  worker_thread+0x23c/0x480
+[  128.087698]  kthread+0x134/0x138
+[  128.087699]  ret_from_fork+0x10/0x18
+[  128.087700] ---[ end trace 0000000000000004 ]---
+[  128.087702] ------------[ cut here ]------------
+[  128.087704] Trying to vfree() nonexistent vm area (00000000652cfe36)
+[  128.087733] WARNING: CPU: 0 PID: 5 at mm/vmalloc.c:2391 __vunmap+0x54/0x1e0
+[  128.087733] Modules linked in: ly_p2s_driver(OE+) fuse xt_CHECKSUM xt_MASQUERADE tun bridge stp llc ip6t_rpfilter ip6t_REJECT nf_reject_ipv6 ipt_REJECT nf_reject_ipv4 xt_conntrack ebtable_nat ebtable_broute ip6table_nat ip6table_mangle ip6table_raw ip6table_security iptable_nat nf_nat iptable_mangle iptable_raw iptable_security nf_conntrack nf_defrag_ipv6 nf_defrag_ipv4 ip_set nfnetlink ebtable_filter ebtables ip6table_filter ip6_tables rfkill scsi_transport_iscsi iptable_filter sunrpc vfat fat joydev psmouse txgbe ngbe sch_fq_codel ip_tables phytium_uart i2c_phytium_pci i2c_phytium_core serio_raw 8250_pci i2c_smbus gpio_phytium_pci phytium_ps2 phytium_dc_drm rtc_ds1307 dm_mirror dm_region_hash dm_log ttm
+[  128.087755] CPU: 0 PID: 5 Comm: kworker/0:0 Kdump: loaded Tainted: G    B   W  OE     4.19.90-52.23.rt02.v2207.gfb08.ky10.aarch64 #1
+[  128.087756] Source Version: 06c16932f5321c5a7456ccad774ee1dc1525f3b1
+[  128.087756] Hardware name: Phytium FT-2000+/64/FT-2000+/64, BIOS V1006 May 16 2025
+[  128.087759] Workqueue: events work_for_cpu_fn
+[  128.087761] pstate: 40000005 (nZcv daif -PAN -UAO)
+[  128.087762] pc : __vunmap+0x54/0x1e0
+[  128.087764] lr : __vunmap+0x54/0x1e0
+[  128.087764] sp : ffff808005cdfc70
+[  128.087765] x29: ffff808005cdfc70 x28: ffff808006860000 
+[  128.087766] x27: 0000000000000000 x26: 0000000000000000 
+[  128.087768] x25: ffff840003623a20 x24: 0000000000000000 
+[  128.087769] x23: 0000000000000000 x22: 0000000000000000 
+[  128.087770] x21: 0000000000000000 x20: ffff000014000000 
+[  128.087771] x19: ffff000014000000 x18: 0000000000000001 
+[  128.087773] x17: 0000fffd3c33c100 x16: ffff000008375368 
+[  128.087774] x15: ffffffffffffffff x14: ffff000089efcd9f 
+[  128.087775] x13: ffff000009efcdb2 x12: ffff000009a42ae8 
+[  128.087777] x11: 0000000005f5e0ff x10: ffff808005cdf910 
+[  128.087778] x9 : ffff000009a1abb0 x8 : 6663323536303030 
+[  128.087779] x7 : 3030303030282061 x6 : ffff80807fac1880 
+[  128.087780] x5 : 0000000000000001 x4 : 0000000000000006 
+[  128.087782] x3 : ffff80807fac1880 x2 : 0000000000000007 
+[  128.087783] x1 : ffff808005c23000 x0 : 0000000000000038 
+[  128.087784] Call trace:
+[  128.087786]  __vunmap+0x54/0x1e0
+[  128.087787]  vunmap+0x38/0x50
+[  128.087789]  __iounmap+0x3c/0x48
+[  128.087792]  pci_msi_probe+0x340/0xad0 [ly_p2s_driver]
+[  128.087793]  local_pci_probe+0x44/0xa8
+[  128.087794]  work_for_cpu_fn+0x20/0x30
+[  128.087796]  process_one_work+0x1f4/0x500
+[  128.087797]  worker_thread+0x23c/0x480
+[  128.087798]  kthread+0x134/0x138
+[  128.087800]  ret_from_fork+0x10/0x18
+[  128.087801] ---[ end trace 0000000000000005 ]---
+[  128.088124] BUG: Bad page map in process insmod  pte:20008025db0fd3 pmd:400028f0003
+[  128.088132] page:ffff7fe0200976c0 count:19 mapcount:-1 mapping:ffff80800b8b7ea0 index:0x0
+[  128.088137] flags: 0x1ffffc00008140c(referenced|uptodate|arch_1|private|unevictable)
+[  128.088142] raw: 01ffffc00008140c dead000000000100 dead000000000200 ffff80800b8b7ea0
+[  128.088147] raw: 0000000000000000 ffff80800aa83980 00000013fffffffe ffff8080003da080
+[  128.088149] page dumped because: bad pte
+[  128.088152] page->mem_cgroup:ffff8080003da080
+[  128.088156] addr:00000000d1ab5d63 vm_flags:00000075 anon_vma:          (null) mapping:0000000015f84dc9 index:0
+[  128.088166] file:libkysec_log.so.0.0.0 fault:xfs_filemap_fault mmap:xfs_file_mmap readpage:xfs_vm_readpage
+[  128.088171] CPU: 33 PID: 11448 Comm: insmod Kdump: loaded Tainted: G    B   W  OE     4.19.90-52.23.rt02.v2207.gfb08.ky10.aarch64 #1
+[  128.088172] Source Version: 06c16932f5321c5a7456ccad774ee1dc1525f3b1
+[  128.088173] Hardware name: Phytium FT-2000+/64/FT-2000+/64, BIOS V1006 May 16 2025
+[  128.088174] Call trace:
+[  128.088176]  dump_backtrace+0x0/0x178
+[  128.088178]  show_stack+0x24/0x30
+[  128.088180]  dump_stack+0xb8/0x110
+[  128.088183]  print_bad_pte+0x168/0x1f8
+[  128.088185]  zap_pte_range+0x4c0/0x688
+[  128.088186]  unmap_page_range+0x110/0x360
+[  128.088188]  unmap_single_vma+0x94/0xe8
+[  128.088189]  unmap_vmas+0x74/0xe8
+[  128.088191]  exit_mmap+0xa4/0x160
+[  128.088194]  mmput+0x7c/0x140
+[  128.088196]  do_exit+0x300/0xa88
+[  128.088198]  do_group_exit+0x40/0xa8
+[  128.088199]  __wake_up_parent+0x0/0x40
+[  128.088201]  el0_svc_naked+0x44/0x48
+[  128.088222] BUG: Bad page map in process insmod  pte:20008025b40fd3 pmd:400028f0003
+[  128.088225] page:ffff7fe020096d00 count:18 mapcount:-1 mapping:ffff80800b8be260 index:0x0
+[  128.088229] flags: 0x1ffffc00008140c(referenced|uptodate|arch_1|private|unevictable)
+[  128.088233] raw: 01ffffc00008140c dead000000000100 dead000000000200 ffff80800b8be260
+[  128.088237] raw: 0000000000000000 ffff80800bff4480 00000012fffffffe ffff8080003da080
+[  128.088239] page dumped because: bad pte
+[  128.088241] page->mem_cgroup:ffff8080003da080
+[  128.088245] addr:0000000051c73f98 vm_flags:00000075 anon_vma:          (null) mapping:0000000035c76f03 index:0
+[  128.088250] file:libkysec.so.0.0.0 fault:xfs_filemap_fault mmap:xfs_file_mmap readpage:xfs_vm_readpage
+[  128.088254] CPU: 33 PID: 11448 Comm: insmod Kdump: loaded Tainted: G    B   W  OE     4.19.90-52.23.rt02.v2207.gfb08.ky10.aarch64 #1
+[  128.088255] Source Version: 06c16932f5321c5a7456ccad774ee1dc1525f3b1
+[  128.088255] Hardware name: Phytium FT-2000+/64/FT-2000+/64, BIOS V1006 May 16 2025
+[  128.088256] Call trace:
+[  128.088257]  dump_backtrace+0x0/0x178
+[  128.088258]  show_stack+0x24/0x30
+[  128.088260]  dump_stack+0xb8/0x110
+[  128.088261]  print_bad_pte+0x168/0x1f8
+[  128.088263]  zap_pte_range+0x4c0/0x688
+[  128.088265]  unmap_page_range+0x110/0x360
+[  128.088266]  unmap_single_vma+0x94/0xe8
+[  128.088268]  unmap_vmas+0x74/0xe8
+[  128.088269]  exit_mmap+0xa4/0x160
+[  128.088270]  mmput+0x7c/0x140
+[  128.088271]  do_exit+0x300/0xa88
+[  128.088273]  do_group_exit+0x40/0xa8
+[  128.088274]  __wake_up_parent+0x0/0x40
+[  128.088276]  el0_svc_naked+0x44/0x48
+[  131.473785] BUG: Bad page map in process systemd-udevd  pte:e800802a0c0f53 pmd:30021d00003
+[  131.473794] page:ffff7fe0200a8300 count:1 mapcount:-1 mapping:ffff8300032b8e21 index:0xaaac4af3
+[  131.473800] flags: 0x1ffffc000040068(uptodate|lru|active|swapbacked)
+[  131.473806] raw: 01ffffc000040068 ffff7fe0201fc908 ffff7fe0200d9988 ffff8300032b8e21
+[  131.473810] raw: 00000000aaac4af3 0000000000000000 00000001fffffffe ffff820005592080
+[  131.473813] page dumped because: bad pte
+[  131.473815] page->mem_cgroup:ffff820005592080
+[  131.473818] BUG: Bad page map in process systemd-udevd  pte:e0008028320bd3 pmd:30021570003
+[  131.473821] page:ffff7fe0200a0c80 count:3 mapcount:-1 mapping:ffff8300032b8e21 index:0xaaac4b08
+[  131.473824] addr:000000009f444278 vm_flags:00100073 anon_vma:00000000d909e938 mapping:          (null) index:aaac4af3
+[  131.473827] file:          (null) fault:          (null) mmap:          (null) readpage:          (null)
+[  131.473832] CPU: 34 PID: 11450 Comm: systemd-udevd Kdump: loaded Tainted: G    B   W  OE     4.19.90-52.23.rt02.v2207.gfb08.ky10.aarch64 #1
+[  131.473833] Source Version: 06c16932f5321c5a7456ccad774ee1dc1525f3b1
+[  131.473834] Hardware name: Phytium FT-2000+/64/FT-2000+/64, BIOS V1006 May 16 2025
+[  131.473836] Call trace:
+[  131.473837] flags: 0x1ffffc000040078(uptodate|dirty|lru|active|swapbacked)
+[  131.473843]  dump_backtrace+0x0/0x178
+[  131.473845]  show_stack+0x24/0x30
+[  131.473848]  dump_stack+0xb8/0x110
+[  131.473852]  print_bad_pte+0x168/0x1f8
+[  131.473853]  zap_pte_range+0x4c0/0x688
+[  131.473855]  unmap_page_range+0x110/0x360
+[  131.473857]  unmap_single_vma+0x94/0xe8
+[  131.473858]  unmap_vmas+0x74/0xe8
+[  131.473860]  exit_mmap+0xa4/0x160
+[  131.473862]  mmput+0x7c/0x140
+[  131.473864]  do_exit+0x300/0xa88
+[  131.473866]  do_group_exit+0x40/0xa8
+[  131.473868]  __wake_up_parent+0x0/0x40
+[  131.473869]  __sys_trace_return+0x0/0x4
+[  131.473872] BUG: Bad page map in process systemd-udevd  pte:e8008027770f53 pmd:30021d00003
+[  131.473873] raw: 01ffffc000040078 ffff7fe0200a1e48 ffff7fe02009d0c8 ffff8300032b8e21
+[  131.473875] raw: 00000000aaac4b08 0000000000000000 00000003fffffffe ffff820005592080
+[  131.473877] page dumped because: bad pte
+[  131.473878] page->mem_cgroup:ffff820005592080
+[  131.473881] addr:00000000f0133dba vm_flags:00100073 anon_vma:000000003cd692ae mapping:          (null) index:aaac4b08
+[  131.473882] file:          (null) fault:          (null) mmap:          (null) readpage:          (null)
+[  131.473885] CPU: 32 PID: 11449 Comm: systemd-udevd Kdump: loaded Tainted: G    B   W  OE     4.19.90-52.23.rt02.v2207.gfb08.ky10.aarch64 #1
+[  131.473886] Source Version: 06c16932f5321c5a7456ccad774ee1dc1525f3b1
+[  131.473887] Hardware name: Phytium FT-2000+/64/FT-2000+/64, BIOS V1006 May 16 2025
+[  131.473888] Call trace:
+[  131.473890]  dump_backtrace+0x0/0x178
+[  131.473891]  show_stack+0x24/0x30
+[  131.473893] page:ffff7fe02009ddc0 count:1 mapcount:-1 mapping:ffff8300032b8e21 index:0xaaac4af4
+[  131.473894]  dump_stack+0xb8/0x110
+[  131.473896]  print_bad_pte+0x168/0x1f8
+[  131.473897] flags: 0x1ffffc000040068(uptodate|lru|active|swapbacked)
+[  131.473898]  zap_pte_range+0x4c0/0x688
+[  131.473901]  unmap_page_range+0x110/0x360
+[  131.473903]  unmap_single_vma+0x94/0xe8
+[  131.473905]  unmap_vmas+0x74/0xe8
+[  131.473906]  exit_mmap+0xa4/0x160
+[  131.473907]  mmput+0x7c/0x140
+[  131.473909]  do_exit+0x300/0xa88
+[  131.473911]  do_group_exit+0x40/0xa8
+[  131.473912]  __wake_up_parent+0x0/0x40
+[  131.473914]  __sys_trace_return+0x0/0x4
+[  131.473916] raw: 01ffffc000040068 ffff7fe0200e0108 ffff7fe0200c6a88 ffff8300032b8e21
+[  131.473920] raw: 00000000aaac4af4 0000000000000000 00000001fffffffe ffff820005592080
+[  131.473922] page dumped because: bad pte
+[  131.473924] page->mem_cgroup:ffff820005592080
+[  131.473928] addr:00000000dba78363 vm_flags:00100073 anon_vma:00000000d909e938 mapping:          (null) index:aaac4af4
+[  131.473930] file:          (null) fault:          (null) mmap:          (null) readpage:          (null)
+[  131.473934] CPU: 34 PID: 11450 Comm: systemd-udevd Kdump: loaded Tainted: G    B   W  OE     4.19.90-52.23.rt02.v2207.gfb08.ky10.aarch64 #1
+[  131.473934] Source Version: 06c16932f5321c5a7456ccad774ee1dc1525f3b1
+[  131.473935] Hardware name: Phytium FT-2000+/64/FT-2000+/64, BIOS V1006 May 16 2025
+[  131.473936] Call trace:
+[  131.473937]  dump_backtrace+0x0/0x178
+[  131.473938]  show_stack+0x24/0x30
+[  131.473939]  dump_stack+0xb8/0x110
+[  131.473941]  print_bad_pte+0x168/0x1f8
+[  131.473943]  zap_pte_range+0x4c0/0x688
+[  131.473944]  unmap_page_range+0x110/0x360
+[  131.473946]  unmap_single_vma+0x94/0xe8
+[  131.473948]  unmap_vmas+0x74/0xe8
+[  131.473949]  exit_mmap+0xa4/0x160
+[  131.473950]  mmput+0x7c/0x140
+[  131.473951]  do_exit+0x300/0xa88
+[  131.473953]  do_group_exit+0x40/0xa8
+[  131.473954]  __wake_up_parent+0x0/0x40
+[  131.473955]  __sys_trace_return+0x0/0x4
+[  131.473960] BUG: Bad page map in process systemd-udevd  pte:e8008026f80f53 pmd:30021d00003
+[  131.473963] page:ffff7fe02009be00 count:1 mapcount:-1 mapping:ffff8300032b8e21 index:0xaaac4b00
+[  131.473967] flags: 0x1ffffc000040068(uptodate|lru|active|swapbacked)
+[  131.473970] raw: 01ffffc000040068 ffff7fe0200c4f48 ffff7fe0200beec8 ffff8300032b8e21
+[  131.473974] raw: 00000000aaac4b00 0000000000000000 00000001fffffffe ffff820005592080
+[  131.473976] page dumped because: bad pte
+[  131.473978] page->mem_cgroup:ffff820005592080
+[  131.473981] addr:00000000ac4b2fc3 vm_flags:00100073 anon_vma:00000000d909e938 mapping:          (null) index:aaac4b00
+[  131.473984] file:          (null) fault:          (null) mmap:          (null) readpage:          (null)
+[  131.473987] CPU: 34 PID: 11450 Comm: systemd-udevd Kdump: loaded Tainted: G    B   W  OE     4.19.90-52.23.rt02.v2207.gfb08.ky10.aarch64 #1
+[  131.473988] Source Version: 06c16932f5321c5a7456ccad774ee1dc1525f3b1
+[  131.473988] Hardware name: Phytium FT-2000+/64/FT-2000+/64, BIOS V1006 May 16 2025
+[  131.473989] Call trace:
+[  131.473990]  dump_backtrace+0x0/0x178
+[  131.473991]  show_stack+0x24/0x30
+[  131.473993]  dump_stack+0xb8/0x110
+[  131.473994]  print_bad_pte+0x168/0x1f8
+[  131.473996]  zap_pte_range+0x4c0/0x688
+[  131.473998]  unmap_page_range+0x110/0x360
+[  131.473999]  unmap_single_vma+0x94/0xe8
+[  131.474001]  unmap_vmas+0x74/0xe8
+[  131.474002]  exit_mmap+0xa4/0x160
+[  131.474003]  mmput+0x7c/0x140
+[  131.474004]  do_exit+0x300/0xa88
+[  131.474006]  do_group_exit+0x40/0xa8
+[  131.474007]  __wake_up_parent+0x0/0x40
+[  131.474008]  __sys_trace_return+0x0/0x4
+[  131.474011] BUG: Bad page map in process systemd-udevd  pte:e8008028320f53 pmd:30021d00003
+[  131.474014] page:ffff7fe0200a0c80 count:3 mapcount:-2 mapping:ffff8300032b8e21 index:0xaaac4b08
+[  131.474018] flags: 0x1ffffc000040078(uptodate|dirty|lru|active|swapbacked)
+[  131.474021] raw: 01ffffc000040078 ffff7fe0200a1e48 ffff7fe02009d0c8 ffff8300032b8e21
+[  131.474024] BUG: Bad page map in process systemd-udevd  pte:20008025930fd3 pmd:300215b0003
+[  131.474027] page:ffff7fe0200964c0 count:11 mapcount:-1 mapping:ffff80800b112de0 index:0x5
+[  131.474030] raw: 00000000aaac4b08 0000000000000000 00000003fffffffd ffff820005592080
+[  131.474032] page dumped because: bad pte
+[  131.474033] page->mem_cgroup:ffff820005592080
+[  131.474036] addr:00000000f0133dba vm_flags:00100073 anon_vma:00000000d909e938 mapping:          (null) index:aaac4b08
+[  131.474037] file:          (null) fault:          (null) mmap:          (null) readpage:          (null)
+[  131.474039] CPU: 34 PID: 11450 Comm: systemd-udevd Kdump: loaded Tainted: G    B   W  OE     4.19.90-52.23.rt02.v2207.gfb08.ky10.aarch64 #1
+[  131.474040] Source Version: 06c16932f5321c5a7456ccad774ee1dc1525f3b1
+[  131.474042] flags: 0x1ffffc00000146c(referenced|uptodate|lru|active|arch_1|private)
+[  131.474042] Hardware name: Phytium FT-2000+/64/FT-2000+/64, BIOS V1006 May 16 2025
+[  131.474043] Call trace:
+[  131.474045]  dump_backtrace+0x0/0x178
+[  131.474046]  show_stack+0x24/0x30
+[  131.474047]  dump_stack+0xb8/0x110
+[  131.474049]  print_bad_pte+0x168/0x1f8
+[  131.474049] raw: 01ffffc00000146c ffff7fe0201fea08 ffff7fe0201fab08 ffff80800b112de0
+[  131.474051]  zap_pte_range+0x4c0/0x688
+[  131.474053]  unmap_page_range+0x110/0x360
+[  131.474055]  unmap_single_vma+0x94/0xe8
+[  131.474056] raw: 0000000000000005 ffff810000596d80 0000000bfffffffe ffff8080003da080
+[  131.474057]  unmap_vmas+0x74/0xe8
+[  131.474059]  exit_mmap+0xa4/0x160
+[  131.474061]  mmput+0x7c/0x140
+[  131.474061] page dumped because: bad pte
+[  131.474062]  do_exit+0x300/0xa88
+[  131.474065]  do_group_exit+0x40/0xa8
+[  131.474066]  __wake_up_parent+0x0/0x40
+[  131.474068]  __sys_trace_return+0x0/0x4
+[  131.474069] page->mem_cgroup:ffff8080003da080
+[  131.474072] addr:00000000c348e948 vm_flags:00000075 anon_vma:          (null) mapping:00000000029dfc51 index:5
+[  131.474080] file:libsystemd-shared-243.so fault:xfs_filemap_fault mmap:xfs_file_mmap readpage:xfs_vm_readpage
+[  131.474084] CPU: 32 PID: 11449 Comm: systemd-udevd Kdump: loaded Tainted: G    B   W  OE     4.19.90-52.23.rt02.v2207.gfb08.ky10.aarch64 #1
+[  131.474085] Source Version: 06c16932f5321c5a7456ccad774ee1dc1525f3b1
+[  131.474086] Hardware name: Phytium FT-2000+/64/FT-2000+/64, BIOS V1006 May 16 2025
+[  131.474086] Call trace:
+[  131.474087]  dump_backtrace+0x0/0x178
+[  131.474089]  show_stack+0x24/0x30
+[  131.474090]  dump_stack+0xb8/0x110
+[  131.474092]  print_bad_pte+0x168/0x1f8
+[  131.474093]  zap_pte_range+0x4c0/0x688
+[  131.474095]  unmap_page_range+0x110/0x360
+[  131.474096]  unmap_single_vma+0x94/0xe8
+[  131.474098]  unmap_vmas+0x74/0xe8
+[  131.474099]  exit_mmap+0xa4/0x160
+[  131.474100]  mmput+0x7c/0x140
+[  131.474102]  do_exit+0x300/0xa88
+[  131.474103]  do_group_exit+0x40/0xa8
+[  131.474104]  __wake_up_parent+0x0/0x40
+[  131.474106]  __sys_trace_return+0x0/0x4
+[  131.474110] BUG: Bad page map in process systemd-udevd  pte:200080246d0fd3 pmd:300215b0003
+[  131.474113] page:ffff7fe020091b40 count:10 mapcount:-1 mapping:ffff80800b112de0 index:0x12
+[  131.474117] flags: 0x1ffffc00000146c(referenced|uptodate|lru|active|arch_1|private)
+[  131.474120] raw: 01ffffc00000146c ffff7fe0201fb088 ffff7fe0201fce88 ffff80800b112de0
+[  131.474124] raw: 0000000000000012 ffff81000059ce00 0000000afffffffe ffff8080003da080
+[  131.474126] page dumped because: bad pte
+[  131.474128] page->mem_cgroup:ffff8080003da080
+[  131.474131] addr:000000006f12d7b3 vm_flags:00000075 anon_vma:          (null) mapping:00000000029dfc51 index:12
+[  131.474136] file:libsystemd-shared-243.so fault:xfs_filemap_fault mmap:xfs_file_mmap readpage:xfs_vm_readpage
+[  131.474140] CPU: 32 PID: 11449 Comm: systemd-udevd Kdump: loaded Tainted: G    B   W  OE     4.19.90-52.23.rt02.v2207.gfb08.ky10.aarch64 #1
+[  131.474140] Source Version: 06c16932f5321c5a7456ccad774ee1dc1525f3b1
+[  131.474141] Hardware name: Phytium FT-2000+/64/FT-2000+/64, BIOS V1006 May 16 2025
+[  131.474142] Call trace:
+[  131.474143]  dump_backtrace+0x0/0x178
+[  131.474144]  show_stack+0x24/0x30
+[  131.474145]  dump_stack+0xb8/0x110
+[  131.474147]  print_bad_pte+0x168/0x1f8
+[  131.474149]  zap_pte_range+0x4c0/0x688
+[  131.474150]  unmap_page_range+0x110/0x360
+[  131.474152]  unmap_single_vma+0x94/0xe8
+[  131.474154]  unmap_vmas+0x74/0xe8
+[  131.474155]  exit_mmap+0xa4/0x160
+[  131.474156]  mmput+0x7c/0x140
+[  131.474157] BUG: Bad page map in process systemd-udevd  pte:20008025930fd3 pmd:300061a0003
+[  131.474158]  do_exit+0x300/0xa88
+[  131.474160]  do_group_exit+0x40/0xa8
+[  131.474162]  __wake_up_parent+0x0/0x40
+[  131.474163] page:ffff7fe0200964c0 count:11 mapcount:-2 mapping:ffff80800b112de0 index:0x5
+[  131.474165]  __sys_trace_return+0x0/0x4
+[  131.474166] flags: 0x1ffffc00000146c(referenced|uptodate|lru|active|arch_1|private)
+[  131.474171] raw: 01ffffc00000146c ffff7fe0201fea08 ffff7fe0201fab08 ffff80800b112de0
+[  131.474174] raw: 0000000000000005 ffff810000596d80 0000000bfffffffd ffff8080003da080
+[  131.474176] page dumped because: bad pte
+[  131.474178] page->mem_cgroup:ffff8080003da080
+[  131.474181] addr:00000000c348e948 vm_flags:00000075 anon_vma:          (null) mapping:00000000029dfc51 index:5
+[  131.474186] file:libsystemd-shared-243.so fault:xfs_filemap_fault mmap:xfs_file_mmap readpage:xfs_vm_readpage
+[  131.474190] CPU: 34 PID: 11450 Comm: systemd-udevd Kdump: loaded Tainted: G    B   W  OE     4.19.90-52.23.rt02.v2207.gfb08.ky10.aarch64 #1
+[  131.474191] Source Version: 06c16932f5321c5a7456ccad774ee1dc1525f3b1
+[  131.474191] Hardware name: Phytium FT-2000+/64/FT-2000+/64, BIOS V1006 May 16 2025
+[  131.474192] Call trace:
+[  131.474193]  dump_backtrace+0x0/0x178
+[  131.474194]  show_stack+0x24/0x30
+[  131.474195]  dump_stack+0xb8/0x110
+[  131.474197]  print_bad_pte+0x168/0x1f8
+[  131.474199]  zap_pte_range+0x4c0/0x688
+[  131.474200]  unmap_page_range+0x110/0x360
+[  131.474202]  unmap_single_vma+0x94/0xe8
+[  131.474204]  unmap_vmas+0x74/0xe8
+[  131.474205]  exit_mmap+0xa4/0x160
+[  131.474206]  mmput+0x7c/0x140
+[  131.474207]  do_exit+0x300/0xa88
+[  131.474209]  do_group_exit+0x40/0xa8
+[  131.474210]  __wake_up_parent+0x0/0x40
+[  131.474211]  __sys_trace_return+0x0/0x4
+[  131.474214] BUG: Bad page map in process systemd-udevd  pte:200080246d0fd3 pmd:300061a0003
+[  131.474217] page:ffff7fe020091b40 count:10 mapcount:-2 mapping:ffff80800b112de0 index:0x12
+[  131.474220] flags: 0x1ffffc00000146c(referenced|uptodate|lru|active|arch_1|private)
+[  131.474224] raw: 01ffffc00000146c ffff7fe0201fb088 ffff7fe0201fce88 ffff80800b112de0
+[  131.474227] raw: 0000000000000012 ffff81000059ce00 0000000afffffffd ffff8080003da080
+[  131.474229] page dumped because: bad pte
+[  131.474232] page->mem_cgroup:ffff8080003da080
+[  131.474234] addr:000000006f12d7b3 vm_flags:00000075 anon_vma:          (null) mapping:00000000029dfc51 index:12
+[  131.474239] file:libsystemd-shared-243.so fault:xfs_filemap_fault mmap:xfs_file_mmap readpage:xfs_vm_readpage
+[  131.474242] CPU: 34 PID: 11450 Comm: systemd-udevd Kdump: loaded Tainted: G    B   W  OE     4.19.90-52.23.rt02.v2207.gfb08.ky10.aarch64 #1
+[  131.474243] Source Version: 06c16932f5321c5a7456ccad774ee1dc1525f3b1
+[  131.474244] Hardware name: Phytium FT-2000+/64/FT-2000+/64, BIOS V1006 May 16 2025
+[  131.474245] Call trace:
+[  131.474246]  dump_backtrace+0x0/0x178
+[  131.474247]  show_stack+0x24/0x30
+[  131.474248]  dump_stack+0xb8/0x110
+[  131.474250]  print_bad_pte+0x168/0x1f8
+[  131.474252]  zap_pte_range+0x4c0/0x688
+[  131.474253]  unmap_page_range+0x110/0x360
+[  131.474255]  unmap_single_vma+0x94/0xe8
+[  131.474256]  unmap_vmas+0x74/0xe8
+[  131.474258]  exit_mmap+0xa4/0x160
+[  131.474259]  mmput+0x7c/0x140
+[  131.474260]  do_exit+0x300/0xa88
+[  131.474261]  do_group_exit+0x40/0xa8
+[  131.474263]  __wake_up_parent+0x0/0x40
+[  131.474264]  __sys_trace_return+0x0/0x4
+[  131.474269] BUG: Bad page map in process systemd-udevd  pte:e8008026fa0f53 pmd:300061a0003
+[  131.474272] page:ffff7fe02009be80 count:1 mapcount:-1 mapping:ffff8300032b1e61 index:0x2e
+[  131.474275] flags: 0x1ffffc000040068(uptodate|lru|active|swapbacked)
+[  131.474278] raw: 01ffffc000040068 ffff7fe0200c1d08 ffff7fe0200cbb88 ffff8300032b1e61
+[  131.474282] raw: 000000000000002e 0000000000000000 00000001fffffffe ffff820005592080
+[  131.474284] page dumped because: bad pte
+[  131.474286] page->mem_cgroup:ffff820005592080
+[  131.474289] addr:000000002aa3088b vm_flags:00100073 anon_vma:00000000ec47fcde mapping:00000000029dfc51 index:2e
+[  131.474294] file:libsystemd-shared-243.so fault:xfs_filemap_fault mmap:xfs_file_mmap readpage:xfs_vm_readpage
+[  131.474297] CPU: 34 PID: 11450 Comm: systemd-udevd Kdump: loaded Tainted: G    B   W  OE     4.19.90-52.23.rt02.v2207.gfb08.ky10.aarch64 #1
+[  131.474297] Source Version: 06c16932f5321c5a7456ccad774ee1dc1525f3b1
+[  131.474298] Hardware name: Phytium FT-2000+/64/FT-2000+/64, BIOS V1006 May 16 2025
+[  131.474299] Call trace:
+[  131.474300]  dump_backtrace+0x0/0x178
+[  131.474301]  show_stack+0x24/0x30
+[  131.474302]  dump_stack+0xb8/0x110
+[  131.474304]  print_bad_pte+0x168/0x1f8
+[  131.474305]  zap_pte_range+0x4c0/0x688
+[  131.474307]  unmap_page_range+0x110/0x360
+[  131.474308]  unmap_single_vma+0x94/0xe8
+[  131.474310]  unmap_vmas+0x74/0xe8
+[  131.474311]  exit_mmap+0xa4/0x160
+[  131.474312]  mmput+0x7c/0x140
+[  131.474314]  do_exit+0x300/0xa88
+[  131.474315]  do_group_exit+0x40/0xa8
+[  131.474316]  __wake_up_parent+0x0/0x40
+[  131.474318]  __sys_trace_return+0x0/0x4

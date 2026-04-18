@@ -1,0 +1,1 @@
+cmd_/root/SF2064/drv/v7/ly_v7_driver.ko := ld -r -EL  -maarch64linux -T ./scripts/module-common.lds -T ./arch/arm64/kernel/module.lds  --build-id  -o /root/SF2064/drv/v7/ly_v7_driver.ko /root/SF2064/drv/v7/ly_v7_driver.o /root/SF2064/drv/v7/ly_v7_driver.mod.o ;  true

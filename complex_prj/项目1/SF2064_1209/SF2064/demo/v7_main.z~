@@ -1,0 +1,52 @@
+#include "v7_common.h"
+#include "uart.h"
+
+/****************************************** ¿¿¿¿¿¿ *******************************************/
+void main(int argc, char **argv)
+{
+    int i = 0;
+    int channel = atoi(argv[1]);
+    pthread_t tid;
+    int flag  = 0;
+    int year = 0, mouth = 0, day = 0, hour = 0, min = 0, second = 0;
+
+    initV7();
+
+    flag = v7_pcieRdReg(0x20000+0x30);
+    printf("time flag:%d\n", flag);
+    if(flag == 1){
+        v7_pcieWrReg(0x20000+0x8, 0x1);
+
+        year = v7_pcieRdReg(0x20000+0x10);
+        mouth = v7_pcieRdReg(0x20000+0x14);
+        day = v7_pcieRdReg(0x20000+0x18);
+        hour = v7_pcieRdReg(0x20000+0x1c);
+        min = v7_pcieRdReg(0x20000+0x20);
+        second = v7_pcieRdReg(0x20000+0x24);
+        printf("time:%d:%d:%d %d:%d:%d\n", year, mouth, day, hour, min, second);
+    }
+
+    v7_pcieWrReg(0x31*4, atoi(argv[2]));
+    printf("lock:%d\n", v7_pcieRdReg(0x30*4));
+
+#if 0
+    int val = 0;
+
+    UART_RDPCIE(LOGIC_VER_H, val);
+    printf("FPGA VERSION:%x ", val);
+    
+    val = 0;
+    UART_RDPCIE(LOGIC_VER_L, val);
+    printf(" %x\n", val);
+
+    val = 0;
+    val = v7_pcieRdReg(0x20000 + 0x0);
+    printf("FPGA VERSION:%x ", val);
+
+    val = 0;
+    val = v7_pcieRdReg(0x20000 + 0x4);
+    printf(" %x\n", val);
+#endif
+}
+
+
